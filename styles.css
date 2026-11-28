@@ -1150,29 +1150,76 @@ span.vstep-highlight {
 }
 
 .speaking-prompt-container .pane-body {
-    padding: 30px;
+    padding: 32px 36px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-dark);
 }
 
 .speaking-prompt-container h3 {
-    font-size: 18px;
-    margin-bottom: 16px;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(236, 72, 153, 0.16);
     color: var(--color-pink);
     text-transform: uppercase;
+    letter-spacing: 0.4px;
 }
 
 .speaking-prompt-container h4 {
-    margin: 16px 0 10px 0;
-    font-size: 15px;
+    margin: 22px 0 12px 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.speaking-prompt-container p {
+    font-size: 16.5px;
+    line-height: 1.95;
+    margin-top: 24px;
+    margin-bottom: 14px;
+    color: var(--text-dark);
+}
+
+.speaking-prompt-container h3 + p {
+    margin-top: 0;
 }
 
 .speaking-prompt-container ul {
-    margin-left: 20px;
-    margin-bottom: 16px;
+    margin: 0 0 26px 24px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .speaking-prompt-container li {
-    margin-bottom: 8px;
+    margin: 0;
+    padding-left: 6px;
+    font-size: 16px;
+    line-height: 1.85;
     font-weight: 500;
+}
+
+.speaking-prompt-container li::marker {
+    color: var(--color-pink);
+    font-size: 1.05em;
+}
+
+.spk-prompt-recap-body p {
+    margin: 14px 0 10px 0;
+    line-height: 1.85;
+}
+.spk-prompt-recap-body ul {
+    margin: 0 0 16px 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.spk-prompt-recap-body li {
+    margin: 0;
+    line-height: 1.8;
 }
 
 .speaking-recording-panel {
@@ -1248,11 +1295,12 @@ span.vstep-highlight {
 
 .speaking-visualizer-container {
     width: 100%;
-    background: #0f172a;
-    border-radius: var(--radius-sm);
-    height: 80px;
+    background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+    border-radius: 14px;
+    height: 112px;
     position: relative;
-    border: 1.5px solid var(--border-color);
+    border: 1.5px solid #1e293b;
+    box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45), 0 8px 20px -10px rgba(15, 23, 42, 0.35);
     overflow: hidden;
     margin-bottom: 24px;
 }
@@ -1260,6 +1308,23 @@ span.vstep-highlight {
 .speaking-visualizer-container canvas {
     width: 100%;
     height: 100%;
+    display: block;
+}
+
+.speaking-recording-panel.recording .speaking-visualizer-container {
+    border-color: rgba(236, 72, 153, 0.65);
+    box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(236, 72, 153, 0.16);
+}
+
+.speaking-recording-panel.recording .recording-dot {
+    background: #ef4444 !important;
+    box-shadow: 0 0 10px #ef4444;
+    animation: pulse-border 1.2s infinite;
+}
+
+.speaking-recording-panel.preparing .recording-dot {
+    background: #f59e0b !important;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
 }
 
 .speaking-actions {
