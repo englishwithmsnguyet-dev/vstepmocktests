@@ -237,8 +237,75 @@ const state = {
     listeningConversationIndex: 0,
     
     // Highlighter status
-    highlightModeActive: false
+    highlightModeActive: false,
+
+    // Teacher Freedom Mode flags
+    isTeacher: false,
+    timerPaused: false
 };
+
+// Unified Teacher Account Detection (matches exam_room.js)
+function isTeacherAccount(name, className) {
+    const n = String(name || "").trim().toLowerCase();
+    const c = String(className || "").trim().toUpperCase();
+    if (c === "GV") return true;
+    if (/^(ptmn|gv|cô nguyệt|co nguyet|phạm thị minh nguyệt|pham thi minh nguyet|giáo viên|giao vien|teacher|miss nguyet)$/i.test(n)) return true;
+    if (n.includes("ptmn") || n.includes("cô nguyệt") || n.includes("co nguyet") || n.includes("giáo viên") || n.includes("giao vien") || n.includes("teacher")) return true;
+    return false;
+}
+
+function applyTeacherModeUI() {
+    const isT = Boolean(state.isTeacher);
+    document.body.classList.toggle("teacher-mode", isT);
+
+    const quickSolBtn = document.getElementById("btn-teacher-quick-solutions");
+    const examTools = document.getElementById("teacher-exam-tools");
+    const resultTools = document.getElementById("teacher-result-tools");
+    const examSwitcher = document.getElementById("teacher-test-switcher");
+    const resultSwitcher = document.getElementById("teacher-result-test-switcher");
+
+    if (quickSolBtn) quickSolBtn.style.display = isT ? "inline-flex" : "none";
+    if (examTools) examTools.style.display = isT ? "flex" : "none";
+    if (resultTools) resultTools.style.display = isT ? "flex" : "none";
+    if (examSwitcher && state.testId) examSwitcher.value = state.testId;
+    if (resultSwitcher && state.testId) resultSwitcher.value = state.testId;
+}
+
+async function teacherSwitchTest(newTestId, stayOnResultScreen = false) {
+    if (!state.isTeacher || !VSTEP_TESTS_DATA[newTestId]) return;
+    stopListeningAudio();
+    stopSpeakingSubTimer();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    const accountId = newTestId.replace("VSTEPTEST", "VSTEP");
+    state.testId = newTestId;
+    state.candidateCode = newTestId;
+    state.candidateAccount = accountId;
+    sessionStorage.setItem("unlocked_test_" + newTestId, "true");
+    sessionStorage.setItem("unlocked_active_test", newTestId);
+    sessionStorage.setItem("unlocked_candidate_account", accountId);
+
+    state.testData = VSTEP_TESTS_DATA[newTestId];
+    const cachedAnswers = await VstepDB.getAnswers(newTestId);
+    state.answers = cachedAnswers || { listening: {}, reading: {}, writing: {} };
+    state.listeningAudioPlayed = {};
+
+    document.getElementById("candidate-acc-val").textContent = state.candidateAccount;
+    document.getElementById("candidate-code-val").textContent = state.testId;
+    document.getElementById("result-exam-code").textContent = state.testId;
+    applyTeacherModeUI();
+
+    if (stayOnResultScreen) {
+        await submitExam(true);
+        const currentOpen = document.querySelector(".score-card.active-skill-card .btn-view-skill-results");
+        if (currentOpen) {
+            renderResultDetails(currentOpen.dataset.target);
+        }
+    } else {
+        loadSkillPart(state.activeSkill || "listening", 1);
+    }
+    showToast(`Đã chuyển sang ${state.testData.title}!`, "success");
+}
 
 // 3. UI Dom Elements Cache
 const DOM = {
@@ -386,6 +453,10 @@ window.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function initUnlockedExam() {
+    // Detect Teacher Freedom Mode
+    state.isTeacher = isTeacherAccount(state.candidateName, state.candidateClass);
+    state.timerPaused = false;
+
     // Load test data
     state.testData = VSTEP_TESTS_DATA[state.testId];
     
@@ -414,6 +485,9 @@ async function initUnlockedExam() {
     
     // Reset timer Warning values
     state.listeningAudioPlayed = {};
+
+    // Apply Teacher Mode UI controls
+    applyTeacherModeUI();
     
     // Startup webcam
     initWebcam();
@@ -648,7 +722,7 @@ function stopDeviceVisualizer() {
 
 // Click NHẬN ĐỀ
 DOM.btnStartExam.addEventListener("click", () => {
-    if (typeof VstepExamRoom !== 'undefined' && !VstepExamRoom.canStudentStartExam('vstep')) {
+    if (!state.isTeacher && typeof VstepExamRoom !== 'undefined' && !VstepExamRoom.canStudentStartExam('vstep')) {
         alert("⛔ PHÒNG THI VSTEP TỔNG HỢP HIỆN ĐANG ĐÓNG!\n\nVui lòng chờ Giáo viên (Cô Nguyệt) mở phòng để vào làm bài.");
         return;
     }
@@ -673,10 +747,14 @@ DOM.btnStartExam.addEventListener("click", () => {
     // 5. Render first skill/part
     loadSkillPart(state.activeSkill, state.activePart);
     
-    showToast("Bài thi bắt đầu! Chúc bạn thi tốt.", "info");
+    showToast(state.isTeacher ? "👑 Chế độ Giáo viên: Đã mở khóa toàn bộ quyền tự do!" : "Bài thi bắt đầu! Chúc bạn thi tốt.", "info");
 });
 
 function initExamTimers() {
+    if (state.globalInterval) {
+        clearInterval(state.globalInterval);
+        state.globalInterval = null;
+    }
     // Set timing durations from state
     for (let skill in state.skillTimers) {
         state.skillTimeRemaining[skill] = state.skillTimers[skill];
@@ -684,16 +762,21 @@ function initExamTimers() {
     
     // Main global countdown interval
     state.globalInterval = setInterval(() => {
+        if (state.isTeacher && state.timerPaused) return;
         const skill = state.activeSkill;
         
         // Speaking has automated sub-timers, we only decrement overall speaking time for progress
         if (skill !== "speaking") {
-            state.skillTimeRemaining[skill]--;
+            if (state.skillTimeRemaining[skill] > 0) {
+                state.skillTimeRemaining[skill]--;
+            }
             
             // Check if active skill has run out of time
             if (state.skillTimeRemaining[skill] <= 0) {
                 state.skillTimeRemaining[skill] = 0;
-                handleSkillTimeout(skill);
+                if (!state.isTeacher) {
+                    handleSkillTimeout(skill);
+                }
             }
         } else {
             // Overall speaking timer decrement
@@ -874,7 +957,7 @@ function renderListeningPart(partId) {
             groupCard.style.cssText = "background: white; border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-color);";
             
             const audioId = audioInfo.id;
-            const isPlayed = state.listeningAudioPlayed[audioId];
+            const isPlayed = !state.isTeacher && state.listeningAudioPlayed[audioId];
             
             const inlinePlayer = document.createElement("div");
             inlinePlayer.className = "listening-player-card inline-player-card";
@@ -886,15 +969,15 @@ function renderListeningPart(partId) {
                     </button>
                     <div class="listening-player-info">
                         <div class="listening-player-title" style="font-weight: 700; color: var(--color-blue);">${audioInfo.title}</div>
-                        <div class="listening-player-timeline">
+                        <div class="listening-player-timeline ${state.isTeacher ? "teacher-seekable-timeline" : ""}" data-audio-id="${audioId}" title="${state.isTeacher ? "Bấm để tua nhanh đến vị trí bất kỳ" : ""}">
                             <div class="listening-multi-progress-bar" data-audio-id="${audioId}" style="width: ${isPlayed ? "100%" : "0%"}"></div>
                         </div>
                     </div>
                     <span class="listening-player-time listening-multi-player-time" data-audio-id="${audioId}">${isPlayed ? "Đã khóa" : "0:00"}</span>
                 </div>
-                <div class="listening-compliance-warning" style="margin-top: 10px; width: 100%;">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <span>* Nhấn Play để bắt đầu bài nghe. Thí sinh chỉ được nghe một lần.</span>
+                <div class="listening-compliance-warning ${state.isTeacher ? "teacher-audio-notice" : ""}" style="margin-top: 10px; width: 100%;">
+                    <i class="fa-solid ${state.isTeacher ? "fa-crown" : "fa-triangle-exclamation"}"></i>
+                    <span>${state.isTeacher ? "Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn." : "* Nhấn Play để bắt đầu bài nghe. Thí sinh chỉ được nghe một lần."}</span>
                 </div>
             `;
             groupCard.appendChild(inlinePlayer);
@@ -911,13 +994,24 @@ function renderListeningPart(partId) {
             btn.addEventListener("click", () => {
                 const audioId = btn.dataset.audioId;
                 const url = btn.dataset.url;
-                if (state.listeningAudioPlayed[audioId]) {
+                if (!state.isTeacher && state.listeningAudioPlayed[audioId]) {
                     showToast("Bạn đã nghe bài này rồi. Thí sinh chỉ được nghe 1 lần.", "warning");
+                    return;
+                }
+
+                // Teacher toggle pause/play on the active audio
+                if (state.isTeacher && state.activeListeningAudios[audioId] && !state.activeListeningAudios[audioId].paused) {
+                    state.activeListeningAudios[audioId].pause();
+                    btn.innerHTML = "<i class='fa-solid fa-play'></i>";
                     return;
                 }
                 
                 for (let k in state.activeListeningAudios) {
-                    if (state.activeListeningAudios[k]) state.activeListeningAudios[k].pause();
+                    if (k !== audioId && state.activeListeningAudios[k]) {
+                        state.activeListeningAudios[k].pause();
+                        const otherBtn = document.querySelector(`.btn-listening-play-multi[data-audio-id="${k}"]`);
+                        if (otherBtn && state.isTeacher) otherBtn.innerHTML = "<i class='fa-solid fa-play'></i>";
+                    }
                 }
                 
                 if (!state.activeListeningAudios[audioId]) {
@@ -936,22 +1030,44 @@ function renderListeningPart(partId) {
                     });
                     
                     aud.addEventListener("ended", () => {
-                        state.listeningAudioPlayed[audioId] = true;
-                        btn.disabled = true;
-                        btn.innerHTML = "<i class='fa-solid fa-lock'></i>";
-                        if (timeSpan) timeSpan.textContent = "Đã khóa";
-                        showToast("Đã nghe xong đoạn hội thoại.", "info");
+                        if (state.isTeacher) {
+                            btn.innerHTML = "<i class='fa-solid fa-rotate-right'></i>";
+                            showToast("Đã phát hết đoạn audio (GV có thể bấm nghe lại bất cứ lúc nào).", "info");
+                        } else {
+                            state.listeningAudioPlayed[audioId] = true;
+                            btn.disabled = true;
+                            btn.innerHTML = "<i class='fa-solid fa-lock'></i>";
+                            if (timeSpan) timeSpan.textContent = "Đã khóa";
+                            showToast("Đã nghe xong đoạn hội thoại.", "info");
+                        }
                     });
                 }
                 
                 state.activeListeningAudios[audioId].play().then(() => {
-                    btn.innerHTML = "<i class='fa-solid fa-volume-high'></i>";
-                    showToast("Bắt đầu phát Audio...", "info");
+                    btn.innerHTML = state.isTeacher ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
+                    if (!state.isTeacher) showToast("Bắt đầu phát Audio...", "info");
                 }).catch(err => {
                     showToast("Không thể phát audio: " + err.message, "error");
                 });
             });
         });
+
+        // Teacher seekable timeline click for multi-player
+        if (state.isTeacher) {
+            document.querySelectorAll(".teacher-seekable-timeline[data-audio-id]").forEach(tl => {
+                tl.addEventListener("click", (e) => {
+                    const audioId = tl.dataset.audioId;
+                    const aud = state.activeListeningAudios[audioId];
+                    if (aud && aud.duration) {
+                        const rect = tl.getBoundingClientRect();
+                        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                        aud.currentTime = ratio * aud.duration;
+                    } else {
+                        showToast("Hãy bấm Play trước rồi bấm lên thanh tiến trình để tua.", "info");
+                    }
+                });
+            });
+        }
         
     } else {
         topPlayerCard.style.display = "";
@@ -966,8 +1082,21 @@ function renderListeningPart(partId) {
         playBtn.innerHTML = "<i class='fa-solid fa-play'></i>";
         DOM.listeningProgressBar.style.width = "0%";
         DOM.listeningPlayerTime.textContent = "0:00";
+
+        const topTimeline = topPlayerCard.querySelector(".listening-player-timeline");
+        const topWarn = topPlayerCard.querySelector(".listening-compliance-warning");
+        if (topTimeline) {
+            topTimeline.classList.toggle("teacher-seekable-timeline", state.isTeacher);
+            topTimeline.title = state.isTeacher ? "Bấm để tua nhanh đến vị trí bất kỳ" : "";
+        }
+        if (topWarn) {
+            topWarn.classList.toggle("teacher-audio-notice", state.isTeacher);
+            topWarn.innerHTML = state.isTeacher
+                ? `<i class="fa-solid fa-crown"></i><span>Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn.</span>`
+                : `<i class="fa-solid fa-triangle-exclamation"></i><span>* Nhấn Play để bắt đầu bài nghe. Khi đã bắt đầu, không thể tạm dừng. Thí sinh chỉ được nghe một lần.</span>`;
+        }
         
-        if (state.listeningAudioPlayed[partId]) {
+        if (!state.isTeacher && state.listeningAudioPlayed[partId]) {
             playBtn.disabled = true;
             playBtn.innerHTML = "<i class='fa-solid fa-lock'></i>";
         } else {
@@ -1187,7 +1316,7 @@ function startSpeakingPrep(prepTime, speakTime) {
     
     DOM.speakingStageLabel.textContent = "CHUẨN BỊ";
     DOM.speakingStageLabel.style.color = "var(--color-amber)";
-    DOM.btnSpeakingSkipPrep.style.display = "none";
+    DOM.btnSpeakingSkipPrep.style.display = state.isTeacher ? "inline-flex" : "none";
     DOM.speakingRecordIndicator.style.display = "none";
     
     // Synthesized warning sound (oscillator beep)
@@ -1282,6 +1411,12 @@ function stopSpeakingRecording() {
     
     DOM.speakingRecordIndicator.style.display = "none";
     DOM.speakingStatusText.textContent = "GHI ÂM TẮT";
+
+    // Teacher Freedom Mode: never auto-jump parts or auto-submit exam
+    if (state.isTeacher) {
+        showToast("Đã kết thúc giờ thu âm phần này (Chế độ GV: tự do chuyển phần hoặc xem đáp án).", "info");
+        return;
+    }
     
     // Auto advance to next Speaking part, or auto-submit
     setTimeout(() => {
@@ -1422,8 +1557,8 @@ function attachEventListeners() {
             const skill = pill.dataset.skill;
             const part = parseInt(pill.dataset.part);
             
-            // Limit navigation to the active skill only
-            if (skill !== state.activeSkill) {
+            // Limit navigation to the active skill only (Teachers have unrestricted navigation!)
+            if (!state.isTeacher && skill !== state.activeSkill) {
                 const skillOrder = ["listening", "reading", "writing", "speaking"];
                 const activeIndex = skillOrder.indexOf(state.activeSkill);
                 const targetIndex = skillOrder.indexOf(skill);
@@ -1439,6 +1574,80 @@ function attachEventListeners() {
             loadSkillPart(skill, part);
         });
     });
+
+    // Teacher Freedom Tools Listeners
+    const btnTeacherQuickSol = document.getElementById("btn-teacher-quick-solutions");
+    if (btnTeacherQuickSol) {
+        btnTeacherQuickSol.addEventListener("click", async () => {
+            if (!state.isTeacher) return;
+            stopWebcam();
+            stopDeviceVisualizer();
+            DOM.sampleAudio.pause();
+            if (!state.candidatePhoto) {
+                DOM.examAvatar.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
+                DOM.resultAvatar.src = DOM.examAvatar.src;
+            }
+            DOM.prepScreen.classList.remove("active");
+            await submitExam(true);
+            showToast("👑 Đã mở màn hình Đáp án & Bài mẫu chi tiết 4 kỹ năng!", "success");
+        });
+    }
+
+    const teacherExamSwitcher = document.getElementById("teacher-test-switcher");
+    if (teacherExamSwitcher) {
+        teacherExamSwitcher.addEventListener("change", (e) => {
+            teacherSwitchTest(e.target.value, false);
+        });
+    }
+
+    const teacherResultSwitcher = document.getElementById("teacher-result-test-switcher");
+    if (teacherResultSwitcher) {
+        teacherResultSwitcher.addEventListener("change", (e) => {
+            teacherSwitchTest(e.target.value, true);
+        });
+    }
+
+    const btnTeacherToggleTimer = document.getElementById("btn-teacher-toggle-timer");
+    const toggleTeacherTimer = () => {
+        if (!state.isTeacher) return;
+        state.timerPaused = !state.timerPaused;
+        if (btnTeacherToggleTimer) {
+            btnTeacherToggleTimer.classList.toggle("paused", state.timerPaused);
+            btnTeacherToggleTimer.innerHTML = state.timerPaused
+                ? `<i class="fa-solid fa-play"></i> <span>Chạy giờ</span>`
+                : `<i class="fa-solid fa-pause"></i> <span>Dừng giờ</span>`;
+        }
+        DOM.timerCapsule.classList.toggle("timer-paused", state.timerPaused);
+        showToast(state.timerPaused ? "⏸️ Đã tạm dừng đồng hồ thi." : "▶️ Đồng hồ thi đang tiếp tục chạy.", "info");
+    };
+    if (btnTeacherToggleTimer) btnTeacherToggleTimer.addEventListener("click", toggleTeacherTimer);
+    if (DOM.timerCapsule) {
+        DOM.timerCapsule.addEventListener("click", () => {
+            if (state.isTeacher) toggleTeacherTimer();
+        });
+    }
+
+    const btnTeacherViewAnswers = document.getElementById("btn-teacher-view-answers");
+    if (btnTeacherViewAnswers) {
+        btnTeacherViewAnswers.addEventListener("click", async () => {
+            if (!state.isTeacher) return;
+            await submitExam(true);
+            showToast("👑 Đã mở bảng Đáp án & Bài mẫu!", "info");
+        });
+    }
+
+    const btnTeacherBackToExam = document.getElementById("btn-teacher-back-to-exam");
+    if (btnTeacherBackToExam) {
+        btnTeacherBackToExam.addEventListener("click", () => {
+            if (!state.isTeacher) return;
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            DOM.resultScreen.classList.remove("active");
+            DOM.examScreen.classList.add("active");
+            if (!state.globalInterval) initExamTimers();
+            loadSkillPart(state.activeSkill || "listening", state.activePart || 1);
+            showToast("↩️ Đã quay lại giao diện đề thi.", "info");
+        });
+    }
     
     // Toggle navigation bar collapse
     DOM.btnToggleMenu.addEventListener("click", () => {
@@ -1559,8 +1768,8 @@ function updateBottomNavPills() {
         // Clear active and locked states
         pill.classList.remove("active", "answered", "visited", "locked");
         
-        // Lock pills of other skills
-        if (skill !== state.activeSkill) {
+        // Lock pills of other skills (Teachers have full freedom across all skills & parts!)
+        if (!state.isTeacher && skill !== state.activeSkill) {
             pill.classList.add("locked");
         }
         
@@ -1615,7 +1824,7 @@ function updateBottomNavPills() {
 // ==========================================================================
 // 12. Exam Submit & Scores Calculation
 // ==========================================================================
-async function submitExam() {
+async function submitExam(silent = false) {
     // 1. Stop global timer interval
     if (state.globalInterval) {
         clearInterval(state.globalInterval);
@@ -1682,7 +1891,10 @@ async function submitExam() {
         };
     });
     
-    showToast("Bài thi của bạn đã được nộp!", "success");
+    applyTeacherModeUI();
+    if (!silent) {
+        showToast("Bài thi của bạn đã được nộp!", "success");
+    }
 }
 
 // Helper: Escape plain text safely for HTML
@@ -2375,10 +2587,10 @@ function attachLockGateListeners() {
         
         const upperName = studentName.toUpperCase();
         const upperClass = studentClass.toUpperCase();
-        const isTeacher = (upperName === 'PTMN' && upperClass === 'GV');
+        const isTeacher = isTeacherAccount(studentName, studentClass);
         
         const bannedClasses = ['CB201', 'CB202', 'B220'];
-        if (bannedClasses.includes(upperClass)) {
+        if (!isTeacher && bannedClasses.includes(upperClass)) {
             DOM.lockErrorMsg.style.display = "flex";
             DOM.lockErrorText.textContent = `Lớp ${studentClass} đã kết thúc khóa học và không được phép đăng nhập!`;
             shakeLockCard();
@@ -2429,9 +2641,12 @@ function attachLockGateListeners() {
             state.candidateName = studentName;
             state.candidateClass = studentClass;
             state.candidateAccount = accountId;
+            state.isTeacher = isTeacher;
             
-            // Send login record to Google Form
-            sendLoginToGoogleForm(studentName, studentClass, accountId);
+            // Send login record to Google Form (skip for Teacher accounts to keep student sheet clean)
+            if (!isTeacher) {
+                sendLoginToGoogleForm(studentName, studentClass, accountId);
+            }
             
             // Clear password field
             DOM.lockPassword.value = "";
@@ -2487,8 +2702,15 @@ if (DOM.btnListeningPlay) {
         const partData = state.testData.listening.find(p => p.partId === state.activePart);
         if (!partData || !partData.audioUrl) return;
         
-        if (state.listeningAudioPlayed[state.activePart]) {
+        if (!state.isTeacher && state.listeningAudioPlayed[state.activePart]) {
             showToast("Bạn đã nghe bài này rồi. Thí sinh chỉ được nghe 1 lần.", "warning");
+            return;
+        }
+
+        // Teacher Freedom Mode: toggle pause/play
+        if (state.isTeacher && state.listeningAudioElement && !state.listeningAudioElement.paused) {
+            state.listeningAudioElement.pause();
+            DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-play'></i>";
             return;
         }
         
@@ -2503,10 +2725,15 @@ if (DOM.btnListeningPlay) {
                 }
             });
             state.listeningAudioElement.addEventListener("ended", () => {
-                state.listeningAudioPlayed[state.activePart] = true;
-                DOM.btnListeningPlay.disabled = true;
-                DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-lock'></i>";
-                showToast("Đã nghe xong băng Audio.", "info");
+                if (state.isTeacher) {
+                    DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-rotate-right'></i>";
+                    showToast("Đã phát hết băng Audio (GV có thể bấm nghe lại bất cứ lúc nào).", "info");
+                } else {
+                    state.listeningAudioPlayed[state.activePart] = true;
+                    DOM.btnListeningPlay.disabled = true;
+                    DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-lock'></i>";
+                    showToast("Đã nghe xong băng Audio.", "info");
+                }
             });
             state.listeningAudioElement.addEventListener("error", (e) => {
                 showToast("Lỗi tải file âm thanh. Vui lòng kiểm tra lại file âm thanh.", "error");
@@ -2514,13 +2741,28 @@ if (DOM.btnListeningPlay) {
         }
         
         state.listeningAudioElement.play().then(() => {
-            DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-volume-high'></i>";
-            showToast("Bắt đầu phát Audio bài nghe...", "info");
+            DOM.btnListeningPlay.innerHTML = state.isTeacher ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
+            if (!state.isTeacher) showToast("Bắt đầu phát Audio bài nghe...", "info");
         }).catch(err => {
             console.error("Audio play error:", err);
             showToast("Không thể phát audio: " + err.message, "error");
         });
     });
+
+    // Teacher seekable timeline click for single player (Part 1)
+    const topSingleTimeline = document.querySelector("#listening-single-player .listening-player-timeline");
+    if (topSingleTimeline) {
+        topSingleTimeline.addEventListener("click", (e) => {
+            if (!state.isTeacher) return;
+            if (state.listeningAudioElement && state.listeningAudioElement.duration) {
+                const rect = topSingleTimeline.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                state.listeningAudioElement.currentTime = ratio * state.listeningAudioElement.duration;
+            } else {
+                showToast("Hãy bấm Play trước rồi bấm lên thanh tiến trình để tua.", "info");
+            }
+        });
+    }
 }
 
 function formatAudioTime(secs) {

@@ -9,7 +9,7 @@
     <!-- Font Awesome for beautiful icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core styles -->
-    <link rel="stylesheet" href="styles.css?v=20261128">
+    <link rel="stylesheet" href="styles.css?v=20261129">
 </head>
 <body>
 
@@ -271,6 +271,10 @@
                     <button id="btn-start-exam" class="btn btn-success btn-full btn-large ripple">
                         NHẬN ĐỀ
                     </button>
+
+                    <button id="btn-teacher-quick-solutions" class="btn btn-teacher-accent btn-full ripple" style="display:none; margin-top: 10px;">
+                        <i class="fa-solid fa-crown"></i> XEM ĐÁP ÁN &amp; BÀI MẪU NGAY
+                    </button>
                     
                     <div class="back-link">
                         hoặc <a href="#" id="btn-logout-exam"><i class="fa-solid fa-right-from-bracket"></i> Thoát / Đăng nhập tài khoản khác</a>
@@ -306,6 +310,22 @@
                 </div>
 
                 <div class="exam-actions">
+                    <div id="teacher-exam-tools" class="teacher-exam-tools" style="display:none;">
+                        <span class="teacher-mode-pill" title="Tài khoản Giáo viên - Mở toàn bộ quyền tự do">
+                            <i class="fa-solid fa-crown"></i> GV TỰ DO
+                        </span>
+                        <select id="teacher-test-switcher" class="teacher-test-switcher" title="Đổi đề thi nhanh">
+                            <option value="VSTEPTEST01">Đề 01</option>
+                            <option value="VSTEPTEST02">Đề 02</option>
+                            <option value="VSTEPTEST03">Đề 03</option>
+                        </select>
+                        <button type="button" id="btn-teacher-toggle-timer" class="btn-teacher-tool" title="Tạm dừng / Chạy tiếp đồng hồ">
+                            <i class="fa-solid fa-pause"></i> <span>Dừng giờ</span>
+                        </button>
+                        <button type="button" id="btn-teacher-view-answers" class="btn-teacher-tool btn-teacher-answers" title="Xem nhanh đáp án & bài mẫu 4 kỹ năng">
+                            <i class="fa-solid fa-book-open"></i> <span>Đáp án</span>
+                        </button>
+                    </div>
                     <span class="answered-ratio" id="answered-ratio-lbl">Đã trả lời: 0/35</span>
                     <button id="btn-submit-exam" class="btn btn-submit ripple">Nộp bài</button>
                 </div>
@@ -599,6 +619,17 @@
                 </div>
 
                 <div class="result-action-footer">
+                    <div id="teacher-result-tools" class="teacher-result-tools" style="display:none;">
+                        <span class="teacher-mode-pill"><i class="fa-solid fa-crown"></i> ĐỔI ĐỀ XEM ĐÁP ÁN:</span>
+                        <select id="teacher-result-test-switcher" class="teacher-test-switcher">
+                            <option value="VSTEPTEST01">VSTEP MOCK TEST 01</option>
+                            <option value="VSTEPTEST02">VSTEP MOCK TEST 02</option>
+                            <option value="VSTEPTEST03">VSTEP MOCK TEST 03</option>
+                        </select>
+                        <button type="button" id="btn-teacher-back-to-exam" class="btn btn-teacher-accent ripple">
+                            <i class="fa-solid fa-arrow-left"></i> Quay lại xem đề thi
+                        </button>
+                    </div>
                     <button id="btn-restart-exam" class="btn btn-primary ripple">
                         <i class="fa-solid fa-rotate-left"></i> Thực hiện lại bài thi
                     </button>
@@ -609,7 +640,7 @@
     </div>
 
     <!-- Load the data file -->
-    <script src="data.js?v=20261128"></script>
+    <script src="data.js?v=20261129"></script>
     <!-- Firebase Compat SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -617,6 +648,6 @@
     <script>window.VSTEP_ROOM_SKILL = 'vstep';</script>
     <script src="exam_room.js?v=20261118"></script>
     <!-- Load the app engine script -->
-    <script src="app.js?v=20261128"></script>
+    <script src="app.js?v=20261129"></script>
 </body>
 </html>

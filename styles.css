@@ -3023,3 +3023,145 @@ body.dark-mode .login-footer-signature a:hover,
 body.dark-theme .login-footer-signature a:hover {
     color: #38bdf8;
 }
+
+/* ==========================================================================
+   TEACHER FREEDOM MODE TOOLS & AUDIO SEEK STYLES
+   ========================================================================== */
+.btn-teacher-accent {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #ffffff;
+    border: none;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-teacher-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.45);
+}
+
+.teacher-exam-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #f59e0b;
+    border-radius: 999px;
+    margin-right: 6px;
+    flex-wrap: wrap;
+}
+
+.teacher-mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #92400e;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+.teacher-mode-pill i {
+    color: #d97706;
+}
+
+.teacher-test-switcher {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1.5px solid #f59e0b;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit;
+}
+
+.btn-teacher-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #d97706;
+    background: #ffffff;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+}
+.btn-teacher-tool:hover {
+    background: #fef3c7;
+}
+.btn-teacher-tool.paused {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+}
+.btn-teacher-tool.btn-teacher-answers {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    border-color: transparent;
+}
+.btn-teacher-tool.btn-teacher-answers:hover {
+    opacity: 0.92;
+}
+
+body.teacher-mode .exam-timer-capsule {
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+body.teacher-mode .exam-timer-capsule:hover {
+    transform: scale(1.03);
+}
+.exam-timer-capsule.timer-paused {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #b45309 !important;
+}
+
+.teacher-result-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    background: #fffbeb;
+    border: 1.5px solid #f59e0b;
+    border-radius: 14px;
+}
+
+.result-action-footer {
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.teacher-seekable-timeline {
+    cursor: pointer !important;
+    height: 10px !important;
+    transition: transform 0.15s ease;
+}
+.teacher-seekable-timeline:hover {
+    transform: scaleY(1.25);
+}
+
+.listening-compliance-warning.teacher-audio-notice {
+    color: #0369a1 !important;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 700;
+}
+.listening-compliance-warning.teacher-audio-notice i {
+    color: #d97706 !important;
+}
