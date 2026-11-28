@@ -1671,18 +1671,188 @@ async function submitExam() {
     // Hide details panel
     DOM.resultDetailsPanel.style.display = "none";
     
-    // Attach buttons for detail listings
+    // Attach buttons for detail listings (use onclick to avoid duplicate listeners on restart)
     document.querySelectorAll(".btn-view-skill-results").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.onclick = () => {
             const skill = btn.dataset.target;
+            document.querySelectorAll(".score-card").forEach(c => c.classList.remove("active-skill-card"));
+            const parentCard = btn.closest(".score-card");
+            if (parentCard) parentCard.classList.add("active-skill-card");
             renderResultDetails(skill);
-        });
+        };
     });
     
     showToast("Bài thi của bạn đã được nộp!", "success");
 }
 
+// Helper: Escape plain text safely for HTML
+function escapeHtmlSafe(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+// Helper: Render a single B1/B2 Speaking answer box (Miss Nguyet signature style)
+function buildSpeakingLevelBox(level, htmlText, viText) {
+    const isB1 = level === "b1";
+    const badgeLabel = isB1 ? "B1 LEVEL" : "B2 LEVEL";
+    const levelClass = isB1 ? "spk-level-b1" : "spk-level-b2";
+    const badgeClass = isB1 ? "b1" : "b2";
+    const accentColor = isB1 ? "#0284c7" : "#15803d";
+
+    return `
+        <div class="spk-level-box ${levelClass}" data-level="${level}">
+            <div class="spk-level-top">
+                <span class="spk-level-badge ${badgeClass}">${badgeLabel}</span>
+                <button type="button" class="spk-tts-btn" onclick="playMockTestTTS(this)">
+                    <i class="fa-solid fa-volume-high"></i> <span>Nghe đọc mẫu</span>
+                </button>
+            </div>
+            <div class="spk-level-text">${htmlText}</div>
+            ${viText ? `
+            <div class="spk-trans-wrap">
+                <button type="button" class="spk-trans-toggle" style="color:${accentColor};" onclick="toggleSpkTranslation(this)">
+                    <i class="fa-solid fa-language"></i> <span>Vietnamese meaning</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
+                </button>
+                <div class="spk-trans-body" style="display:none;">${viText}</div>
+            </div>` : ""}
+        </div>
+    `;
+}
+
+// Helper: Render rich Speaking Solution Card matching Miss Nguyet's SPEAKING MOCK TESTS UI
+function buildSpeakingSolutionHTML(part) {
+    const sd = part.solutionData;
+    if (!sd) {
+        return `
+            <div class="model-solution-box">
+                <p style="font-weight:800; color:var(--color-violet); margin-bottom:10px;"><i class="fa-solid fa-lightbulb"></i> Ý TƯỞNG GỢI Ý (SAMPLE SOLUTIONS):</p>
+                <div>${part.solution || "Chưa có bài mẫu."}</div>
+            </div>
+        `;
+    }
+
+    let innerHTML = "";
+    if (sd.type === "part1") {
+        innerHTML = sd.topics.map((topic, tIdx) => `
+            <div class="spk-topic-card">
+                <div class="spk-topic-header">
+                    <i class="fa-solid ${topic.icon || "fa-comments"}"></i>
+                    <span>${topic.title}</span>
+                    <span class="spk-topic-vi">(${topic.titleVi})</span>
+                </div>
+                <div class="spk-questions-list">
+                    ${topic.questions.map(item => `
+                        <div class="spk-q-item">
+                            <div class="spk-q-title">
+                                <span>${item.q}</span>
+                                <span class="spk-q-vi">(${item.qVi})</span>
+                            </div>
+                            <div class="spk-levels-stack">
+                                ${buildSpeakingLevelBox("b1", item.b1, item.b1Vi)}
+                                ${buildSpeakingLevelBox("b2", item.b2, item.b2Vi)}
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        `).join("");
+    } else if (sd.type === "part2") {
+        const vocabHTML = (sd.vocab && sd.vocab.length) ? `
+            <div class="spk-vocab-card">
+                <div class="spk-vocab-header"><i class="fa-solid fa-bookmark"></i> TỪ VỰNG GHI ĐIỂM (KEY VOCABULARY)</div>
+                <div class="spk-vocab-grid">
+                    ${sd.vocab.map(([en, vi]) => `
+                        <div class="spk-vocab-pill">
+                            <strong>${en}</strong>
+                            <span>${vi}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        ` : "";
+
+        innerHTML = `
+            <div class="spk-topic-card">
+                <div class="spk-situation-banner">
+                    <div class="spk-situation-meta">
+                        <span class="spk-chosen-badge"><i class="fa-solid fa-star"></i> Phương án gợi ý: ${sd.chosenOption}</span>
+                    </div>
+                    <p class="spk-situation-vi"><strong>Tóm tắt tình huống:</strong> ${sd.situationVi}</p>
+                </div>
+                <div class="spk-levels-stack">
+                    ${buildSpeakingLevelBox("b1", sd.b1, sd.b1Vi)}
+                    ${buildSpeakingLevelBox("b2", sd.b2, sd.b2Vi)}
+                </div>
+                ${vocabHTML}
+            </div>
+        `;
+    } else if (sd.type === "part3") {
+        const followupsHTML = (sd.followups && sd.followups.length) ? `
+            <div class="spk-topic-card" style="margin-top: 18px;">
+                <div class="spk-topic-header spk-followup-header">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>FOLLOW-UP QUESTIONS</span>
+                    <span class="spk-topic-vi">(Câu hỏi mở rộng)</span>
+                </div>
+                <div class="spk-questions-list">
+                    ${sd.followups.map(item => `
+                        <div class="spk-q-item">
+                            <div class="spk-q-title">
+                                <span>${item.q}</span>
+                                <span class="spk-q-vi">(${item.qVi})</span>
+                            </div>
+                            <div class="spk-levels-stack">
+                                ${buildSpeakingLevelBox("b1", item.b1, item.b1Vi)}
+                                ${buildSpeakingLevelBox("b2", item.b2, item.b2Vi)}
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        ` : "";
+
+        innerHTML = `
+            <div class="spk-topic-card">
+                <div class="spk-situation-banner">
+                    <p class="spk-situation-vi"><strong>Tóm tắt chủ đề:</strong> ${sd.topicVi}</p>
+                </div>
+                <div class="spk-levels-stack">
+                    ${buildSpeakingLevelBox("b1", sd.b1, sd.b1Vi)}
+                    ${buildSpeakingLevelBox("b2", sd.b2, sd.b2Vi)}
+                </div>
+            </div>
+            ${followupsHTML}
+        `;
+    }
+
+    return `
+        <div class="spk-solution-wrapper" data-part-id="${part.partId}">
+            <div class="spk-solution-toolbar">
+                <div class="spk-toolbar-title">
+                    <i class="fa-solid fa-book-open-reader"></i> BÀI GIẢI MẪU CHI TIẾT (B1 &amp; B2)
+                </div>
+                <div class="spk-filter-pills">
+                    <button type="button" class="spk-filter-btn active" data-filter="all" onclick="filterSpeakingLevel(this, 'all')">🔀 Cả B1 &amp; B2</button>
+                    <button type="button" class="spk-filter-btn" data-filter="b1" onclick="filterSpeakingLevel(this, 'b1')">🌟 Chỉ B1</button>
+                    <button type="button" class="spk-filter-btn" data-filter="b2" onclick="filterSpeakingLevel(this, 'b2')">🏆 Chỉ B2</button>
+                </div>
+            </div>
+            <div class="spk-solution-body">
+                ${innerHTML}
+            </div>
+        </div>
+    `;
+}
+
 function renderResultDetails(skill) {
+    // Stop any running TTS when switching result panels
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
     DOM.resultDetailsPanel.style.display = "block";
     
     const panelTitle = DOM.detailsPanelTitle;
@@ -1691,134 +1861,208 @@ function renderResultDetails(skill) {
     body.innerHTML = "";
     
     if (skill === "listening") {
-        panelTitle.textContent = "Chi tiết bài làm - NGHE (LISTENING)";
+        panelTitle.innerHTML = `<i class="fa-solid fa-headphones text-violet"></i> Chi tiết bài làm - NGHE (LISTENING)`;
         
+        let correctCount = 0, wrongCount = 0, skipCount = 0;
+        state.testData.listening.forEach(part => {
+            part.questions.forEach(q => {
+                const ua = state.answers.listening[q.id];
+                if (!ua) skipCount++;
+                else if (ua === q.correctAnswer) correctCount++;
+                else wrongCount++;
+            });
+        });
+        const summaryBar = document.createElement("div");
+        summaryBar.className = "result-summary-strip";
+        summaryBar.innerHTML = `
+            <span class="summary-chip chip-correct"><i class="fa-solid fa-circle-check"></i> Đúng: <strong>${correctCount}</strong></span>
+            <span class="summary-chip chip-wrong"><i class="fa-solid fa-circle-xmark"></i> Sai: <strong>${wrongCount}</strong></span>
+            <span class="summary-chip chip-skip"><i class="fa-solid fa-circle-minus"></i> Chưa làm: <strong>${skipCount}</strong></span>
+        `;
+        body.appendChild(summaryBar);
+
         state.testData.listening.forEach(part => {
             const partHeader = document.createElement("div");
             partHeader.className = "part-results-divider";
-            partHeader.innerHTML = `<h4 style="margin: 20px 0 10px 0; color: var(--color-violet); border-bottom: 2px solid var(--border-color); padding-bottom:6px;">${part.title.toUpperCase()}</h4>`;
+            partHeader.innerHTML = `<h4 class="result-part-heading heading-violet"><i class="fa-solid fa-layer-group"></i> ${(part.title || ("Part " + part.partId)).toUpperCase()}</h4>`;
             body.appendChild(partHeader);
             
             part.questions.forEach(q => {
                 const qRow = document.createElement("div");
-                qRow.className = "result-detail-q-row";
-                
-                const userAns = state.answers.listening[q.id] || "Không trả lời";
+                const userAns = state.answers.listening[q.id];
                 const isCorrect = userAns === q.correctAnswer;
+                qRow.className = `result-detail-q-row result-q-card ${isCorrect ? "card-correct" : "card-incorrect"}`;
+                
+                const userAnsDisplay = userAns
+                    ? `${userAns} (${q.options[ord(userAns)] || ""})`
+                    : "Không trả lời";
+                const correctAnsDisplay = `${q.correctAnswer} (${q.options[ord(q.correctAnswer)] || ""})`;
                 
                 qRow.innerHTML = `
                     <div class="result-q-meta">
-                        <span>Câu hỏi ${q.id}</span>
-                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">${isCorrect ? "Đúng" : "Sai"}</span>
+                        <span class="result-q-num-pill">Câu hỏi ${q.id}</span>
+                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                            <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"}"></i> ${isCorrect ? "Đúng" : (userAns ? "Sai" : "Chưa làm")}
+                        </span>
                     </div>
-                    <p style="font-weight:600; font-size:14px; margin-bottom:8px;">${q.id}. ${q.question}</p>
-                    <p style="font-size:12px; color: var(--text-muted); margin-bottom:8px;">Dịch nghĩa: ${q.translation}</p>
-                    <div class="result-ans-info">
-                        <div>Lựa chọn của bạn: <strong class="${isCorrect ? "text-emerald" : "text-red"}">${userAns}</strong></div>
-                        <div>Đáp án đúng: <strong class="text-emerald">${q.correctAnswer} (${q.options[ord(q.correctAnswer)]})</strong></div>
+                    <div class="result-q-prompt">${q.id}. ${q.question}</div>
+                    ${q.translation ? `<p class="result-q-translation"><i class="fa-solid fa-language"></i> Dịch nghĩa: ${q.translation}</p>` : ""}
+                    <div class="result-ans-info result-ans-grid">
+                        <div class="ans-pill ${isCorrect ? "ans-pill-correct" : "ans-pill-wrong"}">
+                            <span class="ans-pill-label">Lựa chọn của bạn:</span>
+                            <strong>${userAnsDisplay}</strong>
+                        </div>
+                        <div class="ans-pill ans-pill-key">
+                            <span class="ans-pill-label">Đáp án đúng:</span>
+                            <strong>${correctAnsDisplay}</strong>
+                        </div>
                     </div>
                     
-                    <button class="toggle-transcript-btn" onclick="toggleResultTranscript(${q.id})">
-                        <i class="fa-solid fa-file-lines"></i> Xem giải thích & Transcript
+                    <button type="button" class="toggle-transcript-btn" onclick="toggleResultTranscript(${q.id}, this)">
+                        <i class="fa-solid fa-file-lines"></i> <span>Xem giải thích &amp; Transcript</span>
                     </button>
                     
                     <div id="transcript-box-${q.id}" class="result-transcript-box" style="display:none;">
-                        <p style="font-weight:700; margin-bottom:6px;">Audio Transcript:</p>
-                        <p style="margin-bottom:10px; font-style:italic;">${q.transcript}</p>
-                        <p style="font-weight:700; margin-bottom:6px;">Bản dịch nghĩa:</p>
-                        <p style="color:var(--text-muted);">${q.transcriptTranslation}</p>
+                        <div class="transcript-block-title"><i class="fa-solid fa-headphones"></i> Audio Transcript &amp; Dẫn chứng:</div>
+                        <div class="transcript-block-content">${q.transcript || ""}</div>
+                        ${q.transcriptTranslation ? `
+                        <div class="transcript-block-title" style="margin-top:14px;"><i class="fa-solid fa-language"></i> Bản dịch tiếng Việt:</div>
+                        <div class="transcript-block-content transcript-vi">${q.transcriptTranslation}</div>` : ""}
                     </div>
                 `;
                 body.appendChild(qRow);
             });
         });
     } else if (skill === "reading") {
-        panelTitle.textContent = "Chi tiết bài làm - ĐỌC (READING)";
+        panelTitle.innerHTML = `<i class="fa-solid fa-book-open text-emerald"></i> Chi tiết bài làm - ĐỌC (READING)`;
         
+        let correctCount = 0, wrongCount = 0, skipCount = 0;
         state.testData.reading.parts.forEach(part => {
+            part.questions.forEach(q => {
+                const ua = state.answers.reading[q.id];
+                if (!ua) skipCount++;
+                else if (ua === q.correctAnswer) correctCount++;
+                else wrongCount++;
+            });
+        });
+        const summaryBar = document.createElement("div");
+        summaryBar.className = "result-summary-strip";
+        summaryBar.innerHTML = `
+            <span class="summary-chip chip-correct"><i class="fa-solid fa-circle-check"></i> Đúng: <strong>${correctCount}</strong></span>
+            <span class="summary-chip chip-wrong"><i class="fa-solid fa-circle-xmark"></i> Sai: <strong>${wrongCount}</strong></span>
+            <span class="summary-chip chip-skip"><i class="fa-solid fa-circle-minus"></i> Chưa làm: <strong>${skipCount}</strong></span>
+        `;
+        body.appendChild(summaryBar);
+
+        state.testData.reading.parts.forEach((part, idx) => {
+            const safeTitle = part.title || `Reading Passage ${part.partId || (idx + 1)}`;
             const partHeader = document.createElement("div");
             partHeader.className = "part-results-divider";
-            partHeader.innerHTML = `<h4 style="margin: 20px 0 10px 0; color: var(--color-emerald); border-bottom: 2px solid var(--border-color); padding-bottom:6px;">${part.title}</h4>`;
+            partHeader.innerHTML = `<h4 class="result-part-heading heading-emerald"><i class="fa-solid fa-book-open"></i> ${safeTitle.toUpperCase()}</h4>`;
             body.appendChild(partHeader);
             
             part.questions.forEach(q => {
                 const qRow = document.createElement("div");
-                qRow.className = "result-detail-q-row";
-                
-                const userAns = state.answers.reading[q.id] || "Không trả lời";
+                const userAns = state.answers.reading[q.id];
                 const isCorrect = userAns === q.correctAnswer;
+                qRow.className = `result-detail-q-row result-q-card ${isCorrect ? "card-correct" : "card-incorrect"}`;
+                
+                const userAnsDisplay = userAns
+                    ? `${userAns} (${q.options[ord(userAns)] || ""})`
+                    : "Không trả lời";
+                const correctAnsDisplay = `${q.correctAnswer} (${q.options[ord(q.correctAnswer)] || ""})`;
                 
                 qRow.innerHTML = `
                     <div class="result-q-meta">
-                        <span>Câu hỏi ${q.id}</span>
-                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">${isCorrect ? "Đúng" : "Sai"}</span>
+                        <span class="result-q-num-pill">Câu hỏi ${q.id}</span>
+                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                            <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"}"></i> ${isCorrect ? "Đúng" : (userAns ? "Sai" : "Chưa làm")}
+                        </span>
                     </div>
-                    <p style="font-weight:600; font-size:14px; margin-bottom:8px;">${q.id}. ${q.question}</p>
-                    <div class="result-ans-info">
-                        <div>Lựa chọn của bạn: <strong class="${isCorrect ? "text-emerald" : "text-red"}">${userAns}</strong></div>
-                        <div>Đáp án đúng: <strong class="text-emerald">${q.correctAnswer} (${q.options[ord(q.correctAnswer)]})</strong></div>
+                    <div class="result-q-prompt">${q.id}. ${q.question}</div>
+                    <div class="result-ans-info result-ans-grid">
+                        <div class="ans-pill ${isCorrect ? "ans-pill-correct" : "ans-pill-wrong"}">
+                            <span class="ans-pill-label">Lựa chọn của bạn:</span>
+                            <strong>${userAnsDisplay}</strong>
+                        </div>
+                        <div class="ans-pill ans-pill-key">
+                            <span class="ans-pill-label">Đáp án đúng:</span>
+                            <strong>${correctAnsDisplay}</strong>
+                        </div>
                     </div>
                 `;
                 body.appendChild(qRow);
             });
         });
     } else if (skill === "writing") {
-        panelTitle.textContent = "Bài làm của thí sinh & Bài mẫu - VIẾT (WRITING)";
+        panelTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-amber"></i> Bài làm của thí sinh &amp; Bài mẫu - VIẾT (WRITING)`;
         
         state.testData.writing.parts.forEach(part => {
-            const userResponse = state.answers.writing[part.partId.toString()] || "Không làm bài";
-            const wordCount = userResponse.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const rawResponse = (state.answers.writing[part.partId.toString()] || "").trim();
+            const userResponse = rawResponse || "Không làm bài";
+            const wordCount = rawResponse ? rawResponse.split(/\s+/).filter(w => w.length > 0).length : 0;
+            const minWords = part.partId === 1 ? 120 : 250;
+            const metTarget = wordCount >= minWords;
             
             const div = document.createElement("div");
             div.className = "writing-response-view";
             div.innerHTML = `
-                <h4 style="margin: 20px 0 10px 0; color: var(--color-amber); border-bottom: 2px solid var(--border-color); padding-bottom:6px;">${part.title}</h4>
-                <div style="font-size:13px; font-weight:700; margin-bottom:6px; color:#475569;">ĐỀ BÀI:</div>
-                <div class="prompt-text-box" style="padding:14px; margin-bottom:16px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; line-height:1.6;">${part.prompt}</div>
-                <div style="font-size:13px; font-weight:700; margin-bottom:6px; color:#475569;">BÀI LÀM CỦA BẠN (Số từ: <span class="text-violet" style="font-weight:800;">${wordCount}</span>):</div>
-                <textarea readonly style="width:100%; min-height:120px; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#f1f5f9; font-family:inherit; font-size:14px; margin-bottom:24px;">${userResponse}</textarea>
+                <h4 class="result-part-heading heading-amber"><i class="fa-solid fa-pen-fancy"></i> ${part.title}</h4>
+                <div class="result-sub-label"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI:</div>
+                <div class="prompt-text-box result-prompt-card">${part.prompt}</div>
+                <div class="result-sub-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span><i class="fa-solid fa-user-pen"></i> BÀI LÀM CỦA BẠN:</span>
+                    <span class="word-count-pill ${metTarget ? "wc-good" : "wc-low"}">
+                        ${wordCount} từ (Yêu cầu tối thiểu: ${minWords} từ)
+                    </span>
+                </div>
+                <textarea readonly class="result-user-textarea">${escapeHtmlSafe(userResponse)}</textarea>
                 
-                <div class="model-solution-wrapper" style="border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); background: #fff; margin-bottom: 30px;">
-                    <div style="background: #f8fafc; padding: 12px 16px; border-bottom: 1px solid #cbd5e1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                        <div style="font-weight:800; color:#1e293b; font-size:14px; display:flex; align-items:center; gap:8px;">
-                            <i class="fa-solid fa-lightbulb text-amber" style="font-size:16px;"></i> BÀI GIẢI MẪU THAM KHẢO
+                <div class="model-solution-wrapper">
+                    <div class="model-solution-header">
+                        <div class="model-solution-title">
+                            <i class="fa-solid fa-lightbulb text-amber"></i> BÀI GIẢI MẪU THAM KHẢO (B1 &amp; B2)
                         </div>
-                        <div class="solution-tabs" style="display:flex; gap:8px; background:#e2e8f0; padding:4px; border-radius:8px;">
-                            <button type="button" class="tab-btn active" data-target="b1-${part.partId}" style="padding:6px 16px; border:none; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; background:var(--color-violet); color:#fff;">🌟 Trình độ B1</button>
-                            ${part.solutionB2 ? `<button type="button" class="tab-btn" data-target="b2-${part.partId}" style="padding:6px 16px; border:none; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; transition:all 0.2s; background:transparent; color:#475569;">🏆 Trình độ B2</button>` : ""}
+                        <div class="solution-tabs">
+                            <button type="button" class="tab-btn active-b1" data-target="b1-${part.partId}">🌟 Trình độ B1</button>
+                            ${part.solutionB2 ? `<button type="button" class="tab-btn" data-target="b2-${part.partId}">🏆 Trình độ B2</button>` : ""}
                         </div>
                     </div>
 
-                    <div class="tab-content" id="b1-${part.partId}" style="padding: 24px;">
-                        <div style="margin-bottom:20px;">
-                            <div style="font-size:12px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Bài viết mẫu B1</div>
-                            <div style="font-size:15px; line-height:1.8; color:#1e293b; background:#fdf4ff; border-left:4px solid var(--color-violet); padding:18px; border-radius:6px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); white-space: pre-line;">${part.solutionB1 || ""}</div>
+                    <div class="tab-content" id="b1-${part.partId}">
+                        <div class="sol-section-block">
+                            <div class="sol-block-badge badge-b1"><i class="fa-solid fa-star"></i> Bài viết mẫu B1</div>
+                            <div class="sol-essay-box essay-b1">${part.solutionB1 || ""}</div>
                         </div>
                         ${part.vocabularyB1 ? `
-                        <div style="margin-bottom:20px;">
-                            <div style="font-size:12px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B1</div>
-                            <div style="font-size:14px; line-height:1.7; color:#1e293b; background:#ecfdf5; border:1px solid #a7f3d0; padding:16px; border-radius:6px;">${part.vocabularyB1}</div>
+                        <div class="sol-section-block">
+                            <div class="sol-block-badge badge-vocab"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B1</div>
+                            <div class="sol-vocab-box">${part.vocabularyB1}</div>
                         </div>` : ""}
-                        <div>
-                            <div style="font-size:12px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-language"></i> Bản dịch tiếng Việt B1</div>
-                            <div style="font-size:14px; line-height:1.7; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; padding:16px; border-radius:6px; white-space: pre-line;">${part.translationB1 || ""}</div>
+                        <div class="sol-section-block">
+                            <button type="button" class="spk-trans-toggle" style="color:#0284c7;" onclick="toggleSpkTranslation(this)">
+                                <i class="fa-solid fa-language"></i> <span>Xem bản dịch tiếng Việt B1</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
+                            </button>
+                            <div class="sol-translation-box" style="display:none;">${part.translationB1 || ""}</div>
                         </div>
                     </div>
 
                     ${part.solutionB2 ? `
-                    <div class="tab-content" id="b2-${part.partId}" style="padding: 24px; display: none;">
-                        <div style="margin-bottom:20px;">
-                            <div style="font-size:12px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">Bài viết mẫu B2</div>
-                            <div style="font-size:15px; line-height:1.8; color:#1e293b; background:#ecfdf5; border-left:4px solid #10b981; padding:18px; border-radius:6px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); white-space: pre-line;">${part.solutionB2}</div>
+                    <div class="tab-content" id="b2-${part.partId}" style="display: none;">
+                        <div class="sol-section-block">
+                            <div class="sol-block-badge badge-b2"><i class="fa-solid fa-trophy"></i> Bài viết mẫu B2</div>
+                            <div class="sol-essay-box essay-b2">${part.solutionB2}</div>
                         </div>
                         ${part.vocabularyB2 ? `
-                        <div style="margin-bottom:20px;">
-                            <div style="font-size:12px; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B2</div>
-                            <div style="font-size:14px; line-height:1.7; color:#1e293b; background:#ecfdf5; border:1px solid #a7f3d0; padding:16px; border-radius:6px;">${part.vocabularyB2}</div>
+                        <div class="sol-section-block">
+                            <div class="sol-block-badge badge-vocab"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B2</div>
+                            <div class="sol-vocab-box">${part.vocabularyB2}</div>
                         </div>` : ""}
-                        <div>
-                            <div style="font-size:12px; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-language"></i> Bản dịch tiếng Việt B2</div>
-                            <div style="font-size:14px; line-height:1.7; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; padding:16px; border-radius:6px; white-space: pre-line;">${part.translationB2 || ""}</div>
+                        <div class="sol-section-block">
+                            <button type="button" class="spk-trans-toggle" style="color:#15803d;" onclick="toggleSpkTranslation(this)">
+                                <i class="fa-solid fa-language"></i> <span>Xem bản dịch tiếng Việt B2</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
+                            </button>
+                            <div class="sol-translation-box" style="display:none;">${part.translationB2 || ""}</div>
                         </div>
                     </div>` : ""}
                 </div>
@@ -1828,14 +2072,8 @@ function renderResultDetails(skill) {
             const tabBtns = div.querySelectorAll(".tab-btn");
             tabBtns.forEach(btn => {
                 btn.addEventListener("click", () => {
-                    tabBtns.forEach(b => {
-                        b.style.background = "transparent";
-                        b.style.color = "#475569";
-                        b.classList.remove("active");
-                    });
-                    btn.style.background = btn.textContent.includes("B1") ? "var(--color-violet)" : "#10b981";
-                    btn.style.color = "#fff";
-                    btn.classList.add("active");
+                    tabBtns.forEach(b => b.classList.remove("active-b1", "active-b2"));
+                    btn.classList.add(btn.textContent.includes("B1") ? "active-b1" : "active-b2");
 
                     div.querySelectorAll(".tab-content").forEach(c => c.style.display = "none");
                     const targetId = btn.getAttribute("data-target");
@@ -1845,39 +2083,36 @@ function renderResultDetails(skill) {
             });
         });
     } else if (skill === "speaking") {
-        panelTitle.textContent = "Bài thu âm & Bài mẫu - NÓI (SPEAKING)";
+        panelTitle.innerHTML = `<i class="fa-solid fa-microphone-lines text-pink"></i> Bài thu âm &amp; Bài mẫu chi tiết - NÓI (SPEAKING)`;
         
         state.testData.speaking.parts.forEach(part => {
             const div = document.createElement("div");
             div.className = "speaking-audio-view";
             
-            // Create a temporary element ID to render audio element
             const audioId = `speaking-playback-audio-${part.partId}`;
             
             div.innerHTML = `
-                <h4 style="margin: 20px 0 10px 0; color: var(--color-pink); border-bottom: 2px solid var(--border-color); padding-bottom:6px;">${part.title}</h4>
-                <div style="font-size:13px; font-weight:700; margin-bottom:6px;">ĐỀ BÀI:</div>
-                <div class="prompt-text-box" style="padding:12px; margin-bottom:12px;">${part.prompt}</div>
-                <div style="font-size:13px; font-weight:700; margin-bottom:6px;">BẢN THU ÂM CỦA BẠN:</div>
-                <div id="speaking-playback-container-${part.partId}">
-                    <p class="text-muted" style="font-size:12px; font-style:italic;"><i class="fa-solid fa-spinner animate-pulse"></i> Đang tải file thu âm từ IndexedDB...</p>
+                <h4 class="result-part-heading heading-pink"><i class="fa-solid fa-microphone-lines"></i> ${part.title}</h4>
+                <div class="result-sub-label"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI:</div>
+                <div class="prompt-text-box result-prompt-card">${part.prompt}</div>
+                <div class="result-sub-label"><i class="fa-solid fa-waveform-lines fa-microphone"></i> BẢN THU ÂM CỦA BẠN:</div>
+                <div id="speaking-playback-container-${part.partId}" class="result-audio-card">
+                    <p class="text-muted" style="font-size:13px; font-style:italic;"><i class="fa-solid fa-spinner animate-pulse"></i> Đang tải file thu âm từ IndexedDB...</p>
                 </div>
                 
-                <div class="model-solution-box">
-                    <p style="font-weight:800; color:var(--color-violet); margin-bottom:10px;"><i class="fa-solid fa-lightbulb"></i> Ý TƯỞNG GỢI Ý (SAMPLE SOLUTIONS):</p>
-                    <div>${part.solution}</div>
-                </div>
+                ${buildSpeakingSolutionHTML(part)}
             `;
             body.appendChild(div);
             
             // Fetch audio blob from IndexedDB and render audio element
             VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
                 const container = document.getElementById(`speaking-playback-container-${part.partId}`);
+                if (!container) return;
                 if (blob) {
                     const audioUrl = URL.createObjectURL(blob);
                     container.innerHTML = `<audio controls id="${audioId}" src="${audioUrl}"></audio>`;
                 } else {
-                    container.innerHTML = `<p class="text-red" style="font-size:12px; font-weight:600;"><i class="fa-solid fa-triangle-exclamation"></i> Không có bản thu âm cho phần này.</p>`;
+                    container.innerHTML = `<p class="text-red" style="font-size:13px; font-weight:600; margin:0;"><i class="fa-solid fa-triangle-exclamation"></i> Không có bản thu âm cho phần này.</p>`;
                 }
             });
         });
@@ -1888,15 +2123,97 @@ function renderResultDetails(skill) {
 }
 
 // Global script helpers
-window.toggleResultTranscript = function(qid) {
+window.toggleResultTranscript = function(qid, btnEl) {
     const box = document.getElementById(`transcript-box-${qid}`);
     if (box) {
-        if (box.style.display === "none") {
-            box.style.display = "block";
-        } else {
-            box.style.display = "none";
+        const isHidden = box.style.display === "none";
+        box.style.display = isHidden ? "block" : "none";
+        if (btnEl) {
+            const span = btnEl.querySelector("span");
+            if (span) span.textContent = isHidden ? "Ẩn giải thích & Transcript" : "Xem giải thích & Transcript";
         }
     }
+};
+
+window.toggleSpkTranslation = function(btnEl) {
+    const body = btnEl.nextElementSibling;
+    const icon = btnEl.querySelector(".spk-chevron");
+    if (!body) return;
+    const isHidden = body.style.display === "none";
+    body.style.display = isHidden ? "block" : "none";
+    if (icon) {
+        icon.className = isHidden ? "fa-solid fa-chevron-up spk-chevron" : "fa-solid fa-chevron-down spk-chevron";
+    }
+};
+
+window.filterSpeakingLevel = function(btnEl, filter) {
+    const wrapper = btnEl.closest(".spk-solution-wrapper");
+    if (!wrapper) return;
+    wrapper.querySelectorAll(".spk-filter-btn").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+    wrapper.querySelectorAll(".spk-level-box").forEach(box => {
+        const lvl = box.getAttribute("data-level");
+        box.style.display = (filter === "all" || filter === lvl) ? "" : "none";
+    });
+};
+
+let currentSpeakingTTSBtn = null;
+window.playMockTestTTS = function(btnEl) {
+    if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt của bạn không hỗ trợ đọc mẫu (Text-to-Speech).", "error");
+        return;
+    }
+
+    const resetBtn = (b) => {
+        if (!b) return;
+        b.classList.remove("playing");
+        b.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Nghe đọc mẫu</span>`;
+    };
+
+    // If clicking the currently playing button, stop it
+    if (currentSpeakingTTSBtn === btnEl && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        resetBtn(btnEl);
+        currentSpeakingTTSBtn = null;
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+    resetBtn(currentSpeakingTTSBtn);
+
+    const levelBox = btnEl.closest(".spk-level-box");
+    const textEl = levelBox ? levelBox.querySelector(".spk-level-text") : null;
+    if (!textEl) return;
+
+    const cleanText = textEl.innerText.replace(/\s+/g, " ").trim();
+    if (!cleanText) return;
+
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = "en-US";
+    utter.rate = 0.94;
+    utter.pitch = 1.0;
+
+    // Pick a natural English voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred =
+        voices.find(v => /en[-_](US|GB)/i.test(v.lang) && /Samantha|Google US English|Google UK English|Daniel|Karen/i.test(v.name)) ||
+        voices.find(v => /^en/i.test(v.lang));
+    if (preferred) utter.voice = preferred;
+
+    currentSpeakingTTSBtn = btnEl;
+    btnEl.classList.add("playing");
+    btnEl.innerHTML = `<i class="fa-solid fa-stop"></i> <span>Đang đọc...</span>`;
+
+    utter.onend = () => {
+        resetBtn(btnEl);
+        if (currentSpeakingTTSBtn === btnEl) currentSpeakingTTSBtn = null;
+    };
+    utter.onerror = () => {
+        resetBtn(btnEl);
+        if (currentSpeakingTTSBtn === btnEl) currentSpeakingTTSBtn = null;
+    };
+
+    window.speechSynthesis.speak(utter);
 };
 
 // ==========================================================================
