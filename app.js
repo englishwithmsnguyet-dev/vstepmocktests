@@ -296,11 +296,11 @@ async function teacherSwitchTest(newTestId, stayOnResultScreen = false) {
     applyTeacherModeUI();
 
     if (stayOnResultScreen) {
+        const activeTabEl = document.querySelector(".result-skill-tab.active");
+        const prevSkill = activeTabEl ? activeTabEl.dataset.skillTab : "listening";
         await submitExam(true);
-        const currentOpen = document.querySelector(".score-card.active-skill-card .btn-view-skill-results");
-        if (currentOpen) {
-            renderResultDetails(currentOpen.dataset.target);
-        }
+        const targetTab = document.querySelector(`.result-skill-tab[data-skill-tab="${prevSkill}"]`);
+        if (targetTab) targetTab.click();
     } else {
         loadSkillPart(state.activeSkill || "listening", 1);
     }
@@ -1822,8 +1822,117 @@ function updateBottomNavPills() {
 }
 
 // ==========================================================================
-// 12. Exam Submit & Scores Calculation
+// 12. Exam Submit, VSTEP Scoring & Flagship 4-Skill Result Views
 // ==========================================================================
+function getVstepBandInfo(correct, total, answered) {
+    const rawTen = total > 0 ? (correct / total) * 10 : 0;
+    const vstepScore = Math.round(rawTen * 2) / 2; // VSTEP 0.5-point scale
+    if (!answered || answered <= 0) {
+        return {
+            score10: "0.0",
+            badge: "CHƯA LÀM",
+            cls: "band-empty",
+            label: "CHƯA CÓ BÀI LÀM",
+            sub: "Chưa ghi nhận câu trả lời nào để đánh giá bậc năng lực VSTEP."
+        };
+    }
+    if (vstepScore >= 8.5) {
+        return {
+            score10: vstepScore.toFixed(1),
+            badge: "BẬC 5 (C1)",
+            cls: "band-c1",
+            label: "🏅 ĐẠT CHUẨN C1 (VƯỢT CHUẨN B1 - B2)",
+            sub: "Xuất sắc! Kết quả vượt xa chuẩn đầu ra B1 (≥ 4.0) và B2 (≥ 6.0)."
+        };
+    }
+    if (vstepScore >= 6.0) {
+        return {
+            score10: vstepScore.toFixed(1),
+            badge: "BẬC 4 (B2)",
+            cls: "band-b2",
+            label: "🏅 ĐẠT CHUẨN B2 (ĐẠT CẢ B1 & B2)",
+            sub: "Chúc mừng! Bài thi đạt chuẩn B2 (≥ 6.0/10) theo khung năng lực VSTEP."
+        };
+    }
+    if (vstepScore >= 4.0) {
+        return {
+            score10: vstepScore.toFixed(1),
+            badge: "BẬC 3 (B1)",
+            cls: "band-b1",
+            label: "🏅 ĐẠT CHUẨN B1 (CHƯA ĐẠT B2)",
+            sub: "Bài thi đạt chuẩn B1 (≥ 4.0/10). Cần đạt từ 6.0/10 trở lên để đạt chuẩn B2."
+        };
+    }
+    return {
+        score10: vstepScore.toFixed(1),
+        badge: "DƯỚI B1",
+        cls: "band-fail",
+        label: "❌ CHƯA ĐẠT CHUẨN B1 - B2",
+        sub: "Cần đạt tối thiểu 4.0/10 để đạt chuẩn B1 và 6.0/10 để đạt chuẩn B2."
+    };
+}
+
+function evaluateWritingResponse(text, minWords) {
+    const clean = String(text || "").trim();
+    if (!clean) {
+        return {
+            badge: "Chưa làm bài",
+            badgeCls: "eval-empty",
+            tf: `Chưa có nội dung bài viết (Yêu cầu tối thiểu ${minWords} từ).`,
+            org: "Chưa có bố cục đoạn văn.",
+            voc: "Chưa có dữ liệu từ vựng để đánh giá.",
+            gra: "Chưa có câu văn để phân tích."
+        };
+    }
+    const words = clean.split(/\s+/).filter(Boolean);
+    const wordCount = words.length;
+    const paras = clean.split(/\n+/).map(p => p.trim()).filter(Boolean);
+    const sentences = clean.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z']/g, "")).filter(Boolean));
+    const lexicalRatio = words.length ? Math.round((uniqueWords.size / words.length) * 100) : 0;
+    const avgSentLen = sentences.length ? Math.round(wordCount / sentences.length) : wordCount;
+    const linkers = ["first", "second", "however", "moreover", "furthermore", "therefore", "in addition", "finally", "in conclusion", "because", "although", "for example", "to begin with", "on the other hand"];
+    const lowerText = clean.toLowerCase();
+    const usedLinkers = linkers.filter(l => lowerText.includes(l));
+
+    const metWords = wordCount >= minWords;
+    const tf = metWords
+        ? `Đạt yêu cầu độ dài (${wordCount}/${minWords} từ). Hãy đối chiếu đủ các ý yêu cầu của đề với Bài mẫu bên phải.`
+        : `Chưa đủ độ dài tối thiểu (${wordCount}/${minWords} từ — cần viết thêm ít nhất ${minWords - wordCount} từ).`;
+    const org = paras.length >= 3
+        ? `Bố cục rõ ràng gồm ${paras.length} đoạn văn; đã sử dụng ${usedLinkers.length} từ nối (${usedLinkers.slice(0, 4).join(", ") || "cơ bản"}).`
+        : `Hiện chỉ có ${paras.length} đoạn văn — nên chia tối thiểu 3–4 đoạn (Mở bài, Thân bài, Kết bài) để ghi điểm Organization.`;
+    const voc = `Sử dụng ${uniqueWords.size} từ vựng không trùng lặp (tỉ lệ đa dạng ~${lexicalRatio}%). Tham khảo hộp Từ vựng hữu ích để nâng cấp cụm từ B1/B2.`;
+    const gra = `Bài viết gồm ${sentences.length} câu (trung bình ~${avgSentLen} từ/câu). ${avgSentLen >= 12 ? "Độ dài câu tốt, có sử dụng câu ghép/câu phức." : "Câu còn hơi ngắn, nên kết hợp thêm mệnh đề quan hệ hoặc liên từ."}`;
+
+    let badge = "Cần cải thiện";
+    let badgeCls = "eval-warn";
+    if (metWords && paras.length >= 3 && lexicalRatio >= 45) {
+        badge = "Hoàn thành tốt";
+        badgeCls = "eval-good";
+    } else if (metWords) {
+        badge = "Đạt yêu cầu cơ bản";
+        badgeCls = "eval-ok";
+    }
+    return { badge, badgeCls, tf, org, voc, gra };
+}
+
+function formatListeningTranscriptHTML(rawText) {
+    if (!rawText) return "";
+    const lines = String(rawText).split("\n");
+    return lines.map((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return "";
+        if (idx === 0 && (trimmed.startsWith("Đáp án nằm ở") || trimmed.startsWith("Giải thích đáp án"))) {
+            return `<div class="lr-evidence-highlight"><i class="fa-solid fa-highlighter"></i> ${escapeHtmlSafe(trimmed)}</div>`;
+        }
+        if (/^(Full Transcript:|Toàn bộ Transcript:|CONVERSATION:|TALK)/i.test(trimmed)) {
+            return `<div class="lr-transcript-divider">${escapeHtmlSafe(trimmed)}</div>`;
+        }
+        return `<p class="lr-transcript-line">${escapeHtmlSafe(trimmed)}</p>`;
+    }).join("");
+}
+
 async function submitExam(silent = false) {
     // 1. Stop global timer interval
     if (state.globalInterval) {
@@ -1831,9 +1940,10 @@ async function submitExam(silent = false) {
         state.globalInterval = null;
     }
     
-    // Stop listening audios
+    // Stop listening audios & speaking timers
     stopListeningAudio();
     stopSpeakingSubTimer();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     
     // Remove scroll lock if it was active
     document.body.classList.remove("lock-scroll");
@@ -1842,34 +1952,69 @@ async function submitExam(silent = false) {
     await VstepDB.saveAnswers(state.testId, state.answers);
     
     // 3. Score calculation
-    let listScore = 0;
-    let readScore = 0;
+    let listScore = 0, listAnswered = 0;
+    let readScore = 0, readAnswered = 0;
     
-    // Listening
     state.testData.listening.forEach(part => {
         part.questions.forEach(q => {
             const userAns = state.answers.listening[q.id];
-            if (userAns === q.correctAnswer) {
-                listScore++;
-            }
+            if (userAns) listAnswered++;
+            if (userAns === q.correctAnswer) listScore++;
         });
     });
     
-    // Reading
     state.testData.reading.parts.forEach(part => {
         part.questions.forEach(q => {
             const userAns = state.answers.reading[q.id];
-            if (userAns === q.correctAnswer) {
-                readScore++;
-            }
+            if (userAns) readAnswered++;
+            if (userAns === q.correctAnswer) readScore++;
         });
     });
+
+    const w1 = (state.answers.writing["1"] || "").trim();
+    const w2 = (state.answers.writing["2"] || "").trim();
+    const totalWritingWords =
+        (w1 ? w1.split(/\s+/).filter(Boolean).length : 0) +
+        (w2 ? w2.split(/\s+/).filter(Boolean).length : 0);
+
+    // Count saved speaking recordings
+    let spkRecCount = 0;
+    try {
+        const blobs = await Promise.all([
+            VstepDB.getAudioRecording(state.testId, 1),
+            VstepDB.getAudioRecording(state.testId, 2),
+            VstepDB.getAudioRecording(state.testId, 3)
+        ]);
+        blobs.forEach(b => { if (b) spkRecCount++; });
+    } catch (e) {}
+
+    const listBand = getVstepBandInfo(listScore, 35, listAnswered);
+    const readBand = getVstepBandInfo(readScore, 40, readAnswered);
     
-    // 4. Update results dashboard score text elements
+    // 4. Update results dashboard overview cards
     DOM.scoreListeningVal.textContent = listScore;
     DOM.scoreReadingVal.textContent = readScore;
+    const lVstepEl = document.getElementById("score-listening-vstep");
+    const rVstepEl = document.getElementById("score-reading-vstep");
+    const lBandEl = document.getElementById("score-listening-band");
+    const rBandEl = document.getElementById("score-reading-band");
+    const wWordsEl = document.getElementById("score-writing-words");
+    const sRecsEl = document.getElementById("score-speaking-recs");
+
+    if (lVstepEl) lVstepEl.textContent = `${listBand.score10} / 10`;
+    if (rVstepEl) rVstepEl.textContent = `${readBand.score10} / 10`;
+    if (lBandEl) {
+        lBandEl.textContent = listBand.badge;
+        lBandEl.className = `score-band-pill ${listBand.cls}`;
+    }
+    if (rBandEl) {
+        rBandEl.textContent = readBand.badge;
+        rBandEl.className = `score-band-pill ${readBand.cls}`;
+    }
+    if (wWordsEl) wWordsEl.textContent = totalWritingWords;
+    if (sRecsEl) sRecsEl.textContent = spkRecCount;
     
-    // Set time nộp bài
+    // Set submit time
     const now = new Date();
     document.getElementById("result-submit-time").textContent = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} - ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
     
@@ -1877,23 +2022,31 @@ async function submitExam(silent = false) {
     DOM.examScreen.classList.remove("active");
     DOM.resultScreen.classList.add("active");
     
-    // Hide details panel
-    DOM.resultDetailsPanel.style.display = "none";
-    
-    // Attach buttons for detail listings (use onclick to avoid duplicate listeners on restart)
+    // Wire up skill overview card buttons & top 4-skill tabs
+    const selectResultSkill = (skill, shouldScroll = true) => {
+        document.querySelectorAll(".score-card").forEach(c => {
+            c.classList.toggle("active-skill-card", c.dataset.skillCard === skill);
+        });
+        document.querySelectorAll(".result-skill-tab").forEach(t => {
+            t.classList.toggle("active", t.dataset.skillTab === skill);
+        });
+        renderResultDetails(skill, shouldScroll);
+    };
+
     document.querySelectorAll(".btn-view-skill-results").forEach(btn => {
-        btn.onclick = () => {
-            const skill = btn.dataset.target;
-            document.querySelectorAll(".score-card").forEach(c => c.classList.remove("active-skill-card"));
-            const parentCard = btn.closest(".score-card");
-            if (parentCard) parentCard.classList.add("active-skill-card");
-            renderResultDetails(skill);
-        };
+        btn.onclick = () => selectResultSkill(btn.dataset.target, true);
+    });
+    document.querySelectorAll(".result-skill-tab").forEach(tab => {
+        tab.onclick = () => selectResultSkill(tab.dataset.skillTab, false);
     });
     
     applyTeacherModeUI();
+
+    // Auto-open Listening result view immediately so the user never sees an empty dashboard
+    selectResultSkill("listening", false);
+
     if (!silent) {
-        showToast("Bài thi của bạn đã được nộp!", "success");
+        showToast("Bài thi của bạn đã được nộp! Xem chi tiết từng kỹ năng bên dưới.", "success");
     }
 }
 
@@ -1934,21 +2087,14 @@ function buildSpeakingLevelBox(level, htmlText, viText) {
     `;
 }
 
-// Helper: Render rich Speaking Solution Card matching Miss Nguyet's SPEAKING MOCK TESTS UI
-function buildSpeakingSolutionHTML(part) {
+// Helper: Render structured Speaking Part Solution content
+function buildSpeakingPartContentHTML(part) {
     const sd = part.solutionData;
     if (!sd) {
-        return `
-            <div class="model-solution-box">
-                <p style="font-weight:800; color:var(--color-violet); margin-bottom:10px;"><i class="fa-solid fa-lightbulb"></i> Ý TƯỞNG GỢI Ý (SAMPLE SOLUTIONS):</p>
-                <div>${part.solution || "Chưa có bài mẫu."}</div>
-            </div>
-        `;
+        return `<div class="model-solution-box">${part.solution || "Chưa có bài mẫu."}</div>`;
     }
-
-    let innerHTML = "";
     if (sd.type === "part1") {
-        innerHTML = sd.topics.map((topic, tIdx) => `
+        return sd.topics.map(topic => `
             <div class="spk-topic-card">
                 <div class="spk-topic-header">
                     <i class="fa-solid ${topic.icon || "fa-comments"}"></i>
@@ -1971,7 +2117,8 @@ function buildSpeakingSolutionHTML(part) {
                 </div>
             </div>
         `).join("");
-    } else if (sd.type === "part2") {
+    }
+    if (sd.type === "part2") {
         const vocabHTML = (sd.vocab && sd.vocab.length) ? `
             <div class="spk-vocab-card">
                 <div class="spk-vocab-header"><i class="fa-solid fa-bookmark"></i> TỪ VỰNG GHI ĐIỂM (KEY VOCABULARY)</div>
@@ -1985,8 +2132,7 @@ function buildSpeakingSolutionHTML(part) {
                 </div>
             </div>
         ` : "";
-
-        innerHTML = `
+        return `
             <div class="spk-topic-card">
                 <div class="spk-situation-banner">
                     <div class="spk-situation-meta">
@@ -2001,7 +2147,8 @@ function buildSpeakingSolutionHTML(part) {
                 ${vocabHTML}
             </div>
         `;
-    } else if (sd.type === "part3") {
+    }
+    if (sd.type === "part3") {
         const followupsHTML = (sd.followups && sd.followups.length) ? `
             <div class="spk-topic-card" style="margin-top: 18px;">
                 <div class="spk-topic-header spk-followup-header">
@@ -2025,8 +2172,7 @@ function buildSpeakingSolutionHTML(part) {
                 </div>
             </div>
         ` : "";
-
-        innerHTML = `
+        return `
             <div class="spk-topic-card">
                 <div class="spk-situation-banner">
                     <p class="spk-situation-vi"><strong>Tóm tắt chủ đề:</strong> ${sd.topicVi}</p>
@@ -2039,27 +2185,876 @@ function buildSpeakingSolutionHTML(part) {
             ${followupsHTML}
         `;
     }
+    return "";
+}
 
-    return `
-        <div class="spk-solution-wrapper" data-part-id="${part.partId}">
-            <div class="spk-solution-toolbar">
-                <div class="spk-toolbar-title">
-                    <i class="fa-solid fa-book-open-reader"></i> BÀI GIẢI MẪU CHI TIẾT (B1 &amp; B2)
+// ==========================================================================
+// 12A. LISTENING RESULT VIEW (Ref: LISTENING MOCK TESTS)
+// ==========================================================================
+function renderListeningResultView(body) {
+    let totalCorrect = 0, totalWrong = 0, totalSkip = 0;
+    const partStats = state.testData.listening.map(part => {
+        let c = 0, w = 0, s = 0;
+        part.questions.forEach(q => {
+            const ua = state.answers.listening[q.id];
+            if (!ua) s++;
+            else if (ua === q.correctAnswer) c++;
+            else w++;
+        });
+        totalCorrect += c;
+        totalWrong += w;
+        totalSkip += s;
+        return { partId: part.partId, title: part.title, total: part.questions.length, correct: c, wrong: w, skip: s };
+    });
+
+    const band = getVstepBandInfo(totalCorrect, 35, totalCorrect + totalWrong);
+    const acc = Math.round((totalCorrect / 35) * 100);
+
+    // 1. Official Listening Report Scorecard Banner + Part Breakdown
+    const hero = document.createElement("div");
+    hero.className = "lr-report-hero";
+    hero.innerHTML = `
+        <div class="lr-hero-main">
+            <div class="lr-hero-score-block">
+                <div class="lr-hero-eyebrow"><i class="fa-solid fa-headphones"></i> PHIẾU KẾT QUẢ KỸ NĂNG NGHE — ${state.testData.title}</div>
+                <div class="lr-hero-score-row">
+                    <div class="lr-score-big">${totalCorrect}<span>/35</span></div>
+                    <div class="lr-score-vstep-box">
+                        <div class="lr-vstep-num">${band.score10}<span>/10</span></div>
+                        <div class="lr-vstep-lbl">Điểm quy đổi VSTEP</div>
+                    </div>
+                    <div class="lr-band-badge ${band.cls}">${band.label}</div>
                 </div>
+                <p class="lr-hero-sub">${band.sub}</p>
+            </div>
+            <div class="lr-hero-mini-stats">
+                <div class="lr-stat-tile tile-acc"><span>Độ chính xác</span><strong>${acc}%</strong></div>
+                <div class="lr-stat-tile tile-ok"><span>Câu đúng</span><strong>${totalCorrect}</strong></div>
+                <div class="lr-stat-tile tile-err"><span>Câu sai</span><strong>${totalWrong}</strong></div>
+                <div class="lr-stat-tile tile-skip"><span>Bỏ trống</span><strong>${totalSkip}</strong></div>
+            </div>
+        </div>
+        <div class="lr-part-breakdown-grid">
+            ${partStats.map(ps => {
+                const pct = Math.round((ps.correct / ps.total) * 100);
+                return `
+                <button type="button" class="lr-part-stat-card" data-jump-lpart="${ps.partId}">
+                    <div class="lr-part-stat-top">
+                        <strong>Part ${ps.partId}</strong>
+                        <span>${ps.correct}/${ps.total} câu đúng (${pct}%)</span>
+                    </div>
+                    <div class="lr-progress-track"><div class="lr-progress-fill" style="width:${pct}%;"></div></div>
+                </button>`;
+            }).join("")}
+        </div>
+    `;
+    body.appendChild(hero);
+
+    // 2. Part Tabs + Status Filter Bar
+    const toolbar = document.createElement("div");
+    toolbar.className = "lr-filter-toolbar";
+    toolbar.innerHTML = `
+        <div class="lr-part-tabs">
+            <button type="button" class="lr-part-tab active" data-lpart="1">Part 1 (Q1–8)</button>
+            <button type="button" class="lr-part-tab" data-lpart="2">Part 2 (Q9–20)</button>
+            <button type="button" class="lr-part-tab" data-lpart="3">Part 3 (Q21–35)</button>
+            <button type="button" class="lr-part-tab" data-lpart="all">Tất cả 35 câu</button>
+        </div>
+        <div class="lr-status-filters">
+            <button type="button" class="lr-status-btn active" data-lfilter="all">Tất cả</button>
+            <button type="button" class="lr-status-btn btn-f-wrong" data-lfilter="wrong"><i class="fa-solid fa-xmark"></i> Chỉ câu sai (${totalWrong + totalSkip})</button>
+            <button type="button" class="lr-status-btn btn-f-correct" data-lfilter="correct"><i class="fa-solid fa-check"></i> Câu đúng (${totalCorrect})</button>
+        </div>
+    `;
+    body.appendChild(toolbar);
+
+    const contentArea = document.createElement("div");
+    contentArea.className = "lr-questions-container";
+    body.appendChild(contentArea);
+
+    let activePartFilter = "1";
+    let activeStatusFilter = "all";
+
+    const renderListeningQuestionCard = (q) => {
+        const userAns = state.answers.listening[q.id];
+        const isCorrect = userAns === q.correctAnswer;
+        const letters = ["A", "B", "C", "D"];
+
+        const optionsHTML = q.options.map((opt, idx) => {
+            const letter = letters[idx];
+            const isKey = letter === q.correctAnswer;
+            const isUserChoice = letter === userAns;
+            let cls = "lr-option-item";
+            let tag = "";
+            if (isKey) {
+                cls += " opt-correct";
+                tag = `<span class="opt-tag tag-key"><i class="fa-solid fa-check"></i> Đáp án đúng</span>`;
+            } else if (isUserChoice && !isKey) {
+                cls += " opt-wrong";
+                tag = `<span class="opt-tag tag-wrong"><i class="fa-solid fa-xmark"></i> Bạn chọn</span>`;
+            }
+            return `
+                <div class="${cls}">
+                    <span class="opt-letter">${letter}</span>
+                    <span class="opt-text">${opt}</span>
+                    ${tag}
+                </div>
+            `;
+        }).join("");
+
+        return `
+            <div class="lr-q-card ${isCorrect ? "q-is-correct" : "q-is-wrong"}">
+                <div class="lr-q-header">
+                    <div class="lr-q-title-wrap">
+                        <span class="lr-q-num">Câu ${q.id}</span>
+                        <div class="lr-q-prompt">${q.question}</div>
+                    </div>
+                    <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                        <i class="fa-solid ${isCorrect ? "fa-circle-check" : "fa-circle-xmark"}"></i> ${isCorrect ? "Chính xác" : (userAns ? "Chưa đúng" : "Bỏ trống")}
+                    </span>
+                </div>
+
+                <div class="lr-options-grid">${optionsHTML}</div>
+
+                ${q.translation ? `
+                <div class="lr-translation-block">
+                    <div class="lr-block-tag tag-blue"><i class="fa-solid fa-language"></i> Bản Dịch Câu Hỏi</div>
+                    <p>Câu ${q.id}. ${q.translation}</p>
+                </div>` : ""}
+
+                <div class="lr-transcript-panel">
+                    <button type="button" class="lr-transcript-toggle" onclick="toggleResultTranscript(${q.id}, this)">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Xem Transcript &amp; Dẫn chứng từ audio (Câu ${q.id})</span>
+                        <i class="fa-solid fa-chevron-down lr-chev"></i>
+                    </button>
+                    <div id="transcript-box-${q.id}" class="lr-transcript-body" style="display:none;">
+                        <div class="lr-transcript-legend">
+                            <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
+                            <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Dòng nổi bật = Chứa đáp án</span>
+                        </div>
+                        <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript)}</div>
+                        ${q.transcriptTranslation ? `
+                        <div class="lr-transcript-vi-box">
+                            <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
+                            <div class="lr-transcript-vi-text">${escapeHtmlSafe(q.transcriptTranslation)}</div>
+                        </div>` : ""}
+                    </div>
+                </div>
+            </div>
+        `;
+    };
+
+    const drawListeningParts = () => {
+        contentArea.innerHTML = "";
+        const partsToShow = activePartFilter === "all"
+            ? state.testData.listening
+            : state.testData.listening.filter(p => String(p.partId) === activePartFilter);
+
+        let renderedCount = 0;
+        partsToShow.forEach(part => {
+            const section = document.createElement("div");
+            section.className = "lr-part-section";
+
+            if (part.audioFiles && part.audioFiles.length > 0) {
+                let partHtml = `<h4 class="result-part-heading heading-violet"><i class="fa-solid fa-layer-group"></i> ${part.title.toUpperCase()}</h4>`;
+                let hasAnyInPart = false;
+                part.audioFiles.forEach((af, idx) => {
+                    const nextAf = part.audioFiles[idx + 1];
+                    const endQ = nextAf ? nextAf.qStart : 999;
+                    const qs = part.questions.filter(q => q.id >= af.qStart && q.id < endQ).filter(q => {
+                        const isOk = state.answers.listening[q.id] === q.correctAnswer;
+                        if (activeStatusFilter === "wrong") return !isOk;
+                        if (activeStatusFilter === "correct") return isOk;
+                        return true;
+                    });
+                    if (qs.length === 0) return;
+                    hasAnyInPart = true;
+                    renderedCount += qs.length;
+                    partHtml += `
+                        <div class="lr-audio-group">
+                            <div class="lr-replay-bar">
+                                <div class="lr-replay-label">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                    <strong>Nghe lại ${af.title}</strong>
+                                    <span>(Tự do tua &amp; đối chiếu transcript)</span>
+                                </div>
+                                <audio controls preload="none" src="${encodeURI(af.url)}"></audio>
+                            </div>
+                            ${qs.map(renderListeningQuestionCard).join("")}
+                        </div>
+                    `;
+                });
+                if (hasAnyInPart) {
+                    section.innerHTML = partHtml;
+                    contentArea.appendChild(section);
+                }
+            } else {
+                const qs = part.questions.filter(q => {
+                    const isOk = state.answers.listening[q.id] === q.correctAnswer;
+                    if (activeStatusFilter === "wrong") return !isOk;
+                    if (activeStatusFilter === "correct") return isOk;
+                    return true;
+                });
+                if (qs.length > 0) {
+                    renderedCount += qs.length;
+                    section.innerHTML = `
+                        <h4 class="result-part-heading heading-violet"><i class="fa-solid fa-layer-group"></i> ${part.title.toUpperCase()}</h4>
+                        <div class="lr-replay-bar">
+                            <div class="lr-replay-label">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <strong>Nghe lại Audio ${part.title}</strong>
+                                <span>(Tự do tua &amp; đối chiếu từng câu)</span>
+                            </div>
+                            <audio controls preload="none" src="${encodeURI(part.audioUrl)}"></audio>
+                        </div>
+                        ${qs.map(renderListeningQuestionCard).join("")}
+                    `;
+                    contentArea.appendChild(section);
+                }
+            }
+        });
+
+        if (renderedCount === 0) {
+            contentArea.innerHTML = `<div class="lr-empty-state"><i class="fa-solid fa-circle-check"></i> Không có câu hỏi nào thuộc bộ lọc này!</div>`;
+        }
+    };
+
+    toolbar.querySelectorAll(".lr-part-tab").forEach(btn => {
+        btn.onclick = () => {
+            toolbar.querySelectorAll(".lr-part-tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activePartFilter = btn.dataset.lpart;
+            drawListeningParts();
+        };
+    });
+    toolbar.querySelectorAll(".lr-status-btn").forEach(btn => {
+        btn.onclick = () => {
+            toolbar.querySelectorAll(".lr-status-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeStatusFilter = btn.dataset.lfilter;
+            drawListeningParts();
+        };
+    });
+    hero.querySelectorAll("[data-jump-lpart]").forEach(card => {
+        card.onclick = () => {
+            const pId = card.dataset.jumpLpart;
+            const tabBtn = toolbar.querySelector(`.lr-part-tab[data-lpart="${pId}"]`);
+            if (tabBtn) tabBtn.click();
+            toolbar.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    });
+
+    drawListeningParts();
+}
+
+// ==========================================================================
+// 12B. READING RESULT VIEW (Ref: READING MOCK TESTS)
+// ==========================================================================
+function renderReadingResultView(body) {
+    let totalCorrect = 0, totalWrong = 0, totalSkip = 0;
+    const passageStats = state.testData.reading.parts.map((part, idx) => {
+        let c = 0, w = 0, s = 0;
+        part.questions.forEach(q => {
+            const ua = state.answers.reading[q.id];
+            if (!ua) s++;
+            else if (ua === q.correctAnswer) c++;
+            else w++;
+        });
+        totalCorrect += c;
+        totalWrong += w;
+        totalSkip += s;
+        return {
+            partId: part.partId || (idx + 1),
+            title: part.title || `Reading Passage ${idx + 1}`,
+            qRange: `Q${part.questions[0].id}–${part.questions[part.questions.length - 1].id}`,
+            total: part.questions.length,
+            correct: c,
+            wrong: w,
+            skip: s
+        };
+    });
+
+    const band = getVstepBandInfo(totalCorrect, 40, totalCorrect + totalWrong);
+    const acc = Math.round((totalCorrect / 40) * 100);
+
+    // 1. Flagship Reading Hero Scorecard (identical spirit to READING MOCK TESTS)
+    const heroCard = document.createElement("div");
+    heroCard.className = "rr-hero-card";
+    heroCard.innerHTML = `
+        <div class="rr-hero-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h3>KẾT QUẢ KỸ NĂNG ĐỌC — ${state.testData.title}</h3>
+        <div class="rr-score-big">${totalCorrect}<span> / 40</span></div>
+        <div class="rr-band-tag ${band.cls}">${band.badge} • Quy đổi VSTEP: ${band.score10}/10</div>
+        <p class="rr-hero-feedback">${band.sub}</p>
+        <div class="rr-stats-grid">
+            <div class="rr-stat-box">
+                <div class="rr-stat-label">Tỉ lệ chính xác</div>
+                <div class="rr-stat-val" style="color:#60a5fa;">${acc}%</div>
+            </div>
+            <div class="rr-stat-box">
+                <div class="rr-stat-label">Số câu đúng</div>
+                <div class="rr-stat-val" style="color:#34d399;">${totalCorrect}</div>
+            </div>
+            <div class="rr-stat-box">
+                <div class="rr-stat-label">Số câu sai</div>
+                <div class="rr-stat-val" style="color:#f87171;">${totalWrong}</div>
+            </div>
+            <div class="rr-stat-box">
+                <div class="rr-stat-label">Chưa trả lời</div>
+                <div class="rr-stat-val" style="color:#cbd5e1;">${totalSkip}</div>
+            </div>
+        </div>
+    `;
+    body.appendChild(heroCard);
+
+    // 2. Passage Breakdown Card (4 passages with progress bars)
+    const breakdownCard = document.createElement("div");
+    breakdownCard.className = "rr-breakdown-card";
+    breakdownCard.innerHTML = `
+        <div class="rr-breakdown-title">
+            <i class="fa-solid fa-chart-column"></i> Phân Tích Điểm Số Theo Từng Bài Đọc <small>(Bấm vào bài đọc để đối chiếu ngay bên dưới)</small>
+        </div>
+        <div class="rr-breakdown-grid">
+            ${passageStats.map(ps => {
+                const pct = Math.round((ps.correct / ps.total) * 100);
+                const barColor = pct >= 70 ? "#10b981" : (pct >= 40 ? "#f59e0b" : "#ef4444");
+                return `
+                <button type="button" class="rr-passage-stat-item" data-jump-rpart="${ps.partId}">
+                    <div class="rr-ps-head">
+                        <strong>${ps.title}</strong>
+                        <span class="rr-ps-range">${ps.qRange}</span>
+                    </div>
+                    <div class="rr-ps-bar-bg"><div class="rr-ps-bar-fill" style="width:${pct}%; background:${barColor};"></div></div>
+                    <div class="rr-ps-footer">
+                        <span>Đúng: <strong style="color:${barColor};">${ps.correct}/${ps.total}</strong></span>
+                        <span>${pct}%</span>
+                    </div>
+                </button>`;
+            }).join("")}
+        </div>
+    `;
+    body.appendChild(breakdownCard);
+
+    // 3. Split-Screen Side-by-Side Passage & Answers Comparison
+    const splitHeader = document.createElement("div");
+    splitHeader.className = "rr-split-toolbar";
+    splitHeader.innerHTML = `
+        <div class="rr-passage-tabs">
+            ${passageStats.map((ps, idx) => `
+                <button type="button" class="rr-passage-tab ${idx === 0 ? "active" : ""}" data-rpart="${ps.partId}">
+                    Passage ${ps.partId} (${ps.qRange})
+                </button>
+            `).join("")}
+        </div>
+        <div class="lr-status-filters">
+            <button type="button" class="lr-status-btn active" data-rfilter="all">Tất cả 10 câu</button>
+            <button type="button" class="lr-status-btn btn-f-wrong" data-rfilter="wrong"><i class="fa-solid fa-xmark"></i> Chỉ câu sai</button>
+        </div>
+    `;
+    body.appendChild(splitHeader);
+
+    const splitContainer = document.createElement("div");
+    splitContainer.className = "rr-split-review-grid";
+    body.appendChild(splitContainer);
+
+    let activeRPart = passageStats[0].partId;
+    let activeRFilter = "all";
+
+    const drawReadingSplit = () => {
+        const part = state.testData.reading.parts.find(p => p.partId === activeRPart) || state.testData.reading.parts[0];
+        const letters = ["A", "B", "C", "D"];
+
+        const qPaletteHTML = part.questions.map(q => {
+            const ua = state.answers.reading[q.id];
+            const cls = !ua ? "pal-skip" : (ua === q.correctAnswer ? "pal-ok" : "pal-wrong");
+            return `<button type="button" class="rr-q-chip ${cls}" data-scroll-rq="${q.id}">${q.id}</button>`;
+        }).join("");
+
+        const filteredQs = part.questions.filter(q => {
+            if (activeRFilter === "wrong") return state.answers.reading[q.id] !== q.correctAnswer;
+            return true;
+        });
+
+        const questionsHTML = filteredQs.length > 0 ? filteredQs.map(q => {
+            const userAns = state.answers.reading[q.id];
+            const isCorrect = userAns === q.correctAnswer;
+            const optsHtml = q.options.map((opt, idx) => {
+                const letter = letters[idx];
+                const isKey = letter === q.correctAnswer;
+                const isUser = letter === userAns;
+                let cls = "lr-option-item";
+                let tag = "";
+                if (isKey) {
+                    cls += " opt-correct";
+                    tag = `<span class="opt-tag tag-key"><i class="fa-solid fa-check"></i> Đáp án đúng</span>`;
+                } else if (isUser && !isKey) {
+                    cls += " opt-wrong";
+                    tag = `<span class="opt-tag tag-wrong"><i class="fa-solid fa-xmark"></i> Bạn chọn</span>`;
+                }
+                return `
+                    <div class="${cls}">
+                        <span class="opt-letter">${letter}</span>
+                        <span class="opt-text">${opt}</span>
+                        ${tag}
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <div class="lr-q-card ${isCorrect ? "q-is-correct" : "q-is-wrong"}" id="rr-q-card-${q.id}">
+                    <div class="lr-q-header">
+                        <div class="lr-q-title-wrap">
+                            <span class="lr-q-num">Câu ${q.id}</span>
+                            <div class="lr-q-prompt">${q.question}</div>
+                        </div>
+                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                            <i class="fa-solid ${isCorrect ? "fa-circle-check" : "fa-circle-xmark"}"></i> ${isCorrect ? "Đúng" : (userAns ? "Sai" : "Bỏ trống")}
+                        </span>
+                    </div>
+                    <div class="lr-options-grid lr-options-single-col">${optsHtml}</div>
+                </div>
+            `;
+        }).join("") : `<div class="lr-empty-state"><i class="fa-solid fa-circle-check"></i> Xuất sắc! Bạn không sai câu nào trong bài đọc này.</div>`;
+
+        splitContainer.innerHTML = `
+            <div class="rr-passage-pane">
+                <div class="rr-pane-header">
+                    <i class="fa-solid fa-book-open"></i> <span>ĐỐI CHIẾU BÀI ĐỌC: ${(part.title || ("PASSAGE " + part.partId)).toUpperCase()}</span>
+                </div>
+                <div class="rr-passage-body">${part.passage}</div>
+            </div>
+            <div class="rr-questions-pane">
+                <div class="rr-pane-header rr-pane-header-q">
+                    <span><i class="fa-solid fa-list-check"></i> ĐÁP ÁN CHI TIẾT</span>
+                    <div class="rr-q-palette">${qPaletteHTML}</div>
+                </div>
+                <div class="rr-questions-body">${questionsHTML}</div>
+            </div>
+        `;
+
+        splitContainer.querySelectorAll("[data-scroll-rq]").forEach(chip => {
+            chip.onclick = () => {
+                const target = document.getElementById(`rr-q-card-${chip.dataset.scrollRq}`);
+                if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            };
+        });
+    };
+
+    splitHeader.querySelectorAll(".rr-passage-tab").forEach(btn => {
+        btn.onclick = () => {
+            splitHeader.querySelectorAll(".rr-passage-tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeRPart = parseInt(btn.dataset.rpart, 10);
+            drawReadingSplit();
+        };
+    });
+    splitHeader.querySelectorAll("[data-rfilter]").forEach(btn => {
+        btn.onclick = () => {
+            splitHeader.querySelectorAll("[data-rfilter]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeRFilter = btn.dataset.rfilter;
+            drawReadingSplit();
+        };
+    });
+    breakdownCard.querySelectorAll("[data-jump-rpart]").forEach(btn => {
+        btn.onclick = () => {
+            const pId = btn.dataset.jumpRpart;
+            const tab = splitHeader.querySelector(`.rr-passage-tab[data-rpart="${pId}"]`);
+            if (tab) tab.click();
+            splitHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    });
+
+    drawReadingSplit();
+}
+
+// ==========================================================================
+// 12C. WRITING RESULT VIEW (Ref: WRITING MOCK TESTS)
+// ==========================================================================
+function renderWritingResultView(body) {
+    const parts = state.testData.writing.parts;
+
+    // Task Switcher Tabs + Print Action Bar (matching WRITING MOCK TESTS)
+    const topBar = document.createElement("div");
+    topBar.className = "wr-top-bar";
+    topBar.innerHTML = `
+        <div class="wr-task-tabs">
+            ${parts.map((p, idx) => `
+                <button type="button" class="wr-task-tab ${idx === 0 ? "active" : ""}" data-wtask="${p.partId}">
+                    <i class="fa-solid ${p.partId === 1 ? "fa-envelope-open-text" : "fa-file-pen"}"></i>
+                    ${p.partId === 1 ? "TASK 01: LETTER WRITING" : "TASK 02: ESSAY WRITING"}
+                </button>
+            `).join("")}
+        </div>
+        <button type="button" class="wr-print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> In / Lưu PDF bài viết &amp; Bài giải
+        </button>
+    `;
+    body.appendChild(topBar);
+
+    const panelsWrap = document.createElement("div");
+    panelsWrap.className = "wr-panels-wrap";
+    body.appendChild(panelsWrap);
+
+    parts.forEach((part, idx) => {
+        const rawResponse = (state.answers.writing[part.partId.toString()] || "").trim();
+        const wordCount = rawResponse ? rawResponse.split(/\s+/).filter(Boolean).length : 0;
+        const minWords = part.partId === 1 ? 120 : 250;
+        const evalData = evaluateWritingResponse(rawResponse, minWords);
+        const commentKey = `vstep_writing_teacher_comment_${state.testId}_t${part.partId}`;
+        const savedComment = localStorage.getItem(commentKey) || "";
+
+        const stripForCount = (html) => String(html || "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+        const b1Words = stripForCount(part.solutionB1);
+        const b2Words = stripForCount(part.solutionB2);
+
+        const panel = document.createElement("div");
+        panel.className = "wr-task-panel";
+        panel.id = `wr-panel-task-${part.partId}`;
+        panel.style.display = idx === 0 ? "flex" : "none";
+
+        panel.innerHTML = `
+            <!-- Prompt Box -->
+            <div class="wr-card wr-prompt-card">
+                <h4 class="wr-card-title"><i class="fa-solid fa-file-signature"></i> ĐỀ BÀI — ${part.title.toUpperCase()}</h4>
+                <div class="wr-prompt-body">${part.prompt}</div>
+            </div>
+
+            <!-- System Evaluation & Teacher Comments (Ref: WRITING MOCK TESTS) -->
+            <div class="wr-card wr-eval-card">
+                <div class="wr-eval-head">
+                    <h4 class="wr-card-title"><i class="fa-solid fa-chart-simple"></i> ĐÁNH GIÁ CỦA HỆ THỐNG</h4>
+                    <span class="wr-eval-badge ${evalData.badgeCls}">${evalData.badge}</span>
+                </div>
+                <div class="wr-eval-grid">
+                    <div><strong>• Task Fulfillment:</strong> <span>${evalData.tf}</span></div>
+                    <div><strong>• Organization:</strong> <span>${evalData.org}</span></div>
+                    <div><strong>• Vocabulary:</strong> <span>${evalData.voc}</span></div>
+                    <div><strong>• Grammar:</strong> <span>${evalData.gra}</span></div>
+                </div>
+                <div class="wr-teacher-comment-box">
+                    <h4 class="wr-card-title"><i class="fa-solid fa-comment-dots"></i> NHẬN XÉT CỦA GIÁO VIÊN / GHI CHÚ SỬA BÀI</h4>
+                    <textarea class="wr-comment-input" id="wr-comment-t${part.partId}" placeholder="Nhập nhận xét chi tiết của giáo viên hoặc ghi chú rút kinh nghiệm tại đây...">${escapeHtmlSafe(savedComment)}</textarea>
+                    <button type="button" class="wr-save-comment-btn" data-save-wcomment="${part.partId}">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu nhận xét
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2-Column Side-by-Side Comparison: Student Work vs Model Answer -->
+            <div class="wr-split-grid">
+                <!-- Left: Student Work -->
+                <div class="wr-col">
+                    <div class="wr-col-header wr-col-student">
+                        <span><i class="fa-solid fa-pen"></i> BÀI LÀM CỦA BẠN</span>
+                        <span class="word-count-pill ${wordCount >= minWords ? "wc-good" : "wc-low"}">${wordCount} / ${minWords}+ từ</span>
+                    </div>
+                    <div class="wr-student-work-box ${rawResponse ? "" : "is-empty"}">${rawResponse ? escapeHtmlSafe(rawResponse) : "Bạn chưa nhập nội dung cho phần thi này."}</div>
+                </div>
+
+                <!-- Right: Model Answer B1 / B2 + Translation + Vocab -->
+                <div class="wr-col">
+                    <div class="wr-col-header wr-col-model">
+                        <span><i class="fa-solid fa-graduation-cap"></i> BÀI GIẢI MẪU (MODEL ANSWER)</span>
+                    </div>
+                    <div class="wr-model-wrapper">
+                        <div class="wr-level-bar">
+                            <div class="wr-level-tabs">
+                                <button type="button" class="wr-level-btn active-b1" data-wlevel="B1">🌟 B1 Level</button>
+                                ${part.solutionB2 ? `<button type="button" class="wr-level-btn" data-wlevel="B2">🏆 B2 Level</button>` : ""}
+                            </div>
+                            <div class="wr-level-actions">
+                                <button type="button" class="wr-trans-btn" data-wtoggle-trans="1">
+                                    <i class="fa-solid fa-language"></i> <span>Xem bản dịch</span>
+                                </button>
+                                <span class="wr-model-wc">Số từ: <strong>${b1Words} từ</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="wr-model-box wr-box-b1" data-wmodel-body>${part.solutionB1 || ""}</div>
+                        <div class="wr-model-trans-box" data-wtrans-body style="display:none;">
+                            <div class="wr-trans-tag"><i class="fa-solid fa-language"></i> BẢN DỊCH TIẾNG VIỆT (<span data-wtrans-lvl>B1</span>)</div>
+                            <div data-wtrans-text>${part.translationB1 || ""}</div>
+                        </div>
+                        <div class="wr-vocab-card" data-wvocab-wrap style="display:${part.vocabularyB1 ? "block" : "none"};">
+                            <h5><i class="fa-solid fa-book-open"></i> TỪ VỰNG HỮU ÍCH (<span data-wvocab-lvl>B1</span>)</h5>
+                            <div class="wr-vocab-content" data-wvocab-body>${part.vocabularyB1 || ""}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        panelsWrap.appendChild(panel);
+
+        // Save comment listener
+        const saveBtn = panel.querySelector(`[data-save-wcomment="${part.partId}"]`);
+        if (saveBtn) {
+            saveBtn.onclick = () => {
+                const ta = document.getElementById(`wr-comment-t${part.partId}`);
+                if (ta) {
+                    localStorage.setItem(commentKey, ta.value);
+                    showToast(`Đã lưu nhận xét cho Task ${part.partId}!`, "success");
+                }
+            };
+        }
+
+        // B1 / B2 switcher + Translation toggle inside this Task panel
+        let currLvl = "B1";
+        let transOpen = false;
+        const modelBody = panel.querySelector("[data-wmodel-body]");
+        const transBody = panel.querySelector("[data-wtrans-body]");
+        const transText = panel.querySelector("[data-wtrans-text]");
+        const transLvl = panel.querySelector("[data-wtrans-lvl]");
+        const vocabWrap = panel.querySelector("[data-wvocab-wrap]");
+        const vocabBody = panel.querySelector("[data-wvocab-body]");
+        const vocabLvl = panel.querySelector("[data-wvocab-lvl]");
+        const wcLabel = panel.querySelector(".wr-model-wc strong");
+        const transBtn = panel.querySelector("[data-wtoggle-trans]");
+
+        const refreshModel = () => {
+            const isB1 = currLvl === "B1";
+            modelBody.innerHTML = isB1 ? (part.solutionB1 || "") : (part.solutionB2 || "");
+            modelBody.className = `wr-model-box ${isB1 ? "wr-box-b1" : "wr-box-b2"}`;
+            transText.innerHTML = isB1 ? (part.translationB1 || "") : (part.translationB2 || "");
+            transLvl.textContent = currLvl;
+            const voc = isB1 ? part.vocabularyB1 : part.vocabularyB2;
+            vocabWrap.style.display = voc ? "block" : "none";
+            vocabBody.innerHTML = voc || "";
+            vocabLvl.textContent = currLvl;
+            wcLabel.textContent = `${isB1 ? b1Words : b2Words} từ`;
+            transBody.style.display = transOpen ? "block" : "none";
+            if (transBtn) {
+                const sp = transBtn.querySelector("span");
+                if (sp) sp.textContent = transOpen ? "Ẩn bản dịch" : "Xem bản dịch";
+            }
+        };
+
+        panel.querySelectorAll(".wr-level-btn").forEach(btn => {
+            btn.onclick = () => {
+                currLvl = btn.dataset.wlevel;
+                panel.querySelectorAll(".wr-level-btn").forEach(b => b.classList.remove("active-b1", "active-b2"));
+                btn.classList.add(currLvl === "B1" ? "active-b1" : "active-b2");
+                refreshModel();
+            };
+        });
+
+        if (transBtn) {
+            transBtn.onclick = () => {
+                transOpen = !transOpen;
+                refreshModel();
+            };
+        }
+    });
+
+    // Switch Task 1 / Task 2
+    topBar.querySelectorAll(".wr-task-tab").forEach(tab => {
+        tab.onclick = () => {
+            topBar.querySelectorAll(".wr-task-tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            const tid = tab.dataset.wtask;
+            panelsWrap.querySelectorAll(".wr-task-panel").forEach(p => {
+                p.style.display = p.id === `wr-panel-task-${tid}` ? "flex" : "none";
+            });
+        };
+    });
+}
+
+// ==========================================================================
+// 12D. SPEAKING RESULT VIEW (Ref: SPEAKING MOCK TESTS — Review + 3-Tab Solution)
+// ==========================================================================
+function renderSpeakingResultView(body) {
+    const parts = state.testData.speaking.parts;
+    const noteKey = `vstep_speaking_self_note_${state.testId}`;
+    const savedNote = localStorage.getItem(noteKey) || "";
+
+    // 1. Review Section (2-Column: Recordings + Self/Teacher Notes — matching SPEAKING MOCK TESTS Screen 5)
+    const reviewCard = document.createElement("div");
+    reviewCard.className = "spk-review-shell";
+    reviewCard.innerHTML = `
+        <div class="spk-success-banner">
+            <div class="spk-success-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+            <div>
+                <h3>PHẦN THI NÓI — ${state.testData.title}</h3>
+                <p>Nghe lại bản thu âm 3 phần nói của bạn và đối chiếu với bài giải chi tiết trình độ B1 &amp; B2 bên dưới.</p>
+            </div>
+        </div>
+
+        <div class="spk-review-grid">
+            <!-- Left: Recordings Playback & Download -->
+            <div class="spk-recordings-panel">
+                <h4><i class="fa-solid fa-headphones"></i> Nghe lại bài nói của bạn</h4>
+                ${parts.map(p => {
+                    const subName = p.partId === 1 ? "Social Interaction" : (p.partId === 2 ? "Solution Discussion" : "Topic Development");
+                    return `
+                    <div class="spk-recording-row">
+                        <div class="spk-rec-meta">
+                            <span class="spk-rec-badge">PART 0${p.partId}</span>
+                            <span class="spk-rec-title">${subName}</span>
+                        </div>
+                        <div class="spk-rec-player-wrap" id="speaking-playback-container-${p.partId}">
+                            <span class="text-muted" style="font-size:12.5px;"><i class="fa-solid fa-spinner animate-pulse"></i> Đang tải bản thu âm...</span>
+                        </div>
+                    </div>`;
+                }).join("")}
+            </div>
+
+            <!-- Right: Self Assessment / Teacher Notes -->
+            <div class="spk-notes-panel">
+                <h4><i class="fa-solid fa-comment-medical"></i> ĐÁNH GIÁ CHUNG</h4>
+                <label for="spk-self-note-input">Học viên tự đánh giá / Ghi chú nhận xét của Giáo viên:</label>
+                <textarea id="spk-self-note-input" placeholder="Ghi nhận các lỗi phát âm, ngữ pháp, độ trôi chảy hoặc mức độ hoàn thành các ý...">${escapeHtmlSafe(savedNote)}</textarea>
+                <button type="button" class="wr-save-comment-btn" id="btn-save-spk-note">
+                    <i class="fa-solid fa-floppy-disk"></i> Lưu ghi chú đánh giá
+                </button>
+            </div>
+        </div>
+    `;
+    body.appendChild(reviewCard);
+
+    // Load saved recordings from IndexedDB + attach Download links
+    parts.forEach(part => {
+        VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
+            const container = document.getElementById(`speaking-playback-container-${part.partId}`);
+            if (!container) return;
+            if (blob) {
+                const audioUrl = URL.createObjectURL(blob);
+                container.innerHTML = `
+                    <audio controls src="${audioUrl}"></audio>
+                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.webm">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Tải về
+                    </a>
+                `;
+            } else {
+                container.innerHTML = `<span class="spk-rec-empty"><i class="fa-solid fa-triangle-exclamation"></i> Chưa có bản thu âm cho phần này.</span>`;
+            }
+        });
+    });
+
+    const saveNoteBtn = reviewCard.querySelector("#btn-save-spk-note");
+    if (saveNoteBtn) {
+        saveNoteBtn.onclick = () => {
+            const ta = document.getElementById("spk-self-note-input");
+            if (ta) {
+                localStorage.setItem(noteKey, ta.value);
+                showToast("Đã lưu ghi chú đánh giá Speaking!", "success");
+            }
+        };
+    }
+
+    // 2. Detailed Solution Card (3 Part Tabs + Level Filter + Download .doc — matching SPEAKING MOCK TESTS Screen 6)
+    const solShell = document.createElement("div");
+    solShell.className = "spk-solution-wrapper";
+    solShell.innerHTML = `
+        <div class="spk-solution-toolbar">
+            <div class="spk-toolbar-title">
+                <i class="fa-solid fa-book-open"></i> BÀI GIẢI CHI TIẾT SPEAKING (B1 &amp; B2)
+            </div>
+            <div class="spk-toolbar-right">
                 <div class="spk-filter-pills">
                     <button type="button" class="spk-filter-btn active" data-filter="all" onclick="filterSpeakingLevel(this, 'all')">🔀 Cả B1 &amp; B2</button>
                     <button type="button" class="spk-filter-btn" data-filter="b1" onclick="filterSpeakingLevel(this, 'b1')">🌟 Chỉ B1</button>
                     <button type="button" class="spk-filter-btn" data-filter="b2" onclick="filterSpeakingLevel(this, 'b2')">🏆 Chỉ B2</button>
                 </div>
-            </div>
-            <div class="spk-solution-body">
-                ${innerHTML}
+                <button type="button" class="spk-export-btn" onclick="exportSpeakingSampleDoc()">
+                    <i class="fa-solid fa-file-word"></i> Tải bài mẫu (.doc)
+                </button>
             </div>
         </div>
+
+        <div class="spk-part-tabs">
+            <button type="button" class="spk-part-tab active" data-spart="1">PART 01: SOCIAL INTERACTION</button>
+            <button type="button" class="spk-part-tab" data-spart="2">PART 02: SOLUTION DISCUSSION</button>
+            <button type="button" class="spk-part-tab" data-spart="3">PART 03: TOPIC DEVELOPMENT</button>
+        </div>
+
+        <div class="spk-solution-body">
+            ${parts.map((part, idx) => `
+                <div class="spk-part-panel" data-spart-panel="${part.partId}" style="display:${idx === 0 ? "block" : "none"};">
+                    <div class="spk-prompt-recap">
+                        <div class="spk-prompt-recap-lbl"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI PART 0${part.partId}</div>
+                        <div class="spk-prompt-recap-body">${part.prompt}</div>
+                    </div>
+                    ${buildSpeakingPartContentHTML(part)}
+                </div>
+            `).join("")}
+        </div>
     `;
+    body.appendChild(solShell);
+
+    // Part 1 / Part 2 / Part 3 tab switching
+    solShell.querySelectorAll(".spk-part-tab").forEach(tab => {
+        tab.onclick = () => {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            solShell.querySelectorAll(".spk-part-tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            const pid = tab.dataset.spart;
+            solShell.querySelectorAll(".spk-part-panel").forEach(p => {
+                p.style.display = p.dataset.spartPanel === pid ? "block" : "none";
+            });
+        };
+    });
 }
 
-function renderResultDetails(skill) {
+// Download Speaking sample answers as Word (.doc) file (matching SPEAKING MOCK TESTS)
+window.exportSpeakingSampleDoc = function() {
+    if (!state.testData || !state.testData.speaking) return;
+    const parts = state.testData.speaking.parts;
+    let html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
+        <head><meta charset='utf-8'><title>${state.testData.title} - Speaking Sample Answers</title>
+        <style>
+            body { font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b; }
+            h1 { color: #be185d; text-align: center; }
+            h2 { color: #1e40af; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 24px; }
+            .b1 { color: #0284c7; font-weight: bold; }
+            .b2 { color: #15803d; font-weight: bold; }
+            .vi { color: #475569; font-style: italic; }
+        </style></head><body>
+        <h1>${state.testData.title} — BÀI GIẢI MẪU SPEAKING (B1 &amp; B2)</h1>
+    `;
+    parts.forEach(p => {
+        const sd = p.solutionData;
+        html += `<h2>${p.title}</h2>`;
+        if (!sd) return;
+        if (sd.type === "part1") {
+            sd.topics.forEach(t => {
+                html += `<h3>${t.title} (${t.titleVi})</h3>`;
+                t.questions.forEach(q => {
+                    html += `<p><strong>${q.q}</strong> <em>(${q.qVi})</em></p>`;
+                    html += `<p><span class="b1">[B1]</span> ${q.b1}</p><p class="vi">→ ${q.b1Vi}</p>`;
+                    html += `<p><span class="b2">[B2]</span> ${q.b2}</p><p class="vi">→ ${q.b2Vi}</p>`;
+                });
+            });
+        } else if (sd.type === "part2") {
+            html += `<p><strong>Tình huống:</strong> ${sd.situationVi}</p>`;
+            html += `<p><strong>Phương án gợi ý:</strong> ${sd.chosenOption}</p>`;
+            html += `<p><span class="b1">[B1 LEVEL]</span></p><p>${sd.b1.replace(/\n/g, "<br/>")}</p><p class="vi">${sd.b1Vi.replace(/\n/g, "<br/>")}</p>`;
+            html += `<p><span class="b2">[B2 LEVEL]</span></p><p>${sd.b2.replace(/\n/g, "<br/>")}</p><p class="vi">${sd.b2Vi.replace(/\n/g, "<br/>")}</p>`;
+        } else if (sd.type === "part3") {
+            html += `<p><strong>Chủ đề:</strong> ${sd.topicVi}</p>`;
+            html += `<p><span class="b1">[B1 LEVEL]</span></p><p>${sd.b1.replace(/\n/g, "<br/>")}</p><p class="vi">${sd.b1Vi.replace(/\n/g, "<br/>")}</p>`;
+            html += `<p><span class="b2">[B2 LEVEL]</span></p><p>${sd.b2.replace(/\n/g, "<br/>")}</p><p class="vi">${sd.b2Vi.replace(/\n/g, "<br/>")}</p>`;
+            html += `<h3>Follow-up Questions</h3>`;
+            (sd.followups || []).forEach(q => {
+                html += `<p><strong>${q.q}</strong> <em>(${q.qVi})</em></p>`;
+                html += `<p><span class="b1">[B1]</span> ${q.b1}</p><p class="vi">→ ${q.b1Vi}</p>`;
+                html += `<p><span class="b2">[B2]</span> ${q.b2}</p><p class="vi">→ ${q.b2Vi}</p>`;
+            });
+        }
+    });
+    html += `</body></html>`;
+    const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${state.testId}_Speaking_Sample_Answers_B1_B2.doc`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    showToast("Đã tải file Word bài mẫu Speaking (.doc)!", "success");
+};
+
+function renderResultDetails(skill, shouldScroll = true) {
     // Stop any running TTS when switching result panels
     if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -2073,265 +3068,22 @@ function renderResultDetails(skill) {
     body.innerHTML = "";
     
     if (skill === "listening") {
-        panelTitle.innerHTML = `<i class="fa-solid fa-headphones text-violet"></i> Chi tiết bài làm - NGHE (LISTENING)`;
-        
-        let correctCount = 0, wrongCount = 0, skipCount = 0;
-        state.testData.listening.forEach(part => {
-            part.questions.forEach(q => {
-                const ua = state.answers.listening[q.id];
-                if (!ua) skipCount++;
-                else if (ua === q.correctAnswer) correctCount++;
-                else wrongCount++;
-            });
-        });
-        const summaryBar = document.createElement("div");
-        summaryBar.className = "result-summary-strip";
-        summaryBar.innerHTML = `
-            <span class="summary-chip chip-correct"><i class="fa-solid fa-circle-check"></i> Đúng: <strong>${correctCount}</strong></span>
-            <span class="summary-chip chip-wrong"><i class="fa-solid fa-circle-xmark"></i> Sai: <strong>${wrongCount}</strong></span>
-            <span class="summary-chip chip-skip"><i class="fa-solid fa-circle-minus"></i> Chưa làm: <strong>${skipCount}</strong></span>
-        `;
-        body.appendChild(summaryBar);
-
-        state.testData.listening.forEach(part => {
-            const partHeader = document.createElement("div");
-            partHeader.className = "part-results-divider";
-            partHeader.innerHTML = `<h4 class="result-part-heading heading-violet"><i class="fa-solid fa-layer-group"></i> ${(part.title || ("Part " + part.partId)).toUpperCase()}</h4>`;
-            body.appendChild(partHeader);
-            
-            part.questions.forEach(q => {
-                const qRow = document.createElement("div");
-                const userAns = state.answers.listening[q.id];
-                const isCorrect = userAns === q.correctAnswer;
-                qRow.className = `result-detail-q-row result-q-card ${isCorrect ? "card-correct" : "card-incorrect"}`;
-                
-                const userAnsDisplay = userAns
-                    ? `${userAns} (${q.options[ord(userAns)] || ""})`
-                    : "Không trả lời";
-                const correctAnsDisplay = `${q.correctAnswer} (${q.options[ord(q.correctAnswer)] || ""})`;
-                
-                qRow.innerHTML = `
-                    <div class="result-q-meta">
-                        <span class="result-q-num-pill">Câu hỏi ${q.id}</span>
-                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
-                            <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"}"></i> ${isCorrect ? "Đúng" : (userAns ? "Sai" : "Chưa làm")}
-                        </span>
-                    </div>
-                    <div class="result-q-prompt">${q.id}. ${q.question}</div>
-                    ${q.translation ? `<p class="result-q-translation"><i class="fa-solid fa-language"></i> Dịch nghĩa: ${q.translation}</p>` : ""}
-                    <div class="result-ans-info result-ans-grid">
-                        <div class="ans-pill ${isCorrect ? "ans-pill-correct" : "ans-pill-wrong"}">
-                            <span class="ans-pill-label">Lựa chọn của bạn:</span>
-                            <strong>${userAnsDisplay}</strong>
-                        </div>
-                        <div class="ans-pill ans-pill-key">
-                            <span class="ans-pill-label">Đáp án đúng:</span>
-                            <strong>${correctAnsDisplay}</strong>
-                        </div>
-                    </div>
-                    
-                    <button type="button" class="toggle-transcript-btn" onclick="toggleResultTranscript(${q.id}, this)">
-                        <i class="fa-solid fa-file-lines"></i> <span>Xem giải thích &amp; Transcript</span>
-                    </button>
-                    
-                    <div id="transcript-box-${q.id}" class="result-transcript-box" style="display:none;">
-                        <div class="transcript-block-title"><i class="fa-solid fa-headphones"></i> Audio Transcript &amp; Dẫn chứng:</div>
-                        <div class="transcript-block-content">${q.transcript || ""}</div>
-                        ${q.transcriptTranslation ? `
-                        <div class="transcript-block-title" style="margin-top:14px;"><i class="fa-solid fa-language"></i> Bản dịch tiếng Việt:</div>
-                        <div class="transcript-block-content transcript-vi">${q.transcriptTranslation}</div>` : ""}
-                    </div>
-                `;
-                body.appendChild(qRow);
-            });
-        });
+        panelTitle.innerHTML = `<i class="fa-solid fa-headphones text-violet"></i> KẾT QUẢ &amp; GIẢI THÍCH CHI TIẾT — NGHE (LISTENING)`;
+        renderListeningResultView(body);
     } else if (skill === "reading") {
-        panelTitle.innerHTML = `<i class="fa-solid fa-book-open text-emerald"></i> Chi tiết bài làm - ĐỌC (READING)`;
-        
-        let correctCount = 0, wrongCount = 0, skipCount = 0;
-        state.testData.reading.parts.forEach(part => {
-            part.questions.forEach(q => {
-                const ua = state.answers.reading[q.id];
-                if (!ua) skipCount++;
-                else if (ua === q.correctAnswer) correctCount++;
-                else wrongCount++;
-            });
-        });
-        const summaryBar = document.createElement("div");
-        summaryBar.className = "result-summary-strip";
-        summaryBar.innerHTML = `
-            <span class="summary-chip chip-correct"><i class="fa-solid fa-circle-check"></i> Đúng: <strong>${correctCount}</strong></span>
-            <span class="summary-chip chip-wrong"><i class="fa-solid fa-circle-xmark"></i> Sai: <strong>${wrongCount}</strong></span>
-            <span class="summary-chip chip-skip"><i class="fa-solid fa-circle-minus"></i> Chưa làm: <strong>${skipCount}</strong></span>
-        `;
-        body.appendChild(summaryBar);
-
-        state.testData.reading.parts.forEach((part, idx) => {
-            const safeTitle = part.title || `Reading Passage ${part.partId || (idx + 1)}`;
-            const partHeader = document.createElement("div");
-            partHeader.className = "part-results-divider";
-            partHeader.innerHTML = `<h4 class="result-part-heading heading-emerald"><i class="fa-solid fa-book-open"></i> ${safeTitle.toUpperCase()}</h4>`;
-            body.appendChild(partHeader);
-            
-            part.questions.forEach(q => {
-                const qRow = document.createElement("div");
-                const userAns = state.answers.reading[q.id];
-                const isCorrect = userAns === q.correctAnswer;
-                qRow.className = `result-detail-q-row result-q-card ${isCorrect ? "card-correct" : "card-incorrect"}`;
-                
-                const userAnsDisplay = userAns
-                    ? `${userAns} (${q.options[ord(userAns)] || ""})`
-                    : "Không trả lời";
-                const correctAnsDisplay = `${q.correctAnswer} (${q.options[ord(q.correctAnswer)] || ""})`;
-                
-                qRow.innerHTML = `
-                    <div class="result-q-meta">
-                        <span class="result-q-num-pill">Câu hỏi ${q.id}</span>
-                        <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
-                            <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"}"></i> ${isCorrect ? "Đúng" : (userAns ? "Sai" : "Chưa làm")}
-                        </span>
-                    </div>
-                    <div class="result-q-prompt">${q.id}. ${q.question}</div>
-                    <div class="result-ans-info result-ans-grid">
-                        <div class="ans-pill ${isCorrect ? "ans-pill-correct" : "ans-pill-wrong"}">
-                            <span class="ans-pill-label">Lựa chọn của bạn:</span>
-                            <strong>${userAnsDisplay}</strong>
-                        </div>
-                        <div class="ans-pill ans-pill-key">
-                            <span class="ans-pill-label">Đáp án đúng:</span>
-                            <strong>${correctAnsDisplay}</strong>
-                        </div>
-                    </div>
-                `;
-                body.appendChild(qRow);
-            });
-        });
+        panelTitle.innerHTML = `<i class="fa-solid fa-book-open text-emerald"></i> KẾT QUẢ &amp; ĐỐI CHIẾU BÀI ĐỌC — ĐỌC (READING)`;
+        renderReadingResultView(body);
     } else if (skill === "writing") {
-        panelTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-amber"></i> Bài làm của thí sinh &amp; Bài mẫu - VIẾT (WRITING)`;
-        
-        state.testData.writing.parts.forEach(part => {
-            const rawResponse = (state.answers.writing[part.partId.toString()] || "").trim();
-            const userResponse = rawResponse || "Không làm bài";
-            const wordCount = rawResponse ? rawResponse.split(/\s+/).filter(w => w.length > 0).length : 0;
-            const minWords = part.partId === 1 ? 120 : 250;
-            const metTarget = wordCount >= minWords;
-            
-            const div = document.createElement("div");
-            div.className = "writing-response-view";
-            div.innerHTML = `
-                <h4 class="result-part-heading heading-amber"><i class="fa-solid fa-pen-fancy"></i> ${part.title}</h4>
-                <div class="result-sub-label"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI:</div>
-                <div class="prompt-text-box result-prompt-card">${part.prompt}</div>
-                <div class="result-sub-label" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                    <span><i class="fa-solid fa-user-pen"></i> BÀI LÀM CỦA BẠN:</span>
-                    <span class="word-count-pill ${metTarget ? "wc-good" : "wc-low"}">
-                        ${wordCount} từ (Yêu cầu tối thiểu: ${minWords} từ)
-                    </span>
-                </div>
-                <textarea readonly class="result-user-textarea">${escapeHtmlSafe(userResponse)}</textarea>
-                
-                <div class="model-solution-wrapper">
-                    <div class="model-solution-header">
-                        <div class="model-solution-title">
-                            <i class="fa-solid fa-lightbulb text-amber"></i> BÀI GIẢI MẪU THAM KHẢO (B1 &amp; B2)
-                        </div>
-                        <div class="solution-tabs">
-                            <button type="button" class="tab-btn active-b1" data-target="b1-${part.partId}">🌟 Trình độ B1</button>
-                            ${part.solutionB2 ? `<button type="button" class="tab-btn" data-target="b2-${part.partId}">🏆 Trình độ B2</button>` : ""}
-                        </div>
-                    </div>
-
-                    <div class="tab-content" id="b1-${part.partId}">
-                        <div class="sol-section-block">
-                            <div class="sol-block-badge badge-b1"><i class="fa-solid fa-star"></i> Bài viết mẫu B1</div>
-                            <div class="sol-essay-box essay-b1">${part.solutionB1 || ""}</div>
-                        </div>
-                        ${part.vocabularyB1 ? `
-                        <div class="sol-section-block">
-                            <div class="sol-block-badge badge-vocab"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B1</div>
-                            <div class="sol-vocab-box">${part.vocabularyB1}</div>
-                        </div>` : ""}
-                        <div class="sol-section-block">
-                            <button type="button" class="spk-trans-toggle" style="color:#0284c7;" onclick="toggleSpkTranslation(this)">
-                                <i class="fa-solid fa-language"></i> <span>Xem bản dịch tiếng Việt B1</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
-                            </button>
-                            <div class="sol-translation-box" style="display:none;">${part.translationB1 || ""}</div>
-                        </div>
-                    </div>
-
-                    ${part.solutionB2 ? `
-                    <div class="tab-content" id="b2-${part.partId}" style="display: none;">
-                        <div class="sol-section-block">
-                            <div class="sol-block-badge badge-b2"><i class="fa-solid fa-trophy"></i> Bài viết mẫu B2</div>
-                            <div class="sol-essay-box essay-b2">${part.solutionB2}</div>
-                        </div>
-                        ${part.vocabularyB2 ? `
-                        <div class="sol-section-block">
-                            <div class="sol-block-badge badge-vocab"><i class="fa-solid fa-bookmark"></i> Từ vựng ghi điểm B2</div>
-                            <div class="sol-vocab-box">${part.vocabularyB2}</div>
-                        </div>` : ""}
-                        <div class="sol-section-block">
-                            <button type="button" class="spk-trans-toggle" style="color:#15803d;" onclick="toggleSpkTranslation(this)">
-                                <i class="fa-solid fa-language"></i> <span>Xem bản dịch tiếng Việt B2</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
-                            </button>
-                            <div class="sol-translation-box" style="display:none;">${part.translationB2 || ""}</div>
-                        </div>
-                    </div>` : ""}
-                </div>
-            `;
-            body.appendChild(div);
-
-            const tabBtns = div.querySelectorAll(".tab-btn");
-            tabBtns.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    tabBtns.forEach(b => b.classList.remove("active-b1", "active-b2"));
-                    btn.classList.add(btn.textContent.includes("B1") ? "active-b1" : "active-b2");
-
-                    div.querySelectorAll(".tab-content").forEach(c => c.style.display = "none");
-                    const targetId = btn.getAttribute("data-target");
-                    const targetEl = div.querySelector(`#${targetId}`);
-                    if (targetEl) targetEl.style.display = "block";
-                });
-            });
-        });
+        panelTitle.innerHTML = `<i class="fa-solid fa-pen-nib text-amber"></i> ĐÁNH GIÁ &amp; SO SÁNH BÀI MẪU — VIẾT (WRITING)`;
+        renderWritingResultView(body);
     } else if (skill === "speaking") {
-        panelTitle.innerHTML = `<i class="fa-solid fa-microphone-lines text-pink"></i> Bài thu âm &amp; Bài mẫu chi tiết - NÓI (SPEAKING)`;
-        
-        state.testData.speaking.parts.forEach(part => {
-            const div = document.createElement("div");
-            div.className = "speaking-audio-view";
-            
-            const audioId = `speaking-playback-audio-${part.partId}`;
-            
-            div.innerHTML = `
-                <h4 class="result-part-heading heading-pink"><i class="fa-solid fa-microphone-lines"></i> ${part.title}</h4>
-                <div class="result-sub-label"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI:</div>
-                <div class="prompt-text-box result-prompt-card">${part.prompt}</div>
-                <div class="result-sub-label"><i class="fa-solid fa-waveform-lines fa-microphone"></i> BẢN THU ÂM CỦA BẠN:</div>
-                <div id="speaking-playback-container-${part.partId}" class="result-audio-card">
-                    <p class="text-muted" style="font-size:13px; font-style:italic;"><i class="fa-solid fa-spinner animate-pulse"></i> Đang tải file thu âm từ IndexedDB...</p>
-                </div>
-                
-                ${buildSpeakingSolutionHTML(part)}
-            `;
-            body.appendChild(div);
-            
-            // Fetch audio blob from IndexedDB and render audio element
-            VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
-                const container = document.getElementById(`speaking-playback-container-${part.partId}`);
-                if (!container) return;
-                if (blob) {
-                    const audioUrl = URL.createObjectURL(blob);
-                    container.innerHTML = `<audio controls id="${audioId}" src="${audioUrl}"></audio>`;
-                } else {
-                    container.innerHTML = `<p class="text-red" style="font-size:13px; font-weight:600; margin:0;"><i class="fa-solid fa-triangle-exclamation"></i> Không có bản thu âm cho phần này.</p>`;
-                }
-            });
-        });
+        panelTitle.innerHTML = `<i class="fa-solid fa-microphone-lines text-pink"></i> NGHE LẠI BÀI NÓI &amp; BÀI GIẢI CHI TIẾT — NÓI (SPEAKING)`;
+        renderSpeakingResultView(body);
     }
     
-    // Scroll details panel into view
-    DOM.resultDetailsPanel.scrollIntoView({ behavior: "smooth" });
+    if (shouldScroll) {
+        DOM.resultDetailsPanel.scrollIntoView({ behavior: "smooth" });
+    }
 }
 
 // Global script helpers
@@ -2342,7 +3094,11 @@ window.toggleResultTranscript = function(qid, btnEl) {
         box.style.display = isHidden ? "block" : "none";
         if (btnEl) {
             const span = btnEl.querySelector("span");
-            if (span) span.textContent = isHidden ? "Ẩn giải thích & Transcript" : "Xem giải thích & Transcript";
+            const chev = btnEl.querySelector(".lr-chev");
+            if (span) span.textContent = isHidden
+                ? `Ẩn Transcript & Dẫn chứng (Câu ${qid})`
+                : `Xem Transcript & Dẫn chứng từ audio (Câu ${qid})`;
+            if (chev) chev.className = isHidden ? "fa-solid fa-chevron-up lr-chev" : "fa-solid fa-chevron-down lr-chev";
         }
     }
 };

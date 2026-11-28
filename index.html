@@ -9,7 +9,7 @@
     <!-- Font Awesome for beautiful icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core styles -->
-    <link rel="stylesheet" href="styles.css?v=20261129">
+    <link rel="stylesheet" href="styles.css?v=20261129b">
 </head>
 <body>
 
@@ -540,99 +540,129 @@
         <!-- SCREEN 3: EXAM SUMMARY & RESULTS           -->
         <!-- ========================================== -->
         <div id="result-screen" class="screen">
-            <header class="prep-header">
-                <div class="logo">
-                    <i class="fa-solid fa-circle-check text-emerald"></i>
-                    <span>KẾT QUẢ BÀI THI</span>
+            <div class="result-container result-container-wide">
+                <!-- Flagship Result Hero Banner -->
+                <div class="result-hero-banner">
+                    <div class="result-hero-top">
+                        <div class="result-profile-left">
+                            <div class="result-avatar-wrapper">
+                                <img id="result-avatar" src="" alt="Candidate Avatar">
+                            </div>
+                            <div class="result-meta-info">
+                                <div class="result-brand-pill"><i class="fa-solid fa-award"></i> BÁO CÁO KẾT QUẢ THI THỬ VSTEP 4 KỸ NĂNG</div>
+                                <h2 id="result-candidate-name">Nguyệt Phạm</h2>
+                                <p>
+                                    <span><i class="fa-solid fa-file-signature"></i> Mã đề: <strong id="result-exam-code">VSTEPTEST01</strong></span>
+                                    <span class="meta-sep">•</span>
+                                    <span><i class="fa-solid fa-users"></i> Lớp: <strong id="result-candidate-class">-</strong></span>
+                                    <span class="meta-sep">•</span>
+                                    <span><i class="fa-solid fa-clock"></i> Nộp lúc: <strong id="result-submit-time">11:00 AM</strong></span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="result-hero-actions">
+                            <div id="teacher-result-tools" class="teacher-result-tools" style="display:none;">
+                                <span class="teacher-mode-pill"><i class="fa-solid fa-crown"></i> ĐỔI ĐỀ:</span>
+                                <select id="teacher-result-test-switcher" class="teacher-test-switcher">
+                                    <option value="VSTEPTEST01">VSTEP MOCK TEST 01</option>
+                                    <option value="VSTEPTEST02">VSTEP MOCK TEST 02</option>
+                                    <option value="VSTEPTEST03">VSTEP MOCK TEST 03</option>
+                                </select>
+                                <button type="button" id="btn-teacher-back-to-exam" class="btn btn-teacher-accent btn-sm ripple">
+                                    <i class="fa-solid fa-arrow-left"></i> Về đề thi
+                                </button>
+                            </div>
+                            <button id="btn-restart-exam" class="btn btn-hero-restart ripple">
+                                <i class="fa-solid fa-rotate-left"></i> Làm lại bài thi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4-Skill Interactive Overview Cards -->
+                    <div class="result-scores-grid">
+                        <!-- Listening Result Card -->
+                        <div class="score-card skill-card-listening" data-skill-card="listening">
+                            <div class="score-card-head">
+                                <span class="score-card-icon-wrap icon-violet"><i class="fa-solid fa-headphones"></i></span>
+                                <span class="score-band-pill" id="score-listening-band">Chưa làm</span>
+                            </div>
+                            <h3>Kỹ năng NGHE</h3>
+                            <div class="score-num"><span id="score-listening-val">0</span><small>/35</small></div>
+                            <div class="score-vstep-sub">Quy đổi VSTEP: <strong id="score-listening-vstep">0.0 / 10</strong></div>
+                            <button class="btn-card-review btn-view-skill-results" data-target="listening">
+                                <i class="fa-solid fa-file-audio"></i> Xem đáp án &amp; Transcript
+                            </button>
+                        </div>
+
+                        <!-- Reading Result Card -->
+                        <div class="score-card skill-card-reading" data-skill-card="reading">
+                            <div class="score-card-head">
+                                <span class="score-card-icon-wrap icon-emerald"><i class="fa-solid fa-book-open"></i></span>
+                                <span class="score-band-pill" id="score-reading-band">Chưa làm</span>
+                            </div>
+                            <h3>Kỹ năng ĐỌC</h3>
+                            <div class="score-num"><span id="score-reading-val">0</span><small>/40</small></div>
+                            <div class="score-vstep-sub">Quy đổi VSTEP: <strong id="score-reading-vstep">0.0 / 10</strong></div>
+                            <button class="btn-card-review btn-view-skill-results" data-target="reading">
+                                <i class="fa-solid fa-book-open-reader"></i> Đối chiếu bài đọc &amp; Đáp án
+                            </button>
+                        </div>
+
+                        <!-- Writing Result Card -->
+                        <div class="score-card skill-card-writing" data-skill-card="writing">
+                            <div class="score-card-head">
+                                <span class="score-card-icon-wrap icon-amber"><i class="fa-solid fa-pen-nib"></i></span>
+                                <span class="score-band-pill pill-amber">2 Tasks</span>
+                            </div>
+                            <h3>Kỹ năng VIẾT</h3>
+                            <div class="score-num score-num-text text-amber"><span id="score-writing-words">0</span><small> từ</small></div>
+                            <div class="score-vstep-sub">So sánh bài viết &amp; Bài mẫu B1/B2</div>
+                            <button class="btn-card-review btn-view-skill-results" data-target="writing">
+                                <i class="fa-solid fa-scale-balanced"></i> Xem bài viết &amp; Bài mẫu
+                            </button>
+                        </div>
+
+                        <!-- Speaking Result Card -->
+                        <div class="score-card skill-card-speaking" data-skill-card="speaking">
+                            <div class="score-card-head">
+                                <span class="score-card-icon-wrap icon-pink"><i class="fa-solid fa-microphone-lines"></i></span>
+                                <span class="score-band-pill pill-pink">3 Parts</span>
+                            </div>
+                            <h3>Kỹ năng NÓI</h3>
+                            <div class="score-num score-num-text text-pink"><span id="score-speaking-recs">0</span><small>/3 file</small></div>
+                            <div class="score-vstep-sub">Nghe lại thu âm &amp; Bài giải B1/B2</div>
+                            <button class="btn-card-review btn-view-skill-results" data-target="speaking">
+                                <i class="fa-solid fa-volume-high"></i> Nghe lại &amp; Bài giải mẫu
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <h1>Bài Thi Đã Được Nộp Thành Công</h1>
-                <p class="subtitle">Cảm ơn bạn đã hoàn thành bài thi thử VSTEP 4 kỹ năng</p>
-            </header>
 
-            <div class="result-container glass-card">
-                <!-- User Profile Display -->
-                <div class="result-profile-header">
-                    <div class="result-avatar-wrapper">
-                        <img id="result-avatar" src="" alt="Candidate Avatar">
-                    </div>
-                    <div class="result-meta-info">
-                        <h2 id="result-candidate-name">Nguyệt Phạm</h2>
-                        <p>Mã lượt thi: <strong id="result-exam-code" class="text-violet">VSTEPTEST01</strong> | Lớp: <strong id="result-candidate-class" class="text-emerald">-</strong> | Thời gian nộp: <span id="result-submit-time">11:00 AM</span></p>
-                    </div>
+                <!-- Sticky 4-Skill Switcher Tabs -->
+                <div class="result-skill-tabs-bar" id="result-skill-tabs-bar">
+                    <button type="button" class="result-skill-tab active" data-skill-tab="listening">
+                        <i class="fa-solid fa-headphones"></i> <span>LISTENING</span>
+                    </button>
+                    <button type="button" class="result-skill-tab" data-skill-tab="reading">
+                        <i class="fa-solid fa-book-open"></i> <span>READING</span>
+                    </button>
+                    <button type="button" class="result-skill-tab" data-skill-tab="writing">
+                        <i class="fa-solid fa-pen-nib"></i> <span>WRITING</span>
+                    </button>
+                    <button type="button" class="result-skill-tab" data-skill-tab="speaking">
+                        <i class="fa-solid fa-microphone-lines"></i> <span>SPEAKING</span>
+                    </button>
                 </div>
 
-                <div class="result-scores-grid">
-                    <!-- Listening Result -->
-                    <div class="score-card glass-card">
-                        <i class="fa-solid fa-headphones text-violet score-icon"></i>
-                        <h3>Kỹ năng NGHE</h3>
-                        <div class="score-num"><span id="score-listening-val">0</span>/35</div>
-                        <p class="score-descr">Đáp án trắc nghiệm đã được chấm tự động.</p>
-                        <button class="btn btn-secondary-outline btn-full btn-sm btn-view-skill-results" data-target="listening">
-                            Xem chi tiết
-                        </button>
-                    </div>
-
-                    <!-- Reading Result -->
-                    <div class="score-card glass-card">
-                        <i class="fa-solid fa-book-open text-emerald score-icon"></i>
-                        <h3>Kỹ năng ĐỌC</h3>
-                        <div class="score-num"><span id="score-reading-val">0</span>/40</div>
-                        <p class="score-descr">Đáp án trắc nghiệm đã được chấm tự động.</p>
-                        <button class="btn btn-secondary-outline btn-full btn-sm btn-view-skill-results" data-target="reading">
-                            Xem chi tiết
-                        </button>
-                    </div>
-
-                    <!-- Writing Result -->
-                    <div class="score-card glass-card">
-                        <i class="fa-solid fa-pen-nib text-amber score-icon"></i>
-                        <h3>Kỹ năng VIẾT</h3>
-                        <div class="score-num text-amber"><i class="fa-solid fa-clock-rotate-left"></i> Chờ chấm</div>
-                        <p class="score-descr">Đã nộp 2 bài viết (Task 1 & Task 2).</p>
-                        <button class="btn btn-secondary-outline btn-full btn-sm btn-view-skill-results" data-target="writing">
-                            Xem bài làm & Bài mẫu
-                        </button>
-                    </div>
-
-                    <!-- Speaking Result -->
-                    <div class="score-card glass-card">
-                        <i class="fa-solid fa-microphone-lines text-pink score-icon"></i>
-                        <h3>Kỹ năng NÓI</h3>
-                        <div class="score-num text-pink"><i class="fa-solid fa-clock-rotate-left"></i> Chờ chấm</div>
-                        <p class="score-descr">Đã thu âm ghi hình 3 phần nói.</p>
-                        <button class="btn btn-secondary-outline btn-full btn-sm btn-view-skill-results" data-target="speaking">
-                            Nghe lại bài nói & Bài mẫu
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Detail View Panel (Toggled by view detail buttons) -->
+                <!-- Detail View Panel (Always spacious & clean) -->
                 <div id="result-details-panel" class="result-details-panel" style="display:none;">
                     <div class="panel-header-close">
                         <h3 id="details-panel-title">Chi tiết kỹ năng Nghe</h3>
-                        <button id="btn-close-details" class="close-details-btn"><i class="fa-solid fa-times"></i></button>
+                        <button id="btn-close-details" class="close-details-btn" title="Thu gọn"><i class="fa-solid fa-times"></i></button>
                     </div>
                     <div class="details-panel-body" id="details-panel-body-content">
-                        <!-- Dynamic details show here -->
+                        <!-- Dynamic per-skill flagship review view renders here -->
                     </div>
-                </div>
-
-                <div class="result-action-footer">
-                    <div id="teacher-result-tools" class="teacher-result-tools" style="display:none;">
-                        <span class="teacher-mode-pill"><i class="fa-solid fa-crown"></i> ĐỔI ĐỀ XEM ĐÁP ÁN:</span>
-                        <select id="teacher-result-test-switcher" class="teacher-test-switcher">
-                            <option value="VSTEPTEST01">VSTEP MOCK TEST 01</option>
-                            <option value="VSTEPTEST02">VSTEP MOCK TEST 02</option>
-                            <option value="VSTEPTEST03">VSTEP MOCK TEST 03</option>
-                        </select>
-                        <button type="button" id="btn-teacher-back-to-exam" class="btn btn-teacher-accent ripple">
-                            <i class="fa-solid fa-arrow-left"></i> Quay lại xem đề thi
-                        </button>
-                    </div>
-                    <button id="btn-restart-exam" class="btn btn-primary ripple">
-                        <i class="fa-solid fa-rotate-left"></i> Thực hiện lại bài thi
-                    </button>
                 </div>
             </div>
         </div>
@@ -640,7 +670,7 @@
     </div>
 
     <!-- Load the data file -->
-    <script src="data.js?v=20261129"></script>
+    <script src="data.js?v=20261129b"></script>
     <!-- Firebase Compat SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -648,6 +678,6 @@
     <script>window.VSTEP_ROOM_SKILL = 'vstep';</script>
     <script src="exam_room.js?v=20261118"></script>
     <!-- Load the app engine script -->
-    <script src="app.js?v=20261129"></script>
+    <script src="app.js?v=20261129b"></script>
 </body>
 </html>
