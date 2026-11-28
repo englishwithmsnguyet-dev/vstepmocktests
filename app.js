@@ -241,8 +241,186 @@ const state = {
 
     // Teacher Freedom Mode flags
     isTeacher: false,
-    timerPaused: false
+    timerPaused: false,
+
+    // In-Exam Review Mode & Real Tab-Switch Integrity Tracking
+    isReviewMode: false,
+    examStartTime: null,
+    tabSwitchCount: 0,
+    tabSwitchLog: [],
+    lastTabSwitchTs: 0,
+    writingReviewTab: "exam",
+    speakingReviewTab: "exam",
+    lastReportSummary: null
 };
+
+function getTabSwitchStorageKey() {
+    const n = String(state.candidateName || "guest").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    const c = String(state.candidateClass || "noclass").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    return `vstep_mock_tabswitches_${c}_${n}_${state.testId || "VSTEPTEST01"}`;
+}
+
+function loadTabSwitchState() {
+    try {
+        const raw = localStorage.getItem(getTabSwitchStorageKey());
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            state.tabSwitchCount = parseInt(parsed.count || 0, 10) || 0;
+            state.tabSwitchLog = Array.isArray(parsed.log) ? parsed.log : [];
+            return;
+        }
+    } catch (e) {}
+    state.tabSwitchCount = 0;
+    state.tabSwitchLog = [];
+}
+
+function saveTabSwitchState() {
+    try {
+        localStorage.setItem(getTabSwitchStorageKey(), JSON.stringify({
+            count: state.tabSwitchCount,
+            log: state.tabSwitchLog.slice(-20)
+        }));
+    } catch (e) {}
+}
+
+function resetTabSwitchState() {
+    state.tabSwitchCount = 0;
+    state.tabSwitchLog = [];
+    try { localStorage.removeItem(getTabSwitchStorageKey()); } catch (e) {}
+}
+
+// Accurate real tab-switch detector (ONLY fires when user truly switches to another tab/app)
+let integrityListenerBound = false;
+function initIntegrityTracker() {
+    if (integrityListenerBound) return;
+    integrityListenerBound = true;
+
+    let pendingToastOnReturn = false;
+    document.addEventListener("visibilitychange", () => {
+        const inActiveExam =
+            DOM.examScreen &&
+            DOM.examScreen.classList.contains("active") &&
+            !state.isReviewMode &&
+            !state.isTeacher;
+
+        if (!inActiveExam) return;
+
+        if (document.hidden) {
+            const now = Date.now();
+            if (now - state.lastTabSwitchTs < 2000) return; // debounce rapid flickers
+            state.lastTabSwitchTs = now;
+            state.tabSwitchCount += 1;
+            const d = new Date();
+            const ts = `${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}:${d.getSeconds().toString().padStart(2, "0")}`;
+            state.tabSwitchLog.push(`${ts} (${(state.activeSkill || "exam").toUpperCase()})`);
+            saveTabSwitchState();
+            pendingToastOnReturn = true;
+        } else if (pendingToastOnReturn) {
+            pendingToastOnReturn = false;
+            showToast(`⚠️ Hệ thống ghi nhận bạn vừa chuyển sang tab khác (lần ${state.tabSwitchCount}). Thông tin này sẽ hiển thị trên Phiếu Báo Kết Quả!`, "error");
+        }
+    });
+}
+
+function applyReviewModeHeaderUI() {
+    const revTools = document.getElementById("review-header-tools");
+    if (revTools) revTools.style.display = state.isReviewMode ? "flex" : "none";
+    if (DOM.btnSubmitExam) DOM.btnSubmitExam.style.display = state.isReviewMode ? "none" : "";
+    if (DOM.btnSaveProgress) DOM.btnSaveProgress.style.display = state.isReviewMode ? "none" : "";
+    if (DOM.timerCapsule) DOM.timerCapsule.style.display = state.isReviewMode ? "none" : "";
+    document.body.classList.toggle("exam-review-mode", Boolean(state.isReviewMode));
+}
+
+function closeExamReportModal() {
+    const modal = document.getElementById("exam-report-modal");
+    if (modal) modal.style.display = "none";
+}
+
+function openExamReportModal() {
+    const modal = document.getElementById("exam-report-modal");
+    if (!modal) return;
+    populateExamReportModal();
+    modal.style.display = "flex";
+}
+
+function populateExamReportModal() {
+    const summary = state.lastReportSummary;
+    if (!summary) return;
+
+    const setEl = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+
+    setEl("report-student-name", state.candidateName || "Thí sinh");
+    setEl("report-student-class", state.candidateClass || "—");
+    setEl("report-test-title", state.testData ? state.testData.title : state.testId);
+    setEl("report-submit-meta", `${summary.durationText} • ${summary.submitTimeText}`);
+
+    // Integrity section
+    const box = document.getElementById("report-integrity-box");
+    const titleEl = document.getElementById("report-integrity-title");
+    const descEl = document.getElementById("report-integrity-desc");
+    const badgeEl = document.getElementById("report-tab-count-badge");
+    if (box && titleEl && descEl && badgeEl) {
+        box.classList.remove("integrity-clean", "integrity-warn", "integrity-teacher");
+        if (state.isTeacher) {
+            box.classList.add("integrity-teacher");
+            box.querySelector(".vstep-integrity-icon").innerHTML = `<i class="fa-solid fa-crown"></i>`;
+            titleEl.textContent = "CHẾ ĐỘ GIÁO VIÊN — MIỄN GIÁM SÁT CHUYỂN TAB";
+            descEl.textContent = "Tài khoản Giáo viên đang xem đề và đáp án ở chế độ toàn quyền tự do.";
+            badgeEl.textContent = "GV";
+        } else if (state.tabSwitchCount === 0) {
+            box.classList.add("integrity-clean");
+            box.querySelector(".vstep-integrity-icon").innerHTML = `<i class="fa-solid fa-shield-halved"></i>`;
+            titleEl.textContent = "TRUNG THỰC 100% — KHÔNG PHÁT HIỆN CHUYỂN TAB";
+            descEl.textContent = "Học viên làm bài nghiêm túc, không mở sang tab trình duyệt hoặc ứng dụng khác trong suốt giờ thi.";
+            badgeEl.textContent = "0 lần";
+        } else {
+            box.classList.add("integrity-warn");
+            box.querySelector(".vstep-integrity-icon").innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            titleEl.textContent = `KHÔNG TRUNG THỰC — PHÁT HIỆN CHUYỂN TAB ${state.tabSwitchCount} LẦN`;
+            const recentLogs = state.tabSwitchLog.slice(-5).join(" • ");
+            descEl.textContent = recentLogs
+                ? `Hệ thống ghi nhận học viên rời khỏi màn hình thi sang tab/ứng dụng khác vào các mốc: ${recentLogs}.`
+                : `Hệ thống ghi nhận học viên đã rời khỏi màn hình thi sang tab/ứng dụng khác ${state.tabSwitchCount} lần.`;
+            badgeEl.textContent = `${state.tabSwitchCount} lần`;
+        }
+    }
+
+    // Listening
+    setEl("report-listening-score", `${summary.listScore}/35`);
+    setEl("report-listening-sub", `Quy đổi VSTEP: ${summary.listBand.score10} / 10`);
+    const lb = document.getElementById("report-listening-band");
+    if (lb) {
+        lb.textContent = summary.listBand.badge;
+        lb.className = `score-band-pill ${summary.listBand.cls}`;
+    }
+
+    // Reading
+    setEl("report-reading-score", `${summary.readScore}/40`);
+    setEl("report-reading-sub", `Quy đổi VSTEP: ${summary.readBand.score10} / 10`);
+    const rb = document.getElementById("report-reading-band");
+    if (rb) {
+        rb.textContent = summary.readBand.badge;
+        rb.className = `score-band-pill ${summary.readBand.cls}`;
+    }
+
+    // Speaking
+    setEl("report-speaking-score", `${summary.spkRecCount}/3 phần`);
+    setEl("report-speaking-sub", summary.spkRecCount > 0 ? "Đã lưu file thu âm & có tab Bài giải" : "Chưa thu âm • Có tab Bài giải B1/B2");
+
+    // Writing (live synced with AI grader if available)
+    if (state.writingGraderBundle) {
+        updateWritingOverviewCard(state.writingGraderBundle, summary.totalWritingWords, "graded");
+    } else if (summary.totalWritingWords < 10) {
+        updateWritingOverviewCard(null, summary.totalWritingWords, "empty");
+    } else if (window.VstepAIGrader && !state.writingGraderError) {
+        updateWritingOverviewCard(null, summary.totalWritingWords, "loading");
+    } else {
+        updateWritingOverviewCard(null, summary.totalWritingWords, "fallback");
+    }
+}
 
 // Unified Teacher Account Detection (matches exam_room.js)
 function isTeacherAccount(name, className) {
@@ -295,12 +473,8 @@ async function teacherSwitchTest(newTestId, stayOnResultScreen = false) {
     document.getElementById("result-exam-code").textContent = state.testId;
     applyTeacherModeUI();
 
-    if (stayOnResultScreen) {
-        const activeTabEl = document.querySelector(".result-skill-tab.active");
-        const prevSkill = activeTabEl ? activeTabEl.dataset.skillTab : "listening";
+    if (stayOnResultScreen || state.isReviewMode) {
         await submitExam(true);
-        const targetTab = document.querySelector(`.result-skill-tab[data-skill-tab="${prevSkill}"]`);
-        if (targetTab) targetTab.click();
     } else {
         loadSkillPart(state.activeSkill || "listening", 1);
     }
@@ -450,6 +624,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     // Attach UI Listeners (such as verification, switching, clicks)
     attachEventListeners();
     attachLockGateListeners();
+    initIntegrityTracker();
 });
 
 async function initUnlockedExam() {
@@ -738,6 +913,13 @@ DOM.btnStartExam.addEventListener("click", () => {
     }
     
     // 3. Screen transition
+    state.isReviewMode = false;
+    state.writingReviewTab = "exam";
+    state.speakingReviewTab = "exam";
+    state.examStartTime = Date.now();
+    loadTabSwitchState();
+    applyReviewModeHeaderUI();
+
     DOM.prepScreen.classList.remove("active");
     DOM.examScreen.classList.add("active");
     
@@ -860,8 +1042,8 @@ function loadSkillPart(skill, part) {
     // Stop speaking timer if switching away
     stopSpeakingSubTimer();
     
-    // Toggle body scroll locking for split layout screens (reading, writing)
-    if (skill === "reading" || skill === "writing") {
+    // Toggle body scroll locking for split layout screens (reading, writing exam view)
+    if (skill === "reading" || (skill === "writing" && (!state.isReviewMode || state.writingReviewTab === "exam"))) {
         document.body.classList.add("lock-scroll");
     } else {
         document.body.classList.remove("lock-scroll");
@@ -933,6 +1115,40 @@ function updateProgressRatioLabel() {
 function renderListeningPart(partId) {
     const partData = state.testData.listening.find(p => p.partId === partId);
     if (!partData) return;
+
+    const freeAudio = state.isTeacher || state.isReviewMode;
+
+    // Show inline Listening review banner when in Review Mode
+    const lBanner = document.getElementById("listening-review-banner");
+    if (lBanner) {
+        if (state.isReviewMode) {
+            let pCorrect = 0, totalCorrect = 0, totalAnswered = 0;
+            partData.questions.forEach(q => {
+                if (state.answers.listening[q.id] === q.correctAnswer) pCorrect++;
+            });
+            state.testData.listening.forEach(p => {
+                p.questions.forEach(q => {
+                    if (state.answers.listening[q.id]) totalAnswered++;
+                    if (state.answers.listening[q.id] === q.correctAnswer) totalCorrect++;
+                });
+            });
+            const band = getVstepBandInfo(totalCorrect, 35, totalAnswered);
+            lBanner.style.display = "flex";
+            lBanner.innerHTML = `
+                <div class="irb-left">
+                    <span class="irb-pill pill-violet"><i class="fa-solid fa-headphones"></i> ĐỐI CHIẾU LISTENING</span>
+                    <span>Part ${partId}: <strong>${pCorrect}/${partData.questions.length}</strong> câu đúng</span>
+                    <span>•</span>
+                    <span>Tổng Nghe: <strong>${totalCorrect}/35</strong> (${band.score10}/10 — ${band.badge})</span>
+                </div>
+                <div class="irb-right">
+                    <span class="irb-hint"><i class="fa-solid fa-volume-high"></i> Đã mở khóa nghe lại &amp; tua Audio + Transcript từng câu</span>
+                </div>
+            `;
+        } else {
+            lBanner.style.display = "none";
+        }
+    }
     
     DOM.listeningPartTitle.textContent = `${state.testData.title.toUpperCase()} - ${partData.title.toUpperCase()}`;
     DOM.listeningPartDesc.textContent = partData.instructions;
@@ -957,7 +1173,7 @@ function renderListeningPart(partId) {
             groupCard.style.cssText = "background: white; border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-color);";
             
             const audioId = audioInfo.id;
-            const isPlayed = !state.isTeacher && state.listeningAudioPlayed[audioId];
+            const isPlayed = !freeAudio && state.listeningAudioPlayed[audioId];
             
             const inlinePlayer = document.createElement("div");
             inlinePlayer.className = "listening-player-card inline-player-card";
@@ -969,15 +1185,15 @@ function renderListeningPart(partId) {
                     </button>
                     <div class="listening-player-info">
                         <div class="listening-player-title" style="font-weight: 700; color: var(--color-blue);">${audioInfo.title}</div>
-                        <div class="listening-player-timeline ${state.isTeacher ? "teacher-seekable-timeline" : ""}" data-audio-id="${audioId}" title="${state.isTeacher ? "Bấm để tua nhanh đến vị trí bất kỳ" : ""}">
+                        <div class="listening-player-timeline ${freeAudio ? "teacher-seekable-timeline" : ""}" data-audio-id="${audioId}" title="${freeAudio ? "Bấm để tua nhanh đến vị trí bất kỳ" : ""}">
                             <div class="listening-multi-progress-bar" data-audio-id="${audioId}" style="width: ${isPlayed ? "100%" : "0%"}"></div>
                         </div>
                     </div>
                     <span class="listening-player-time listening-multi-player-time" data-audio-id="${audioId}">${isPlayed ? "Đã khóa" : "0:00"}</span>
                 </div>
-                <div class="listening-compliance-warning ${state.isTeacher ? "teacher-audio-notice" : ""}" style="margin-top: 10px; width: 100%;">
-                    <i class="fa-solid ${state.isTeacher ? "fa-crown" : "fa-triangle-exclamation"}"></i>
-                    <span>${state.isTeacher ? "Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn." : "* Nhấn Play để bắt đầu bài nghe. Thí sinh chỉ được nghe một lần."}</span>
+                <div class="listening-compliance-warning ${freeAudio ? "teacher-audio-notice" : ""}" style="margin-top: 10px; width: 100%;">
+                    <i class="fa-solid ${state.isReviewMode ? "fa-circle-check" : (state.isTeacher ? "fa-crown" : "fa-triangle-exclamation")}"></i>
+                    <span>${state.isReviewMode ? "Chế độ đối chiếu: Tự do phát/tạm dừng, tua trên thanh tiến trình để kiểm tra lại đáp án." : (state.isTeacher ? "Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn." : "* Nhấn Play để bắt đầu bài nghe. Thí sinh chỉ được nghe một lần.")}</span>
                 </div>
             `;
             groupCard.appendChild(inlinePlayer);
@@ -994,13 +1210,13 @@ function renderListeningPart(partId) {
             btn.addEventListener("click", () => {
                 const audioId = btn.dataset.audioId;
                 const url = btn.dataset.url;
-                if (!state.isTeacher && state.listeningAudioPlayed[audioId]) {
+                if (!freeAudio && state.listeningAudioPlayed[audioId]) {
                     showToast("Bạn đã nghe bài này rồi. Thí sinh chỉ được nghe 1 lần.", "warning");
                     return;
                 }
 
-                // Teacher toggle pause/play on the active audio
-                if (state.isTeacher && state.activeListeningAudios[audioId] && !state.activeListeningAudios[audioId].paused) {
+                // Toggle pause/play when freeAudio is enabled (Teacher or Review Mode)
+                if (freeAudio && state.activeListeningAudios[audioId] && !state.activeListeningAudios[audioId].paused) {
                     state.activeListeningAudios[audioId].pause();
                     btn.innerHTML = "<i class='fa-solid fa-play'></i>";
                     return;
@@ -1010,7 +1226,7 @@ function renderListeningPart(partId) {
                     if (k !== audioId && state.activeListeningAudios[k]) {
                         state.activeListeningAudios[k].pause();
                         const otherBtn = document.querySelector(`.btn-listening-play-multi[data-audio-id="${k}"]`);
-                        if (otherBtn && state.isTeacher) otherBtn.innerHTML = "<i class='fa-solid fa-play'></i>";
+                        if (otherBtn && freeAudio) otherBtn.innerHTML = "<i class='fa-solid fa-play'></i>";
                     }
                 }
                 
@@ -1030,9 +1246,9 @@ function renderListeningPart(partId) {
                     });
                     
                     aud.addEventListener("ended", () => {
-                        if (state.isTeacher) {
+                        if (freeAudio) {
                             btn.innerHTML = "<i class='fa-solid fa-rotate-right'></i>";
-                            showToast("Đã phát hết đoạn audio (GV có thể bấm nghe lại bất cứ lúc nào).", "info");
+                            showToast("Đã phát hết đoạn audio (có thể bấm nghe lại bất cứ lúc nào).", "info");
                         } else {
                             state.listeningAudioPlayed[audioId] = true;
                             btn.disabled = true;
@@ -1044,16 +1260,16 @@ function renderListeningPart(partId) {
                 }
                 
                 state.activeListeningAudios[audioId].play().then(() => {
-                    btn.innerHTML = state.isTeacher ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
-                    if (!state.isTeacher) showToast("Bắt đầu phát Audio...", "info");
+                    btn.innerHTML = freeAudio ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
+                    if (!freeAudio) showToast("Bắt đầu phát Audio...", "info");
                 }).catch(err => {
                     showToast("Không thể phát audio: " + err.message, "error");
                 });
             });
         });
 
-        // Teacher seekable timeline click for multi-player
-        if (state.isTeacher) {
+        // Seekable timeline click for multi-player in Teacher / Review Mode
+        if (freeAudio) {
             document.querySelectorAll(".teacher-seekable-timeline[data-audio-id]").forEach(tl => {
                 tl.addEventListener("click", (e) => {
                     const audioId = tl.dataset.audioId;
@@ -1086,17 +1302,19 @@ function renderListeningPart(partId) {
         const topTimeline = topPlayerCard.querySelector(".listening-player-timeline");
         const topWarn = topPlayerCard.querySelector(".listening-compliance-warning");
         if (topTimeline) {
-            topTimeline.classList.toggle("teacher-seekable-timeline", state.isTeacher);
-            topTimeline.title = state.isTeacher ? "Bấm để tua nhanh đến vị trí bất kỳ" : "";
+            topTimeline.classList.toggle("teacher-seekable-timeline", freeAudio);
+            topTimeline.title = freeAudio ? "Bấm để tua nhanh đến vị trí bất kỳ" : "";
         }
         if (topWarn) {
-            topWarn.classList.toggle("teacher-audio-notice", state.isTeacher);
-            topWarn.innerHTML = state.isTeacher
-                ? `<i class="fa-solid fa-crown"></i><span>Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn.</span>`
-                : `<i class="fa-solid fa-triangle-exclamation"></i><span>* Nhấn Play để bắt đầu bài nghe. Khi đã bắt đầu, không thể tạm dừng. Thí sinh chỉ được nghe một lần.</span>`;
+            topWarn.classList.toggle("teacher-audio-notice", freeAudio);
+            topWarn.innerHTML = state.isReviewMode
+                ? `<i class="fa-solid fa-circle-check"></i><span>Chế độ đối chiếu: Tự do phát/tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn.</span>`
+                : (state.isTeacher
+                    ? `<i class="fa-solid fa-crown"></i><span>Chế độ Giáo viên: Tự do Phát/Tạm dừng, bấm lên thanh thời gian để tua nhanh và nghe lại không giới hạn.</span>`
+                    : `<i class="fa-solid fa-triangle-exclamation"></i><span>* Nhấn Play để bắt đầu bài nghe. Khi đã bắt đầu, không thể tạm dừng. Thí sinh chỉ được nghe một lần.</span>`);
         }
         
-        if (!state.isTeacher && state.listeningAudioPlayed[partId]) {
+        if (!freeAudio && state.listeningAudioPlayed[partId]) {
             playBtn.disabled = true;
             playBtn.innerHTML = "<i class='fa-solid fa-lock'></i>";
         } else {
@@ -1112,12 +1330,28 @@ function renderListeningPart(partId) {
 
 function createQuestionDOM(q) {
     const qBox = document.createElement("div");
-    qBox.className = "question-item-box";
+    const savedAns = state.answers.listening[q.id];
+    const isCorrect = savedAns === q.correctAnswer;
+
+    qBox.className = state.isReviewMode
+        ? `question-item-box inline-review-q ${isCorrect ? "q-review-correct" : "q-review-wrong"}`
+        : "question-item-box";
     qBox.id = fLabel(`listening_q_${q.id}`);
     
     const qHeader = document.createElement("div");
     qHeader.className = "question-header-row";
-    qHeader.innerHTML = `<strong>Question ${q.id}:</strong> ${q.question}`;
+    if (state.isReviewMode) {
+        qHeader.innerHTML = `
+            <div class="inline-q-head-flex">
+                <div><strong>Question ${q.id}:</strong> ${q.question}</div>
+                <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                    <i class="fa-solid ${isCorrect ? "fa-circle-check" : "fa-circle-xmark"}"></i> ${isCorrect ? "Đúng" : (savedAns ? "Sai" : "Bỏ trống")}
+                </span>
+            </div>
+        `;
+    } else {
+        qHeader.innerHTML = `<strong>Question ${q.id}:</strong> ${q.question}`;
+    }
     qBox.appendChild(qHeader);
     
     const optionsList = document.createElement("div");
@@ -1128,32 +1362,78 @@ function createQuestionDOM(q) {
         const optionItem = document.createElement("div");
         optionItem.className = "option-choice-item";
         
-        const savedAns = state.answers.listening[q.id];
-        if (savedAns === letter) {
+        let badgeHtml = "";
+        if (state.isReviewMode) {
+            optionItem.classList.add("review-locked-opt");
+            if (letter === q.correctAnswer) {
+                optionItem.classList.add("opt-review-correct");
+                badgeHtml = `<span class="opt-tag tag-key"><i class="fa-solid fa-check"></i> Đáp án đúng</span>`;
+            } else if (savedAns === letter && letter !== q.correctAnswer) {
+                optionItem.classList.add("opt-review-wrong");
+                badgeHtml = `<span class="opt-tag tag-wrong"><i class="fa-solid fa-xmark"></i> Bạn chọn</span>`;
+            }
+        } else if (savedAns === letter) {
             optionItem.classList.add("selected");
         }
         
         optionItem.innerHTML = `
-            <input type="radio" name="listening_opt_${q.id}" class="option-radio" value="${letter}" ${savedAns === letter ? "checked" : ""}>
-            <span><strong>${letter}.</strong> ${optText}</span>
+            <input type="radio" name="listening_opt_${q.id}" class="option-radio" value="${letter}" ${savedAns === letter ? "checked" : ""} ${state.isReviewMode ? "disabled" : ""}>
+            <span style="flex:1;"><strong>${letter}.</strong> ${optText}</span>
+            ${badgeHtml}
         `;
         
-        optionItem.addEventListener("click", () => {
-            const radio = optionItem.querySelector("input[type='radio']");
-            radio.checked = true;
-            document.querySelectorAll(`input[name="listening_opt_${q.id}"]`).forEach(r => {
-                r.closest(".option-choice-item").classList.remove("selected");
+        if (!state.isReviewMode) {
+            optionItem.addEventListener("click", () => {
+                const radio = optionItem.querySelector("input[type='radio']");
+                radio.checked = true;
+                document.querySelectorAll(`input[name="listening_opt_${q.id}"]`).forEach(r => {
+                    r.closest(".option-choice-item").classList.remove("selected");
+                });
+                optionItem.classList.add("selected");
+                state.answers.listening[q.id] = letter;
+                updateBottomNavPills();
+                updateProgressRatioLabel();
             });
-            optionItem.classList.add("selected");
-            state.answers.listening[q.id] = letter;
-            updateBottomNavPills();
-            updateProgressRatioLabel();
-        });
+        }
         
         optionsList.appendChild(optionItem);
     });
     
     qBox.appendChild(optionsList);
+
+    // Inline Question Translation + Collapsible Transcript & Evidence right on the exam question!
+    if (state.isReviewMode) {
+        const revExtras = document.createElement("div");
+        revExtras.className = "inline-listening-extras";
+        revExtras.innerHTML = `
+            ${q.translation ? `
+            <div class="lr-translation-block" style="margin-top:12px;">
+                <div class="lr-block-tag tag-blue"><i class="fa-solid fa-language"></i> Bản Dịch Câu Hỏi</div>
+                <p>Câu ${q.id}. ${q.translation}</p>
+            </div>` : ""}
+            <div class="lr-transcript-panel" style="margin-top:8px;">
+                <button type="button" class="lr-transcript-toggle" onclick="toggleResultTranscript(${q.id}, this)">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Xem Transcript &amp; Dẫn chứng từ audio (Câu ${q.id})</span>
+                    <i class="fa-solid fa-chevron-down lr-chev"></i>
+                </button>
+                <div id="transcript-box-${q.id}" class="lr-transcript-body" style="display:none;">
+                    <div class="lr-transcript-legend">
+                        <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
+                        <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Dòng nổi bật = Chứa đáp án</span>
+                    </div>
+                    <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript)}</div>
+                    ${q.transcriptTranslation ? `
+                    <div class="lr-transcript-vi-box">
+                        <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
+                        <div class="lr-transcript-vi-text">${escapeHtmlSafe(q.transcriptTranslation)}</div>
+                    </div>` : ""}
+                </div>
+            </div>
+        `;
+        qBox.appendChild(revExtras);
+    }
+
     return qBox;
 }
 
@@ -1162,6 +1442,28 @@ function createQuestionDOM(q) {
 function renderReadingPart(partId) {
     const partData = state.testData.reading.parts.find(p => p.partId === partId);
     if (!partData) return;
+
+    // Update inline Reading review score pill in pane header
+    const rPill = document.getElementById("reading-review-header-score");
+    if (rPill) {
+        if (state.isReviewMode) {
+            let pCorrect = 0, totalCorrect = 0, totalAnswered = 0;
+            partData.questions.forEach(q => {
+                if (state.answers.reading[q.id] === q.correctAnswer) pCorrect++;
+            });
+            state.testData.reading.parts.forEach(p => {
+                p.questions.forEach(q => {
+                    if (state.answers.reading[q.id]) totalAnswered++;
+                    if (state.answers.reading[q.id] === q.correctAnswer) totalCorrect++;
+                });
+            });
+            const band = getVstepBandInfo(totalCorrect, 40, totalAnswered);
+            rPill.style.display = "inline-flex";
+            rPill.innerHTML = `Passage ${partId}: <strong>${pCorrect}/${partData.questions.length}</strong> • Tổng Đọc: <strong>${totalCorrect}/40</strong> (${band.score10}/10)`;
+        } else {
+            rPill.style.display = "none";
+        }
+    }
     
     // Render passage
     DOM.readingPassageContent.innerHTML = partData.passage;
@@ -1170,13 +1472,29 @@ function renderReadingPart(partId) {
     DOM.readingQuestions.innerHTML = "";
     partData.questions.forEach(q => {
         const qBox = document.createElement("div");
-        qBox.className = "question-item-box";
+        const savedAns = state.answers.reading[q.id];
+        const isCorrect = savedAns === q.correctAnswer;
+
+        qBox.className = state.isReviewMode
+            ? `question-item-box inline-review-q ${isCorrect ? "q-review-correct" : "q-review-wrong"}`
+            : "question-item-box";
         qBox.id = fLabel(`reading_q_${q.id}`);
         
         // Question title
         const qHeader = document.createElement("div");
         qHeader.className = "question-header-row";
-        qHeader.innerHTML = `<strong>Question ${q.id}:</strong> ${q.question}`;
+        if (state.isReviewMode) {
+            qHeader.innerHTML = `
+                <div class="inline-q-head-flex">
+                    <div><strong>Question ${q.id}:</strong> ${q.question}</div>
+                    <span class="result-badge ${isCorrect ? "correct" : "incorrect"}">
+                        <i class="fa-solid ${isCorrect ? "fa-circle-check" : "fa-circle-xmark"}"></i> ${isCorrect ? "Đúng" : (savedAns ? "Sai" : "Bỏ trống")}
+                    </span>
+                </div>
+            `;
+        } else {
+            qHeader.innerHTML = `<strong>Question ${q.id}:</strong> ${q.question}`;
+        }
         qBox.appendChild(qHeader);
         
         // Options container
@@ -1188,26 +1506,38 @@ function renderReadingPart(partId) {
             const optionItem = document.createElement("div");
             optionItem.className = "option-choice-item";
             
-            const savedAns = state.answers.reading[q.id];
-            if (savedAns === letter) {
+            let badgeHtml = "";
+            if (state.isReviewMode) {
+                optionItem.classList.add("review-locked-opt");
+                if (letter === q.correctAnswer) {
+                    optionItem.classList.add("opt-review-correct");
+                    badgeHtml = `<span class="opt-tag tag-key"><i class="fa-solid fa-check"></i> Đáp án đúng</span>`;
+                } else if (savedAns === letter && letter !== q.correctAnswer) {
+                    optionItem.classList.add("opt-review-wrong");
+                    badgeHtml = `<span class="opt-tag tag-wrong"><i class="fa-solid fa-xmark"></i> Bạn chọn</span>`;
+                }
+            } else if (savedAns === letter) {
                 optionItem.classList.add("selected");
             }
             
             optionItem.innerHTML = `
-                <input type="radio" name="reading_opt_${q.id}" class="option-radio" value="${letter}" ${savedAns === letter ? "checked" : ""}>
-                <span><strong>${letter}.</strong> ${optText}</span>
+                <input type="radio" name="reading_opt_${q.id}" class="option-radio" value="${letter}" ${savedAns === letter ? "checked" : ""} ${state.isReviewMode ? "disabled" : ""}>
+                <span style="flex:1;"><strong>${letter}.</strong> ${optText}</span>
+                ${badgeHtml}
             `;
             
-            optionItem.addEventListener("click", () => {
-                optionItem.querySelector("input").checked = true;
-                optionItem.parentNode.querySelectorAll(".option-choice-item").forEach(item => item.classList.remove("selected"));
-                optionItem.classList.add("selected");
-                
-                // save answer
-                state.answers.reading[q.id] = letter;
-                updateBottomNavPills();
-                updateProgressRatioLabel();
-            });
+            if (!state.isReviewMode) {
+                optionItem.addEventListener("click", () => {
+                    optionItem.querySelector("input").checked = true;
+                    optionItem.parentNode.querySelectorAll(".option-choice-item").forEach(item => item.classList.remove("selected"));
+                    optionItem.classList.add("selected");
+                    
+                    // save answer
+                    state.answers.reading[q.id] = letter;
+                    updateBottomNavPills();
+                    updateProgressRatioLabel();
+                });
+            }
             
             optionsList.appendChild(optionItem);
         });
@@ -1263,12 +1593,52 @@ function renderWritingPart(partId) {
     // Bind current written answer
     const savedAns = state.answers.writing[partId.toString()] || "";
     DOM.writingTextarea.value = savedAns;
+    DOM.writingTextarea.readOnly = Boolean(state.isReviewMode);
     
     // Word counter update
     updateWordCount(savedAns);
+
+    // Handle dedicated Writing Review & Solution Tab Bar when submitted
+    const wTabs = document.getElementById("writing-review-tabs");
+    const wSplit = document.getElementById("writing-exam-split");
+    const wSolPanel = document.getElementById("writing-solution-tab-panel");
+
+    if (wTabs && wSplit && wSolPanel) {
+        if (state.isReviewMode) {
+            wTabs.style.display = "flex";
+            const showSol = state.writingReviewTab === "solution";
+            wTabs.querySelectorAll(".skill-sol-tab").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.wtab === state.writingReviewTab);
+                btn.onclick = () => {
+                    state.writingReviewTab = btn.dataset.wtab;
+                    renderWritingPart(state.activePart);
+                };
+            });
+
+            if (showSol) {
+                wSplit.style.display = "none";
+                wSolPanel.style.display = "block";
+                document.body.classList.remove("lock-scroll");
+                wSolPanel.innerHTML = "";
+                renderWritingResultView(wSolPanel);
+                // Auto-select the matching Task tab (Task 1 or Task 2)
+                const matchingTab = wSolPanel.querySelector(`.wr-task-tab[data-wtask="${partId}"]`);
+                if (matchingTab) matchingTab.click();
+            } else {
+                wSplit.style.display = "";
+                wSolPanel.style.display = "none";
+                document.body.classList.add("lock-scroll");
+            }
+        } else {
+            wTabs.style.display = "none";
+            wSplit.style.display = "";
+            wSolPanel.style.display = "none";
+        }
+    }
 }
 
 DOM.writingTextarea.addEventListener("input", (e) => {
+    if (state.isReviewMode) return;
     const val = e.target.value;
     state.answers.writing[state.activePart.toString()] = val;
     updateWordCount(val);
@@ -1293,11 +1663,47 @@ const SPEAKING_TIMINGS = {
 function renderSpeakingPart(partId) {
     const partData = state.testData.speaking.parts.find(p => p.partId === partId);
     if (!partData) return;
+
+    const sTabs = document.getElementById("speaking-review-tabs");
+    const sExamLayout = document.getElementById("speaking-exam-layout");
+    const sPlaybackPanel = document.getElementById("speaking-review-playback-panel");
+    const sSolPanel = document.getElementById("speaking-solution-tab-panel");
+
+    if (state.isReviewMode && sTabs && sExamLayout && sPlaybackPanel && sSolPanel) {
+        stopSpeakingSubTimer();
+        stopSpeakingVisualizer();
+        sTabs.style.display = "flex";
+        sExamLayout.style.display = "none";
+
+        sTabs.querySelectorAll(".skill-sol-tab").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.stab === state.speakingReviewTab);
+            btn.onclick = () => {
+                if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+                state.speakingReviewTab = btn.dataset.stab;
+                renderSpeakingPart(state.activePart);
+            };
+        });
+
+        if (state.speakingReviewTab === "solution") {
+            sPlaybackPanel.style.display = "none";
+            sSolPanel.style.display = "block";
+            sSolPanel.innerHTML = "";
+            renderSpeakingSolutionOnlyView(sSolPanel, partId);
+        } else {
+            sSolPanel.style.display = "none";
+            sPlaybackPanel.style.display = "block";
+            sPlaybackPanel.innerHTML = "";
+            renderSpeakingPlaybackOnlyView(sPlaybackPanel, partId);
+        }
+        return;
+    }
+
+    if (sTabs) sTabs.style.display = "none";
+    if (sExamLayout) sExamLayout.style.display = "";
+    if (sPlaybackPanel) sPlaybackPanel.style.display = "none";
+    if (sSolPanel) sSolPanel.style.display = "none";
     
     DOM.speakingPromptContent.innerHTML = partData.prompt;
-    
-    // Completely hide the manual Next Part button to enforce automated transitions
-    // DOM.btnNextPart.style.display = "none";
     
     // Initiate timing parameters
     const timings = SPEAKING_TIMINGS[partId];
@@ -1705,8 +2111,8 @@ function attachEventListeners() {
             const skill = pill.dataset.skill;
             const part = parseInt(pill.dataset.part);
             
-            // Limit navigation to the active skill only (Teachers have unrestricted navigation!)
-            if (!state.isTeacher && skill !== state.activeSkill) {
+            // Limit navigation to the active skill only (Teachers & Review Mode have unrestricted navigation!)
+            if (!state.isTeacher && !state.isReviewMode && skill !== state.activeSkill) {
                 const skillOrder = ["listening", "reading", "writing", "speaking"];
                 const activeIndex = skillOrder.indexOf(state.activeSkill);
                 const targetIndex = skillOrder.indexOf(skill);
@@ -1722,6 +2128,112 @@ function attachEventListeners() {
             loadSkillPart(skill, part);
         });
     });
+
+    // Review Mode & Exam Report Modal Listeners
+    const btnOpenReportModal = document.getElementById("btn-open-report-modal");
+    if (btnOpenReportModal) {
+        btnOpenReportModal.addEventListener("click", () => {
+            openExamReportModal();
+        });
+    }
+
+    const btnCloseReportX = document.getElementById("btn-close-report-x");
+    if (btnCloseReportX) {
+        btnCloseReportX.addEventListener("click", () => {
+            closeExamReportModal();
+        });
+    }
+
+    const btnReportReviewExam = document.getElementById("btn-report-review-exam");
+    if (btnReportReviewExam) {
+        btnReportReviewExam.addEventListener("click", () => {
+            closeExamReportModal();
+            DOM.prepScreen.classList.remove("active");
+            DOM.resultScreen.classList.remove("active");
+            DOM.examScreen.classList.add("active");
+            showToast("Đang hiển thị kết quả trực tiếp trên đề thi. Bấm các nút bên dưới để chuyển giữa 4 kỹ năng.", "info");
+        });
+    }
+
+    const btnReportGoWriting = document.getElementById("btn-report-go-writing");
+    if (btnReportGoWriting) {
+        btnReportGoWriting.addEventListener("click", () => {
+            closeExamReportModal();
+            state.writingReviewTab = "solution";
+            DOM.prepScreen.classList.remove("active");
+            DOM.resultScreen.classList.remove("active");
+            DOM.examScreen.classList.add("active");
+            loadSkillPart("writing", 1);
+        });
+    }
+
+    const btnReportGoSpeaking = document.getElementById("btn-report-go-speaking");
+    if (btnReportGoSpeaking) {
+        btnReportGoSpeaking.addEventListener("click", () => {
+            closeExamReportModal();
+            state.speakingReviewTab = "solution";
+            DOM.prepScreen.classList.remove("active");
+            DOM.resultScreen.classList.remove("active");
+            DOM.examScreen.classList.add("active");
+            loadSkillPart("speaking", 1);
+        });
+    }
+
+    const reportModalOverlay = document.getElementById("exam-report-modal");
+    if (reportModalOverlay) {
+        reportModalOverlay.addEventListener("click", (e) => {
+            if (e.target === reportModalOverlay) {
+                closeExamReportModal();
+            }
+        });
+    }
+
+    const restartExamFlow = async () => {
+        const doubleCheck = confirm("Bạn muốn xóa kết quả và thực hiện lại bài thi từ đầu?");
+        if (!doubleCheck) return;
+        closeExamReportModal();
+        stopListeningAudio();
+        stopSpeakingSubTimer();
+        stopSpeakingVisualizer();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (state.globalInterval) {
+            clearInterval(state.globalInterval);
+            state.globalInterval = null;
+        }
+        await VstepDB.clearAll(state.testId);
+
+        // Reset state answers & review mode
+        state.answers = {
+            listening: {},
+            reading: {},
+            writing: {}
+        };
+        state.activeSkill = "listening";
+        state.activePart = 1;
+        state.listeningAudioPlayed = {};
+        state.isReviewMode = false;
+        state.examStartTime = null;
+        state.writingReviewTab = "exam";
+        state.speakingReviewTab = "exam";
+        state.writingGraderBundle = null;
+        state.writingGraderHost = null;
+        state.writingGraderError = false;
+        state.lastReportSummary = null;
+        resetTabSwitchState();
+        if (DOM.writingTextarea) DOM.writingTextarea.readOnly = false;
+        applyReviewModeHeaderUI();
+        document.body.classList.remove("lock-scroll");
+
+        DOM.examScreen.classList.remove("active");
+        DOM.resultScreen.classList.remove("active");
+        DOM.prepScreen.classList.add("active");
+        initWebcam();
+    };
+
+    const btnReviewRestart = document.getElementById("btn-review-restart");
+    if (btnReviewRestart) {
+        btnReviewRestart.addEventListener("click", restartExamFlow);
+    }
 
     // Teacher Freedom Tools Listeners
     const btnTeacherQuickSol = document.getElementById("btn-teacher-quick-solutions");
@@ -1849,6 +2361,8 @@ function attachEventListeners() {
         } else if (skill === "speaking") {
             if (part < 3) {
                 loadSkillPart(skill, part + 1);
+            } else if (state.isReviewMode) {
+                openExamReportModal();
             } else {
                 showToast("Bạn đang ở phần cuối cùng của bài thi. Hãy nhấn 'Nộp bài' để hoàn tất.", "info");
             }
@@ -1875,27 +2389,7 @@ function attachEventListeners() {
     });
     
     // Restart test
-    DOM.btnRestartExam.addEventListener("click", async () => {
-        const doubleCheck = confirm("Bạn muốn xóa kết quả và thực hiện lại bài thi từ đầu?");
-        if (doubleCheck) {
-            await VstepDB.clearAll(state.testId);
-            
-            // Reset state answers
-            state.answers = {
-                listening: {},
-                reading: {},
-                writing: {}
-            };
-            state.activeSkill = "listening";
-            state.activePart = 1;
-            state.listeningAudioPlayed = {};
-            
-            // Reload page or transition to prep
-            DOM.resultScreen.classList.remove("active");
-            DOM.prepScreen.classList.add("active");
-            initWebcam();
-        }
-    });
+    DOM.btnRestartExam.addEventListener("click", restartExamFlow);
 
     // Logout/Switch account
     const btnLogout = document.getElementById("btn-logout-exam");
@@ -1916,8 +2410,8 @@ function updateBottomNavPills() {
         // Clear active and locked states
         pill.classList.remove("active", "answered", "visited", "locked");
         
-        // Lock pills of other skills (Teachers have full freedom across all skills & parts!)
-        if (!state.isTeacher && skill !== state.activeSkill) {
+        // Lock pills of other skills (Teachers & Review Mode have full freedom across all skills & parts!)
+        if (!state.isTeacher && !state.isReviewMode && skill !== state.activeSkill) {
             pill.classList.add("locked");
         }
         
@@ -2039,6 +2533,10 @@ function updateWritingOverviewCard(bundle, totalWords, status) {
     const mainEl = document.getElementById("score-writing-main");
     const bandEl = document.getElementById("score-writing-band");
     const subEl = document.getElementById("score-writing-vstep");
+    const rScoreEl = document.getElementById("report-writing-score");
+    const rBandEl = document.getElementById("report-writing-band");
+    const rSubEl = document.getElementById("report-writing-sub");
+
     if (status === "graded" && bundle) {
         const band = getWritingBandFromScore(bundle.finalScore);
         if (mainEl) {
@@ -2052,6 +2550,12 @@ function updateWritingOverviewCard(bundle, totalWords, status) {
         if (subEl) {
             subEl.innerHTML = `T1: <strong>${bundle.s1.toFixed(1)}</strong> • T2: <strong>${bundle.s2.toFixed(1)}</strong> (${totalWords} từ)`;
         }
+        if (rScoreEl) rScoreEl.textContent = `${bundle.finalScore.toFixed(1)} / 10`;
+        if (rBandEl) {
+            rBandEl.textContent = band.badge;
+            rBandEl.className = `score-band-pill ${band.cls}`;
+        }
+        if (rSubEl) rSubEl.textContent = `T1: ${bundle.s1.toFixed(1)} • T2: ${bundle.s2.toFixed(1)} (${totalWords} từ)`;
     } else if (status === "loading") {
         if (mainEl) {
             mainEl.className = "score-num score-num-text text-amber";
@@ -2064,6 +2568,12 @@ function updateWritingOverviewCard(bundle, totalWords, status) {
         if (subEl) {
             subEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Trợ lý Miss Nguyệt đang chấm bài...`;
         }
+        if (rScoreEl) rScoreEl.textContent = `${totalWords} từ`;
+        if (rBandEl) {
+            rBandEl.textContent = "ĐANG CHẤM...";
+            rBandEl.className = "score-band-pill pill-amber";
+        }
+        if (rSubEl) rSubEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Trợ lý Miss Nguyệt đang chấm bài...`;
     } else if (status === "empty") {
         if (mainEl) {
             mainEl.className = "score-num score-num-text text-amber";
@@ -2076,6 +2586,12 @@ function updateWritingOverviewCard(bundle, totalWords, status) {
         if (subEl) {
             subEl.innerHTML = `Quy đổi VSTEP: <strong>0.0 / 10</strong>`;
         }
+        if (rScoreEl) rScoreEl.textContent = `0 từ`;
+        if (rBandEl) {
+            rBandEl.textContent = "CHƯA LÀM";
+            rBandEl.className = "score-band-pill band-empty";
+        }
+        if (rSubEl) rSubEl.textContent = `Quy đổi VSTEP: 0.0 / 10 • Có tab Bài giải B1/B2`;
     } else {
         if (mainEl) {
             mainEl.className = "score-num score-num-text text-amber";
@@ -2088,6 +2604,12 @@ function updateWritingOverviewCard(bundle, totalWords, status) {
         if (subEl) {
             subEl.innerHTML = `So sánh bài viết &amp; Bài mẫu B1/B2`;
         }
+        if (rScoreEl) rScoreEl.textContent = `${totalWords} từ`;
+        if (rBandEl) {
+            rBandEl.textContent = "2 Tasks";
+            rBandEl.className = "score-band-pill pill-amber";
+        }
+        if (rSubEl) rSubEl.textContent = `Xem nhận xét & Bài giải mẫu B1/B2`;
     }
 }
 
@@ -2283,39 +2805,52 @@ async function submitExam(silent = false) {
     if (sRecsEl) sRecsEl.textContent = spkRecCount;
     initWritingGraderForCurrentTest(totalWritingWords);
     
-    // Set submit time
+    // Set submit time & exam duration
     const now = new Date();
-    document.getElementById("result-submit-time").textContent = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} - ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
-    
-    // 5. Swap screen to result dashboard
-    DOM.examScreen.classList.remove("active");
-    DOM.resultScreen.classList.add("active");
-    
-    // Wire up skill overview card buttons & top 4-skill tabs
-    const selectResultSkill = (skill, shouldScroll = true) => {
-        document.querySelectorAll(".score-card").forEach(c => {
-            c.classList.toggle("active-skill-card", c.dataset.skillCard === skill);
-        });
-        document.querySelectorAll(".result-skill-tab").forEach(t => {
-            t.classList.toggle("active", t.dataset.skillTab === skill);
-        });
-        renderResultDetails(skill, shouldScroll);
+    const submitTimeText = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')} - ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+    const resSubmitEl = document.getElementById("result-submit-time");
+    if (resSubmitEl) resSubmitEl.textContent = submitTimeText;
+
+    let durationText = "Chế độ xem nhanh";
+    if (state.examStartTime) {
+        const diffSec = Math.max(1, Math.floor((Date.now() - state.examStartTime) / 1000));
+        const mins = Math.floor(diffSec / 60);
+        const secs = diffSec % 60;
+        durationText = mins > 0 ? `${mins} phút ${secs.toString().padStart(2, "0")} giây` : `${secs} giây`;
+    }
+
+    // Store report summary & enter in-exam Review Mode
+    state.isReviewMode = true;
+    state.lastReportSummary = {
+        listScore,
+        listAnswered,
+        listBand,
+        readScore,
+        readAnswered,
+        readBand,
+        totalWritingWords,
+        spkRecCount,
+        durationText,
+        submitTimeText
     };
 
-    document.querySelectorAll(".btn-view-skill-results").forEach(btn => {
-        btn.onclick = () => selectResultSkill(btn.dataset.target, true);
-    });
-    document.querySelectorAll(".result-skill-tab").forEach(tab => {
-        tab.onclick = () => selectResultSkill(tab.dataset.skillTab, false);
-    });
-    
-    applyTeacherModeUI();
+    // 5. Stay directly on the Exam Screen in Review Mode (inline answers on Listening/Reading + dedicated Bài giải tab on Writing/Speaking)
+    DOM.prepScreen.classList.remove("active");
+    DOM.resultScreen.classList.remove("active");
+    DOM.examScreen.classList.add("active");
 
-    // Auto-open Listening result view immediately so the user never sees an empty dashboard
-    selectResultSkill("listening", false);
+    applyTeacherModeUI();
+    applyReviewModeHeaderUI();
+
+    const targetSkill = state.activeSkill || "listening";
+    const targetPart = state.activePart || 1;
+    loadSkillPart(targetSkill, targetPart);
+
+    // 6. Display official PHIẾU BÁO KẾT QUẢ modal immediately on top of the graded exam
+    openExamReportModal();
 
     if (!silent) {
-        showToast("Bài thi của bạn đã được nộp! Xem chi tiết từng kỹ năng bên dưới.", "success");
+        showToast("Đã nộp bài! Xem Phiếu Báo Kết Quả và đối chiếu trực tiếp trên đề thi.", "success");
     }
 }
 
@@ -3280,6 +3815,139 @@ function renderSpeakingResultView(body) {
     });
 }
 
+// In-Exam Review Tab 1 for Speaking: Prompt + Playback of 3 Part recordings + Self/Teacher notes
+function renderSpeakingPlaybackOnlyView(container, activePartId) {
+    const parts = state.testData.speaking.parts;
+    const activePart = parts.find(p => p.partId === activePartId) || parts[0];
+    const noteKey = `vstep_speaking_self_note_${state.testId}`;
+    const savedNote = localStorage.getItem(noteKey) || "";
+
+    const shell = document.createElement("div");
+    shell.className = "spk-review-shell";
+    shell.innerHTML = `
+        <div class="spk-prompt-recap" style="margin:18px 20px 0 20px;">
+            <div class="spk-prompt-recap-lbl"><i class="fa-solid fa-file-lines"></i> ĐỀ THI ĐANG XEM — ${activePart.title.toUpperCase()}</div>
+            <div class="spk-prompt-recap-body">${activePart.prompt}</div>
+        </div>
+
+        <div class="spk-review-grid">
+            <div class="spk-recordings-panel">
+                <h4><i class="fa-solid fa-headphones"></i> Nghe lại bài thu âm của bạn (3 Phần)</h4>
+                ${parts.map(p => {
+                    const subName = p.partId === 1 ? "Social Interaction" : (p.partId === 2 ? "Solution Discussion" : "Topic Development");
+                    const isCurr = p.partId === activePartId;
+                    return `
+                    <div class="spk-recording-row ${isCurr ? "spk-rec-active" : ""}">
+                        <div class="spk-rec-meta">
+                            <span class="spk-rec-badge">PART 0${p.partId}</span>
+                            <span class="spk-rec-title">${subName}</span>
+                        </div>
+                        <div class="spk-rec-player-wrap" id="inline-speaking-playback-${p.partId}">
+                            <span class="text-muted" style="font-size:12.5px;"><i class="fa-solid fa-spinner animate-pulse"></i> Đang tải bản thu âm...</span>
+                        </div>
+                    </div>`;
+                }).join("")}
+            </div>
+
+            <div class="spk-notes-panel">
+                <h4><i class="fa-solid fa-comment-medical"></i> ĐÁNH GIÁ CHUNG</h4>
+                <label for="inline-spk-self-note-input">Học viên tự đánh giá / Ghi chú nhận xét của Giáo viên:</label>
+                <textarea id="inline-spk-self-note-input" placeholder="Ghi nhận các lỗi phát âm, ngữ pháp, độ trôi chảy hoặc mức độ hoàn thành các ý...">${escapeHtmlSafe(savedNote)}</textarea>
+                <button type="button" class="wr-save-comment-btn" id="btn-save-inline-spk-note">
+                    <i class="fa-solid fa-floppy-disk"></i> Lưu ghi chú đánh giá
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(shell);
+
+    parts.forEach(part => {
+        VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
+            const box = document.getElementById(`inline-speaking-playback-${part.partId}`);
+            if (!box) return;
+            if (blob) {
+                const audioUrl = URL.createObjectURL(blob);
+                box.innerHTML = `
+                    <audio controls src="${audioUrl}"></audio>
+                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.webm">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> Tải về
+                    </a>
+                `;
+            } else {
+                box.innerHTML = `<span class="spk-rec-empty"><i class="fa-solid fa-triangle-exclamation"></i> Chưa có bản thu âm cho phần này.</span>`;
+            }
+        });
+    });
+
+    const saveBtn = shell.querySelector("#btn-save-inline-spk-note");
+    if (saveBtn) {
+        saveBtn.onclick = () => {
+            const ta = document.getElementById("inline-spk-self-note-input");
+            if (ta) {
+                localStorage.setItem(noteKey, ta.value);
+                showToast("Đã lưu ghi chú đánh giá Speaking!", "success");
+            }
+        };
+    }
+}
+
+// In-Exam Review Tab 2 for Speaking: Dedicated BÀI GIẢI CHI TIẾT SPEAKING (B1 & B2)
+function renderSpeakingSolutionOnlyView(container, activePartId) {
+    const parts = state.testData.speaking.parts;
+    const initPartId = activePartId || 1;
+
+    const solShell = document.createElement("div");
+    solShell.className = "spk-solution-wrapper";
+    solShell.innerHTML = `
+        <div class="spk-solution-toolbar">
+            <div class="spk-toolbar-title">
+                <i class="fa-solid fa-book-open"></i> BÀI GIẢI CHI TIẾT SPEAKING (B1 &amp; B2)
+            </div>
+            <div class="spk-toolbar-right">
+                <div class="spk-filter-pills">
+                    <button type="button" class="spk-filter-btn active" data-filter="all" onclick="filterSpeakingLevel(this, 'all')">🔀 Cả B1 &amp; B2</button>
+                    <button type="button" class="spk-filter-btn" data-filter="b1" onclick="filterSpeakingLevel(this, 'b1')">🌟 Chỉ B1</button>
+                    <button type="button" class="spk-filter-btn" data-filter="b2" onclick="filterSpeakingLevel(this, 'b2')">🏆 Chỉ B2</button>
+                </div>
+                <button type="button" class="spk-export-btn" onclick="exportSpeakingSampleDoc()">
+                    <i class="fa-solid fa-file-word"></i> Tải bài mẫu (.doc)
+                </button>
+            </div>
+        </div>
+
+        <div class="spk-part-tabs">
+            <button type="button" class="spk-part-tab ${initPartId === 1 ? "active" : ""}" data-spart="1">PART 01: SOCIAL INTERACTION</button>
+            <button type="button" class="spk-part-tab ${initPartId === 2 ? "active" : ""}" data-spart="2">PART 02: SOLUTION DISCUSSION</button>
+            <button type="button" class="spk-part-tab ${initPartId === 3 ? "active" : ""}" data-spart="3">PART 03: TOPIC DEVELOPMENT</button>
+        </div>
+
+        <div class="spk-solution-body">
+            ${parts.map(part => `
+                <div class="spk-part-panel" data-spart-panel="${part.partId}" style="display:${part.partId === initPartId ? "block" : "none"};">
+                    <div class="spk-prompt-recap">
+                        <div class="spk-prompt-recap-lbl"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI PART 0${part.partId}</div>
+                        <div class="spk-prompt-recap-body">${part.prompt}</div>
+                    </div>
+                    ${buildSpeakingPartContentHTML(part)}
+                </div>
+            `).join("")}
+        </div>
+    `;
+    container.appendChild(solShell);
+
+    solShell.querySelectorAll(".spk-part-tab").forEach(tab => {
+        tab.onclick = () => {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            solShell.querySelectorAll(".spk-part-tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            const pid = tab.dataset.spart;
+            solShell.querySelectorAll(".spk-part-panel").forEach(p => {
+                p.style.display = p.dataset.spartPanel === pid ? "block" : "none";
+            });
+        };
+    });
+}
+
 // Download Speaking sample answers as Word (.doc) file (matching SPEAKING MOCK TESTS)
 window.exportSpeakingSampleDoc = function() {
     if (!state.testData || !state.testData.speaking) return;
@@ -3741,14 +4409,15 @@ if (DOM.btnListeningPlay) {
     DOM.btnListeningPlay.addEventListener("click", () => {
         const partData = state.testData.listening.find(p => p.partId === state.activePart);
         if (!partData || !partData.audioUrl) return;
+        const freeAudio = state.isTeacher || state.isReviewMode;
         
-        if (!state.isTeacher && state.listeningAudioPlayed[state.activePart]) {
+        if (!freeAudio && state.listeningAudioPlayed[state.activePart]) {
             showToast("Bạn đã nghe bài này rồi. Thí sinh chỉ được nghe 1 lần.", "warning");
             return;
         }
 
-        // Teacher Freedom Mode: toggle pause/play
-        if (state.isTeacher && state.listeningAudioElement && !state.listeningAudioElement.paused) {
+        // Teacher Freedom Mode or Review Mode: toggle pause/play
+        if (freeAudio && state.listeningAudioElement && !state.listeningAudioElement.paused) {
             state.listeningAudioElement.pause();
             DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-play'></i>";
             return;
@@ -3765,9 +4434,9 @@ if (DOM.btnListeningPlay) {
                 }
             });
             state.listeningAudioElement.addEventListener("ended", () => {
-                if (state.isTeacher) {
+                if (state.isTeacher || state.isReviewMode) {
                     DOM.btnListeningPlay.innerHTML = "<i class='fa-solid fa-rotate-right'></i>";
-                    showToast("Đã phát hết băng Audio (GV có thể bấm nghe lại bất cứ lúc nào).", "info");
+                    showToast("Đã phát hết băng Audio (có thể bấm nghe lại bất cứ lúc nào).", "info");
                 } else {
                     state.listeningAudioPlayed[state.activePart] = true;
                     DOM.btnListeningPlay.disabled = true;
@@ -3781,19 +4450,19 @@ if (DOM.btnListeningPlay) {
         }
         
         state.listeningAudioElement.play().then(() => {
-            DOM.btnListeningPlay.innerHTML = state.isTeacher ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
-            if (!state.isTeacher) showToast("Bắt đầu phát Audio bài nghe...", "info");
+            DOM.btnListeningPlay.innerHTML = (state.isTeacher || state.isReviewMode) ? "<i class='fa-solid fa-pause'></i>" : "<i class='fa-solid fa-volume-high'></i>";
+            if (!state.isTeacher && !state.isReviewMode) showToast("Bắt đầu phát Audio bài nghe...", "info");
         }).catch(err => {
             console.error("Audio play error:", err);
             showToast("Không thể phát audio: " + err.message, "error");
         });
     });
 
-    // Teacher seekable timeline click for single player (Part 1)
+    // Teacher & Review Mode seekable timeline click for single player (Part 1)
     const topSingleTimeline = document.querySelector("#listening-single-player .listening-player-timeline");
     if (topSingleTimeline) {
         topSingleTimeline.addEventListener("click", (e) => {
-            if (!state.isTeacher) return;
+            if (!state.isTeacher && !state.isReviewMode) return;
             if (state.listeningAudioElement && state.listeningAudioElement.duration) {
                 const rect = topSingleTimeline.getBoundingClientRect();
                 const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));

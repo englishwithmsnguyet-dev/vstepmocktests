@@ -9,7 +9,7 @@
     <!-- Font Awesome for beautiful icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core styles -->
-    <link rel="stylesheet" href="styles.css?v=20261129d">
+    <link rel="stylesheet" href="styles.css?v=20261129e">
 </head>
 <body>
 
@@ -326,6 +326,15 @@
                             <i class="fa-solid fa-book-open"></i> <span>Đáp án</span>
                         </button>
                     </div>
+                    <div id="review-header-tools" class="review-header-tools" style="display:none;">
+                        <span class="review-mode-badge"><i class="fa-solid fa-circle-check"></i> ĐÃ NỘP BÀI — ĐỐI CHIẾU</span>
+                        <button type="button" id="btn-open-report-modal" class="btn-review-report ripple">
+                            <i class="fa-solid fa-file-invoice"></i> Phiếu Báo Kết Quả
+                        </button>
+                        <button type="button" id="btn-review-restart" class="btn-review-restart ripple">
+                            <i class="fa-solid fa-rotate-left"></i> Làm lại
+                        </button>
+                    </div>
                     <span class="answered-ratio" id="answered-ratio-lbl">Đã trả lời: 0/35</span>
                     <button id="btn-submit-exam" class="btn btn-submit ripple">Nộp bài</button>
                 </div>
@@ -335,6 +344,7 @@
                 
                 <!-- Skill Area: Listening -->
                 <div id="listening-area" class="skill-area active">
+                    <div id="listening-review-banner" class="inline-review-banner" style="display:none;"></div>
                     <div class="skill-instructions">
                         <h2 id="listening-part-title">LISTENING MOCK TEST 01 - PART 1</h2>
                         <p id="listening-part-desc">In this part, you will hear EIGHT short announcements or instructions. There is one question for each announcement or instruction. For each question, choose the right answer A, B, C or D.</p>
@@ -392,6 +402,7 @@
                         <div class="split-pane-right" id="reading-questions-pane">
                             <div class="pane-header">
                                 <i class="fa-solid fa-circle-question"></i> CÂU HỎI TRẮC NGHIỆM
+                                <span id="reading-review-header-score" class="inline-review-pill" style="display:none;"></span>
                             </div>
                             <div class="pane-body questions-scroll-pane" id="reading-questions-container">
                                 <!-- Reading questions injected dynamically -->
@@ -402,7 +413,16 @@
 
                 <!-- Skill Area: Writing -->
                 <div id="writing-area" class="skill-area">
-                    <div class="split-layout">
+                    <!-- Dedicated Writing Review & Solution Tab Bar (visible after submission) -->
+                    <div id="writing-review-tabs" class="skill-solution-tabs-bar" style="display:none;">
+                        <button type="button" class="skill-sol-tab active" data-wtab="exam">
+                            <i class="fa-solid fa-pen-to-square"></i> Đề thi &amp; Bài làm của bạn
+                        </button>
+                        <button type="button" class="skill-sol-tab tab-accent-amber" data-wtab="solution">
+                            <i class="fa-solid fa-graduation-cap"></i> BÀI GIẢI &amp; CHẤM ĐIỂM WRITING (B1/B2)
+                        </button>
+                    </div>
+                    <div class="split-layout" id="writing-exam-split">
                         <!-- Left Pane: Prompt -->
                         <div class="split-pane-left" id="writing-prompt-pane">
                             <div class="pane-header">
@@ -428,11 +448,22 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Dedicated Writing Solution Tab Container -->
+                    <div id="writing-solution-tab-panel" class="inline-solution-container" style="display:none;"></div>
                 </div>
 
                 <!-- Skill Area: Speaking -->
                 <div id="speaking-area" class="skill-area">
-                    <div class="speaking-layout">
+                    <!-- Dedicated Speaking Review & Solution Tab Bar (visible after submission) -->
+                    <div id="speaking-review-tabs" class="skill-solution-tabs-bar" style="display:none;">
+                        <button type="button" class="skill-sol-tab active" data-stab="exam">
+                            <i class="fa-solid fa-microphone-lines"></i> Đề thi &amp; Nghe lại bài nói
+                        </button>
+                        <button type="button" class="skill-sol-tab tab-accent-pink" data-stab="solution">
+                            <i class="fa-solid fa-book-open"></i> BÀI GIẢI CHI TIẾT SPEAKING (B1/B2)
+                        </button>
+                    </div>
+                    <div class="speaking-layout" id="speaking-exam-layout">
                         <div class="speaking-prompt-container">
                             <div class="pane-header">
                                 <i class="fa-solid fa-microphone-lines"></i> ĐỀ BÀI NÓI
@@ -472,6 +503,9 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Dedicated Speaking Review & Solution Containers -->
+                    <div id="speaking-review-playback-panel" class="inline-solution-container" style="display:none;"></div>
+                    <div id="speaking-solution-tab-panel" class="inline-solution-container" style="display:none;"></div>
                 </div>
 
             </main>
@@ -669,6 +703,107 @@
 
     </div>
 
+    <!-- ========================================== -->
+    <!-- OFFICIAL PHIẾU BÁO KẾT QUẢ MODAL           -->
+    <!-- ========================================== -->
+    <div id="exam-report-modal" class="vstep-report-overlay" style="display:none;">
+        <div class="vstep-report-card">
+            <div class="vstep-report-header">
+                <div class="vstep-report-header-left">
+                    <div class="vstep-report-brand"><i class="fa-solid fa-graduation-cap"></i> ENGLISH WITH MISS NGUYET • HỆ THỐNG THI THỬ VSTEP</div>
+                    <h2>PHIẾU BÁO KẾT QUẢ BÀI THI</h2>
+                </div>
+                <button type="button" id="btn-close-report-x" class="vstep-report-close-x" title="Đóng và đối chiếu trên đề thi">&times;</button>
+            </div>
+
+            <div class="vstep-report-body">
+                <!-- Student Info Strip -->
+                <div class="vstep-report-student-grid">
+                    <div class="vstep-rs-item">
+                        <span class="vstep-rs-lbl"><i class="fa-solid fa-user"></i> Họ và tên học viên</span>
+                        <strong id="report-student-name">—</strong>
+                    </div>
+                    <div class="vstep-rs-item">
+                        <span class="vstep-rs-lbl"><i class="fa-solid fa-users"></i> Mã lớp</span>
+                        <strong id="report-student-class">—</strong>
+                    </div>
+                    <div class="vstep-rs-item">
+                        <span class="vstep-rs-lbl"><i class="fa-solid fa-file-signature"></i> Mã đề thi</span>
+                        <strong id="report-test-title">—</strong>
+                    </div>
+                    <div class="vstep-rs-item">
+                        <span class="vstep-rs-lbl"><i class="fa-solid fa-clock"></i> Thời gian &amp; Giờ nộp</span>
+                        <strong id="report-submit-meta">—</strong>
+                    </div>
+                </div>
+
+                <!-- Integrity / Honesty Box -->
+                <div id="report-integrity-box" class="vstep-integrity-box integrity-clean">
+                    <div class="vstep-integrity-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="vstep-integrity-content">
+                        <div class="vstep-integrity-title" id="report-integrity-title">TRUNG THỰC 100% — KHÔNG PHÁT HIỆN CHUYỂN TAB</div>
+                        <div class="vstep-integrity-desc" id="report-integrity-desc">Học viên hoàn thành bài thi nghiêm túc, không mở sang tab hoặc ứng dụng khác trong suốt quá trình làm bài.</div>
+                    </div>
+                    <div class="vstep-integrity-count" id="report-tab-count-badge">0 lần</div>
+                </div>
+
+                <!-- 4-Skill Score Table -->
+                <div class="vstep-report-skills-grid">
+                    <div class="vstep-rskill-card rskill-listening">
+                        <div class="vstep-rskill-head">
+                            <span><i class="fa-solid fa-headphones"></i> LISTENING</span>
+                            <span class="score-band-pill" id="report-listening-band">—</span>
+                        </div>
+                        <div class="vstep-rskill-score" id="report-listening-score">0/35</div>
+                        <div class="vstep-rskill-sub" id="report-listening-sub">Quy đổi VSTEP: 0.0 / 10</div>
+                    </div>
+
+                    <div class="vstep-rskill-card rskill-reading">
+                        <div class="vstep-rskill-head">
+                            <span><i class="fa-solid fa-book-open"></i> READING</span>
+                            <span class="score-band-pill" id="report-reading-band">—</span>
+                        </div>
+                        <div class="vstep-rskill-score" id="report-reading-score">0/40</div>
+                        <div class="vstep-rskill-sub" id="report-reading-sub">Quy đổi VSTEP: 0.0 / 10</div>
+                    </div>
+
+                    <div class="vstep-rskill-card rskill-writing">
+                        <div class="vstep-rskill-head">
+                            <span><i class="fa-solid fa-pen-nib"></i> WRITING</span>
+                            <span class="score-band-pill pill-amber" id="report-writing-band">2 Tasks</span>
+                        </div>
+                        <div class="vstep-rskill-score" id="report-writing-score">0 từ</div>
+                        <div class="vstep-rskill-sub" id="report-writing-sub">Task 1 &amp; Task 2</div>
+                    </div>
+
+                    <div class="vstep-rskill-card rskill-speaking">
+                        <div class="vstep-rskill-head">
+                            <span><i class="fa-solid fa-microphone-lines"></i> SPEAKING</span>
+                            <span class="score-band-pill pill-pink" id="report-speaking-band">3 Parts</span>
+                        </div>
+                        <div class="vstep-rskill-score" id="report-speaking-score">0/3 file</div>
+                        <div class="vstep-rskill-sub" id="report-speaking-sub">Đã thu âm &amp; Có bài giải mẫu</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vstep-report-footer">
+                <button type="button" id="btn-report-review-exam" class="vstep-report-btn btn-rep-primary">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Đối chiếu kết quả trực tiếp trên đề thi
+                </button>
+                <button type="button" id="btn-report-go-writing" class="vstep-report-btn btn-rep-amber">
+                    <i class="fa-solid fa-pen-nib"></i> Bài giải Writing
+                </button>
+                <button type="button" id="btn-report-go-speaking" class="vstep-report-btn btn-rep-pink">
+                    <i class="fa-solid fa-microphone-lines"></i> Bài giải Speaking
+                </button>
+                <button type="button" id="btn-report-print" class="vstep-report-btn btn-rep-outline" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> In / Chụp phiếu
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Load the data file -->
     <script src="data.js?v=20261129b"></script>
     <!-- Firebase Compat SDK -->
@@ -680,6 +815,6 @@
     <!-- Trợ lý Miss Nguyệt Writing Grader (Chuẩn QĐ 729/QĐ-BGDĐT) -->
     <script src="vstep_ai_grader.js?v=20261129"></script>
     <!-- Load the app engine script -->
-    <script src="app.js?v=20261129d"></script>
+    <script src="app.js?v=20261129e"></script>
 </body>
 </html>
