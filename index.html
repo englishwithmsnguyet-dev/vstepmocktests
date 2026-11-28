@@ -9,7 +9,7 @@
     <!-- Font Awesome for beautiful icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Core styles -->
-    <link rel="stylesheet" href="styles.css?v=20261129b">
+    <link rel="stylesheet" href="styles.css?v=20261129c">
 </head>
 <body>
 
@@ -463,7 +463,7 @@
                             </div>
 
                             <div class="speaking-actions">
-                                 <button id="btn-speaking-skip-prep" class="btn btn-secondary ripple" style="display: none !important;">
+                                 <button id="btn-speaking-skip-prep" class="btn btn-secondary ripple" style="display: none;">
                                      <i class="fa-solid fa-forward"></i> Bỏ qua chuẩn bị
                                  </button>
                                 <div id="speaking-record-indicator" class="speaking-record-indicator" style="display:none;">
@@ -612,13 +612,13 @@
                         <div class="score-card skill-card-writing" data-skill-card="writing">
                             <div class="score-card-head">
                                 <span class="score-card-icon-wrap icon-amber"><i class="fa-solid fa-pen-nib"></i></span>
-                                <span class="score-band-pill pill-amber">2 Tasks</span>
+                                <span class="score-band-pill pill-amber" id="score-writing-band">2 Tasks</span>
                             </div>
                             <h3>Kỹ năng VIẾT</h3>
-                            <div class="score-num score-num-text text-amber"><span id="score-writing-words">0</span><small> từ</small></div>
-                            <div class="score-vstep-sub">So sánh bài viết &amp; Bài mẫu B1/B2</div>
+                            <div class="score-num score-num-text text-amber" id="score-writing-main"><span id="score-writing-words">0</span><small> từ</small></div>
+                            <div class="score-vstep-sub" id="score-writing-vstep">So sánh bài viết &amp; Bài mẫu B1/B2</div>
                             <button class="btn-card-review btn-view-skill-results" data-target="writing">
-                                <i class="fa-solid fa-scale-balanced"></i> Xem bài viết &amp; Bài mẫu
+                                <i class="fa-solid fa-scale-balanced"></i> Xem chấm bài &amp; Bài mẫu
                             </button>
                         </div>
 
@@ -677,7 +677,9 @@
     <!-- Room Proctoring -->
     <script>window.VSTEP_ROOM_SKILL = 'vstep';</script>
     <script src="exam_room.js?v=20261118"></script>
+    <!-- Trợ lý Miss Nguyệt Writing Grader (Chuẩn QĐ 729/QĐ-BGDĐT) -->
+    <script src="vstep_ai_grader.js?v=20261129"></script>
     <!-- Load the app engine script -->
-    <script src="app.js?v=20261129b"></script>
+    <script src="app.js?v=20261129c"></script>
 </body>
 </html>

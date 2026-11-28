@@ -1313,11 +1313,22 @@ function renderSpeakingPart(partId) {
 function startSpeakingPrep(prepTime, speakTime) {
     state.speakingStage = "prep";
     state.speakingTimeRemaining = prepTime;
+
+    const panel = document.querySelector(".speaking-recording-panel");
+    if (panel) {
+        panel.classList.remove("recording");
+        panel.classList.add("preparing");
+    }
     
     DOM.speakingStageLabel.textContent = "CHUẨN BỊ";
     DOM.speakingStageLabel.style.color = "var(--color-amber)";
+    DOM.speakingTimerRingProgress.style.stroke = "var(--color-amber)";
+    DOM.speakingStatusText.textContent = "ĐANG CHUẨN BỊ (CHƯA THU ÂM)";
     DOM.btnSpeakingSkipPrep.style.display = state.isTeacher ? "inline-flex" : "none";
     DOM.speakingRecordIndicator.style.display = "none";
+
+    stopSpeakingVisualizer();
+    drawIdleSpeakingBars(DOM.speakingWaveformCanvas);
     
     // Synthesized warning sound (oscillator beep)
     playSynthesizedTone(600, 0.2);
@@ -1340,11 +1351,17 @@ DOM.btnSpeakingSkipPrep.addEventListener("click", () => {
 async function startSpeakingRecord(speakTime) {
     state.speakingStage = "speak";
     state.speakingTimeRemaining = speakTime;
+
+    const panel = document.querySelector(".speaking-recording-panel");
+    if (panel) {
+        panel.classList.remove("preparing");
+        panel.classList.add("recording");
+    }
     
     DOM.speakingStageLabel.textContent = "ĐANG THU ÂM";
     DOM.speakingStageLabel.style.color = "var(--color-red)";
     DOM.btnSpeakingSkipPrep.style.display = "none";
-    DOM.speakingRecordIndicator.style.display = "block";
+    DOM.speakingRecordIndicator.style.display = "flex";
     DOM.speakingTimerRingProgress.style.stroke = "var(--color-red)";
     
     // Double synthesized beep to start speaking
@@ -1357,7 +1374,7 @@ async function startSpeakingRecord(speakTime) {
         state.speakingStream = stream;
         state.speakingAudioChunks = [];
         
-        // Start visuals visualizer
+        // Start lively responsive bar equalizer visualizer
         setupSpeakingVisualizer(stream);
         
         const mediaRecorder = new MediaRecorder(stream);
@@ -1385,12 +1402,13 @@ async function startSpeakingRecord(speakTime) {
         };
         
         mediaRecorder.start();
-        DOM.speakingStatusText.textContent = "GHI ÂM ĐANG BẬT";
+        DOM.speakingStatusText.textContent = "GHI ÂM ĐANG BẬT — NÓI VÀO MICRO";
         
     } catch (e) {
         console.error("Speaking mic initialization failed:", e);
         showToast("Không tìm thấy Microphone hoặc lỗi quyền thu âm.", "error");
-        DOM.speakingStatusText.textContent = "Lỗi thiết bị!";
+        DOM.speakingStatusText.textContent = "Lỗi thiết bị micro!";
+        drawIdleSpeakingBars(DOM.speakingWaveformCanvas);
     }
     
     // Start countdown timer
@@ -1477,50 +1495,180 @@ function setTimerRingProgress(percent) {
     circle.style.strokeDashoffset = offset;
 }
 
+function drawRoundedBar(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + w - radius, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+    ctx.lineTo(x + w, y + h - radius);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+    ctx.lineTo(x + radius, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function syncCanvasHiDPI(canvas) {
+    if (!canvas) return { width: 320, height: 112 };
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(200, Math.round(rect.width || 320));
+    const cssH = Math.max(70, Math.round(rect.height || 112));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+        canvas.width = cssW * dpr;
+        canvas.height = cssH * dpr;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { width: cssW, height: cssH, ctx };
+}
+
+function drawIdleSpeakingBars(canvas) {
+    if (!canvas) return;
+    const { width, height, ctx } = syncCanvasHiDPI(canvas);
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, width, height);
+
+    const barCount = 32;
+    const padX = 16;
+    const bottomPad = 14;
+    const usableW = width - padX * 2;
+    const step = usableW / barCount;
+    const barW = Math.max(3, step * 0.56);
+
+    for (let i = 0; i < barCount; i++) {
+        const x = padX + i * step + (step - barW) / 2;
+        const h = 6;
+        ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+        drawRoundedBar(ctx, x, height - bottomPad - h, barW, h, 3);
+    }
+}
+
 function setupSpeakingVisualizer(stream) {
-    state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    stopSpeakingVisualizer();
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    state.audioContext = new AudioCtx();
+    if (state.audioContext.state === "suspended") {
+        state.audioContext.resume().catch(() => {});
+    }
+
     const source = state.audioContext.createMediaStreamSource(stream);
     state.analyser = state.audioContext.createAnalyser();
     state.analyser.fftSize = 256;
+    state.analyser.smoothingTimeConstant = 0.72;
+    state.analyser.minDecibels = -85;
+    state.analyser.maxDecibels = -15;
     source.connect(state.analyser);
-    
+
     const canvas = DOM.speakingWaveformCanvas;
-    const ctx = canvas.getContext("2d");
-    const bufferLength = state.analyser.frequencyBinCount;
-    const dataArray = new Uint8Array(bufferLength);
-    
+    const freqData = new Uint8Array(state.analyser.frequencyBinCount);
+    const timeData = new Uint8Array(state.analyser.fftSize);
+    const barCount = 32;
+    const smoothed = new Float32Array(barCount);
+    const peaks = new Float32Array(barCount);
+
     function draw() {
         if (!state.analyser) return;
-        requestAnimationFrame(draw);
-        
-        state.analyser.getByteFrequencyData(dataArray);
-        
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        const barWidth = (canvas.width / bufferLength) * 2.5;
-        let barHeight;
-        let x = 0;
-        
-        for (let i = 0; i < bufferLength; i++) {
-            barHeight = dataArray[i] / 2.2;
-            
-            // HSL red/pink gradient for record visualization
-            ctx.fillStyle = `hsl(${340 + (i * 2)}, 90%, 55%)`;
-            ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
-            
-            x += barWidth + 1;
+        state.visualizerInterval = requestAnimationFrame(draw);
+
+        const { width, height, ctx } = syncCanvasHiDPI(canvas);
+        state.analyser.getByteFrequencyData(freqData);
+        state.analyser.getByteTimeDomainData(timeData);
+
+        // Compute voice RMS loudness so even gentle voice clearly animates the bars
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) {
+            const v = (timeData[i] - 128) / 128;
+            sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / timeData.length);
+        const voiceBoost = Math.min(1, rms * 4.5);
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+        bgGrad.addColorStop(0, "#0b1120");
+        bgGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const padX = 16;
+        const topSafe = 32; // space for top-left status label
+        const bottomPad = 14;
+        const maxBarH = Math.max(24, height - topSafe - bottomPad);
+        const usableW = width - padX * 2;
+        const step = usableW / barCount;
+        const barW = Math.max(3.5, step * 0.58);
+        const half = barCount / 2;
+
+        // Symmetric voice-spectrum bars radiating cleanly from center
+        for (let i = 0; i < barCount; i++) {
+            const distFromCenter = Math.abs(i - (half - 0.5)) / half; // 0 at center, ~1 at edges
+            const binIdx = Math.min(44, Math.max(1, Math.floor(1 + distFromCenter * 34)));
+            const freqNorm = freqData[binIdx] / 255;
+
+            // Blend frequency energy + overall voice loudness with natural bell contour
+            const contour = 1 - distFromCenter * 0.45;
+            const targetNorm = Math.min(1, (freqNorm * 0.78 + voiceBoost * 0.55) * contour);
+            const targetH = Math.max(6, targetNorm * maxBarH);
+
+            // Fast rise, smooth fall for lively equalizer bounce
+            if (targetH > smoothed[i]) {
+                smoothed[i] += (targetH - smoothed[i]) * 0.55;
+            } else {
+                smoothed[i] += (targetH - smoothed[i]) * 0.18;
+            }
+
+            // Floating peak cap
+            if (smoothed[i] > peaks[i]) {
+                peaks[i] = smoothed[i];
+            } else {
+                peaks[i] = Math.max(6, peaks[i] - 0.9);
+            }
+
+            const barH = smoothed[i];
+            const x = padX + i * step + (step - barW) / 2;
+            const y = height - bottomPad - barH;
+
+            // Vibrant vertical gradient per bar (cyan -> violet -> rose/pink)
+            const barGrad = ctx.createLinearGradient(0, height - bottomPad, 0, topSafe);
+            barGrad.addColorStop(0, "#38bdf8");
+            barGrad.addColorStop(0.45, "#a855f7");
+            barGrad.addColorStop(1, "#f43f5e");
+            ctx.fillStyle = barH > 8 ? barGrad : "rgba(148, 163, 184, 0.35)";
+            drawRoundedBar(ctx, x, y, barW, barH, barW / 2);
+
+            // Subtle glowing peak cap when voice is active
+            if (peaks[i] > 10) {
+                ctx.fillStyle = "rgba(251, 113, 133, 0.85)";
+                drawRoundedBar(ctx, x, height - bottomPad - peaks[i] - 3, barW, 2.5, 1.5);
+            }
         }
     }
-    
+
     draw();
 }
 
 function stopSpeakingVisualizer() {
+    if (state.visualizerInterval) {
+        cancelAnimationFrame(state.visualizerInterval);
+        state.visualizerInterval = null;
+    }
     state.analyser = null;
     if (state.audioContext) {
-        state.audioContext.close();
+        try { state.audioContext.close(); } catch (e) {}
         state.audioContext = null;
+    }
+    const panel = document.querySelector(".speaking-recording-panel");
+    if (panel) {
+        panel.classList.remove("recording");
+    }
+    if (DOM.speakingWaveformCanvas) {
+        drawIdleSpeakingBars(DOM.speakingWaveformCanvas);
     }
 }
 
@@ -1872,6 +2020,126 @@ function getVstepBandInfo(correct, total, answered) {
     };
 }
 
+function stripHtmlForPrompt(html) {
+    if (!html) return "";
+    const tmp = document.createElement("div");
+    tmp.innerHTML = String(html).replace(/<\/li>/gi, "\n").replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n");
+    return (tmp.textContent || tmp.innerText || "").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function getWritingBandFromScore(score10) {
+    const s = Number(score10 || 0);
+    if (s >= 8.5) return { badge: "BẬC 5 (C1)", cls: "band-c1" };
+    if (s >= 6.0) return { badge: "BẬC 4 (B2)", cls: "band-b2" };
+    if (s >= 4.0) return { badge: "BẬC 3 (B1)", cls: "band-b1" };
+    return { badge: "DƯỚI B1", cls: "band-fail" };
+}
+
+function updateWritingOverviewCard(bundle, totalWords, status) {
+    const mainEl = document.getElementById("score-writing-main");
+    const bandEl = document.getElementById("score-writing-band");
+    const subEl = document.getElementById("score-writing-vstep");
+    if (status === "graded" && bundle) {
+        const band = getWritingBandFromScore(bundle.finalScore);
+        if (mainEl) {
+            mainEl.className = "score-num text-amber";
+            mainEl.innerHTML = `<span id="score-writing-words">${bundle.finalScore.toFixed(1)}</span><small>/10</small>`;
+        }
+        if (bandEl) {
+            bandEl.textContent = band.badge;
+            bandEl.className = `score-band-pill ${band.cls}`;
+        }
+        if (subEl) {
+            subEl.innerHTML = `T1: <strong>${bundle.s1.toFixed(1)}</strong> • T2: <strong>${bundle.s2.toFixed(1)}</strong> (${totalWords} từ)`;
+        }
+    } else if (status === "loading") {
+        if (mainEl) {
+            mainEl.className = "score-num score-num-text text-amber";
+            mainEl.innerHTML = `<span id="score-writing-words">${totalWords}</span><small> từ</small>`;
+        }
+        if (bandEl) {
+            bandEl.textContent = "ĐANG CHẤM...";
+            bandEl.className = "score-band-pill pill-amber";
+        }
+        if (subEl) {
+            subEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Trợ lý Miss Nguyệt đang chấm bài...`;
+        }
+    } else if (status === "empty") {
+        if (mainEl) {
+            mainEl.className = "score-num score-num-text text-amber";
+            mainEl.innerHTML = `<span id="score-writing-words">0</span><small> từ</small>`;
+        }
+        if (bandEl) {
+            bandEl.textContent = "CHƯA LÀM";
+            bandEl.className = "score-band-pill band-empty";
+        }
+        if (subEl) {
+            subEl.innerHTML = `Quy đổi VSTEP: <strong>0.0 / 10</strong>`;
+        }
+    } else {
+        if (mainEl) {
+            mainEl.className = "score-num score-num-text text-amber";
+            mainEl.innerHTML = `<span id="score-writing-words">${totalWords}</span><small> từ</small>`;
+        }
+        if (bandEl) {
+            bandEl.textContent = "2 Tasks";
+            bandEl.className = "score-band-pill pill-amber";
+        }
+        if (subEl) {
+            subEl.innerHTML = `So sánh bài viết &amp; Bài mẫu B1/B2`;
+        }
+    }
+}
+
+function initWritingGraderForCurrentTest(totalWritingWords) {
+    state.writingGraderBundle = null;
+    state.writingGraderError = false;
+    state.writingGraderHost = document.createElement("div");
+    state.writingGraderHost.id = "mocktest-writing-grader-host";
+    state.writingGraderHost.style.marginBottom = "18px";
+
+    if (!window.VstepAIGrader || !state.testData || !state.testData.writing) {
+        updateWritingOverviewCard(null, totalWritingWords, "fallback");
+        return;
+    }
+
+    const parts = state.testData.writing.parts || [];
+    const p1 = parts.find(p => p.partId === 1) || parts[0];
+    const p2 = parts.find(p => p.partId === 2) || parts[1];
+    const essay1 = (state.answers.writing["1"] || "").trim();
+    const essay2 = (state.answers.writing["2"] || "").trim();
+    const w1Count = essay1 ? essay1.split(/\s+/).filter(Boolean).length : 0;
+    const w2Count = essay2 ? essay2.split(/\s+/).filter(Boolean).length : 0;
+
+    if (w1Count < 10 && w2Count < 10) {
+        updateWritingOverviewCard(null, totalWritingWords, "empty");
+    } else {
+        updateWritingOverviewCard(null, totalWritingWords, "loading");
+    }
+
+    window.VstepAIGrader.mountFullMock(state.writingGraderHost, {
+        prompt1: p1 ? stripHtmlForPrompt(p1.prompt) : "",
+        essay1: essay1,
+        prompt2: p2 ? stripHtmlForPrompt(p2.prompt) : "",
+        essay2: essay2,
+        onResult: (bundle) => {
+            state.writingGraderBundle = bundle;
+            state.writingGraderError = false;
+            updateWritingOverviewCard(bundle, totalWritingWords, "graded");
+            document.querySelectorAll(".wr-offline-eval-block").forEach(el => {
+                el.style.display = "none";
+            });
+        },
+        onError: () => {
+            state.writingGraderError = true;
+            updateWritingOverviewCard(null, totalWritingWords, "fallback");
+            document.querySelectorAll(".wr-offline-eval-block").forEach(el => {
+                el.style.display = "block";
+            });
+        }
+    });
+}
+
 function evaluateWritingResponse(text, minWords) {
     const clean = String(text || "").trim();
     if (!clean) {
@@ -2013,6 +2281,7 @@ async function submitExam(silent = false) {
     }
     if (wWordsEl) wWordsEl.textContent = totalWritingWords;
     if (sRecsEl) sRecsEl.textContent = spkRecCount;
+    initWritingGraderForCurrentTest(totalWritingWords);
     
     // Set submit time
     const now = new Date();
@@ -2675,6 +2944,19 @@ function renderReadingResultView(body) {
 function renderWritingResultView(body) {
     const parts = state.testData.writing.parts;
 
+    // 0. Trợ lý Miss Nguyệt Writing Grader (Full Mock Test: Task 1 + Task 2)
+    if (window.VstepAIGrader) {
+        if (!state.writingGraderHost) {
+            const w1 = (state.answers.writing["1"] || "").trim();
+            const w2 = (state.answers.writing["2"] || "").trim();
+            const totalW = (w1 ? w1.split(/\s+/).filter(Boolean).length : 0) + (w2 ? w2.split(/\s+/).filter(Boolean).length : 0);
+            initWritingGraderForCurrentTest(totalW);
+        }
+        if (state.writingGraderHost) {
+            body.appendChild(state.writingGraderHost);
+        }
+    }
+
     // Task Switcher Tabs + Print Action Bar (matching WRITING MOCK TESTS)
     const topBar = document.createElement("div");
     topBar.className = "wr-top-bar";
@@ -2723,15 +3005,17 @@ function renderWritingResultView(body) {
 
             <!-- System Evaluation & Teacher Comments (Ref: WRITING MOCK TESTS) -->
             <div class="wr-card wr-eval-card">
-                <div class="wr-eval-head">
-                    <h4 class="wr-card-title"><i class="fa-solid fa-chart-simple"></i> ĐÁNH GIÁ CỦA HỆ THỐNG</h4>
-                    <span class="wr-eval-badge ${evalData.badgeCls}">${evalData.badge}</span>
-                </div>
-                <div class="wr-eval-grid">
-                    <div><strong>• Task Fulfillment:</strong> <span>${evalData.tf}</span></div>
-                    <div><strong>• Organization:</strong> <span>${evalData.org}</span></div>
-                    <div><strong>• Vocabulary:</strong> <span>${evalData.voc}</span></div>
-                    <div><strong>• Grammar:</strong> <span>${evalData.gra}</span></div>
+                <div class="wr-offline-eval-block" style="display:${window.VstepAIGrader && !state.writingGraderError ? "none" : "block"};">
+                    <div class="wr-eval-head">
+                        <h4 class="wr-card-title"><i class="fa-solid fa-chart-simple"></i> ĐÁNH GIÁ NHANH CỦA HỆ THỐNG (DỰ PHÒNG)</h4>
+                        <span class="wr-eval-badge ${evalData.badgeCls}">${evalData.badge}</span>
+                    </div>
+                    <div class="wr-eval-grid">
+                        <div><strong>• Task Fulfillment:</strong> <span>${evalData.tf}</span></div>
+                        <div><strong>• Organization:</strong> <span>${evalData.org}</span></div>
+                        <div><strong>• Vocabulary:</strong> <span>${evalData.voc}</span></div>
+                        <div><strong>• Grammar:</strong> <span>${evalData.gra}</span></div>
+                    </div>
                 </div>
                 <div class="wr-teacher-comment-box">
                     <h4 class="wr-card-title"><i class="fa-solid fa-comment-dots"></i> NHẬN XÉT CỦA GIÁO VIÊN / GHI CHÚ SỬA BÀI</h4>
