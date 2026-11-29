@@ -1420,13 +1420,13 @@ function createQuestionDOM(q) {
                 <div id="transcript-box-${q.id}" class="lr-transcript-body" style="display:none;">
                     <div class="lr-transcript-legend">
                         <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
-                        <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Dòng nổi bật = Chứa đáp án</span>
+                        <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Phần in đậm tô vàng = Chứa đáp án</span>
                     </div>
-                    <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript)}</div>
+                    <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript, q.id)}</div>
                     ${q.transcriptTranslation ? `
                     <div class="lr-transcript-vi-box">
                         <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
-                        <div class="lr-transcript-vi-text">${escapeHtmlSafe(q.transcriptTranslation)}</div>
+                        <div class="lr-transcript-vi-text">${formatListeningTranslationHTML(q.transcriptTranslation, q.transcript, q.id)}</div>
                     </div>` : ""}
                 </div>
             </div>
@@ -2707,19 +2707,299 @@ function evaluateWritingResponse(text, minWords) {
     return { badge, badgeCls, tf, org, voc, gra };
 }
 
-function formatListeningTranscriptHTML(rawText) {
+// Clean leftover Google Form lines (embedded questions/options/Feedback) in Listening translations
+function cleanListeningTranslationText(rawText) {
     if (!rawText) return "";
-    const lines = String(rawText).split("\n");
-    return lines.map((line, idx) => {
-        const trimmed = line.trim();
-        if (!trimmed) return "";
-        if (idx === 0 && (trimmed.startsWith("Đáp án nằm ở") || trimmed.startsWith("Giải thích đáp án"))) {
-            return `<div class="lr-evidence-highlight"><i class="fa-solid fa-highlighter"></i> ${escapeHtmlSafe(trimmed)}</div>`;
+    const lines = String(rawText).replace(/\r\n/g, "\n").split("\n");
+    const kept = [];
+    for (let i = 0; i < lines.length; i++) {
+        const trimmed = lines[i].trim();
+        // Stop at trailing multiple-choice option blocks (A. ... followed by B. ...)
+        if (/^A\.\s+/.test(trimmed) && i + 1 < lines.length && /^B\.\s+/.test(lines[i + 1].trim())) {
+            break;
         }
-        if (/^(Full Transcript:|Toàn bộ Transcript:|CONVERSATION:|TALK)/i.test(trimmed)) {
-            return `<div class="lr-transcript-divider">${escapeHtmlSafe(trimmed)}</div>`;
+        if (/^Feedback$/i.test(trimmed)) continue;
+        if (/^\d{1,2}\.\s+.+\*\s*$/.test(trimmed)) continue;
+        kept.push(lines[i]);
+    }
+    return kept.join("\n").trim();
+}
+
+// Reflow hard-wrapped PDF line breaks into full-width paragraphs while preserving headers, dividers & speaker turns
+function reflowListeningBlocks(rawText) {
+    const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n");
+    const blocks = [];
+    const dividerRe = /^(Full Transcript:?|Toàn bộ Transcript:?|CONVERSATION:?|TALK\s*\d*:?)$/i;
+    const headerRe = /^(Đáp án nằm ở|Giải thích đáp án)/i;
+    const speakerRe = /^([A-ZÀ-Ỹ][A-Za-zÀ-ỹ0-9\s.'-]{0,24}):\s+/;
+
+    let forceNewPara = true;
+    for (let i = 0; i < lines.length; i++) {
+        const t = lines[i].trim();
+        if (!t) {
+            forceNewPara = true;
+            continue;
         }
-        return `<p class="lr-transcript-line">${escapeHtmlSafe(trimmed)}</p>`;
+        if (headerRe.test(t) && blocks.length === 0) {
+            blocks.push({ type: "header", text: t });
+            forceNewPara = false;
+            continue;
+        }
+        if (dividerRe.test(t)) {
+            blocks.push({ type: "divider", text: t });
+            forceNewPara = true;
+            continue;
+        }
+
+        const prev = blocks[blocks.length - 1];
+        const isSpeaker = speakerRe.test(t) && !/^\d{1,2}:\d{2}/.test(t) && !/^https?:/i.test(t);
+
+        // Join wrapped continuation lines of the top "Đáp án nằm ở..." block until a divider or speaker line
+        if (prev && prev.type === "header" && !forceNewPara && !isSpeaker) {
+            prev.text += " " + t;
+            continue;
+        }
+
+        if (forceNewPara || !prev || prev.type !== "para" || isSpeaker) {
+            blocks.push({ type: "para", text: t });
+            forceNewPara = false;
+        } else {
+            prev.text += " " + t;
+        }
+    }
+
+    // Normalize whitespace inside brackets/angles after joining wrapped lines
+    blocks.forEach(b => {
+        b.text = b.text
+            .replace(/\[\s+/g, "[")
+            .replace(/\s+\]/g, "]")
+            .replace(/<\s+/g, "<")
+            .replace(/\s+>/g, ">")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+    });
+    return blocks;
+}
+
+// Highlight matching clues inside plain text (case-insensitive, smart-quote & space tolerant)
+function highlightCluesInPlainText(plainText, clues) {
+    if (!plainText) return "";
+    if (!clues || !clues.length) return escapeHtmlSafe(plainText);
+
+    const normalizeChar = (ch) => {
+        if (ch === "’" || ch === "‘" || ch === "`") return "'";
+        if (ch === "“" || ch === "”") return '"';
+        if (ch === "—" || ch === "–") return "-";
+        return ch.toLowerCase();
+    };
+
+    // Build normalized string with index mapping back to original plainText
+    let normStr = "";
+    const mapIdx = [];
+    let lastWasSpace = false;
+    for (let i = 0; i < plainText.length; i++) {
+        const ch = plainText[i];
+        if (/\s/.test(ch)) {
+            if (!lastWasSpace && normStr.length > 0) {
+                normStr += " ";
+                mapIdx.push(i);
+                lastWasSpace = true;
+            }
+        } else {
+            normStr += normalizeChar(ch);
+            mapIdx.push(i);
+            lastWasSpace = false;
+        }
+    }
+
+    const normSimple = (s) =>
+        String(s || "")
+            .replace(/[‘’`]/g, "'")
+            .replace(/[“”]/g, '"')
+            .replace(/[—–]/g, "-")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+
+    const ranges = [];
+    for (const rawClue of clues) {
+        const parts = normSimple(rawClue)
+            .split(/\s*\.\.\.\s*/)
+            .map(s => s.replace(/^[.,;:\s]+|[.,;:\s]+$/g, "").trim())
+            .filter(s => s.length >= 10);
+
+        let matchedAnyPart = false;
+        for (const seg of parts) {
+            const pos = normStr.indexOf(seg);
+            if (pos !== -1) {
+                const origStart = mapIdx[pos];
+                const endPos = Math.min(mapIdx.length - 1, pos + seg.length - 1);
+                const origEnd = mapIdx[endPos] + 1;
+                ranges.push([origStart, origEnd]);
+                matchedAnyPart = true;
+            }
+        }
+
+        // Fuzzy sentence fallback when wording differs slightly (e.g. traveling vs travelling, punctuation)
+        if (!matchedAnyPart) {
+            const clueWords = normSimple(rawClue)
+                .replace(/[^a-z0-9à-ỹ\s']/gi, " ")
+                .split(/\s+/)
+                .filter(w => w.length >= 4);
+            if (clueWords.length >= 3) {
+                const sentRe = /[^.!?]+[.!?]?/g;
+                let m;
+                let best = null;
+                while ((m = sentRe.exec(plainText)) !== null) {
+                    const sentNorm = normSimple(m[0]);
+                    if (sentNorm.length < 15) continue;
+                    let hits = 0;
+                    for (const w of clueWords) {
+                        if (sentNorm.includes(w)) hits++;
+                    }
+                    const ratio = hits / clueWords.length;
+                    if ((ratio >= 0.5 && hits >= 3) || hits >= 5) {
+                        if (!best || ratio > best.ratio || (ratio === best.ratio && hits > best.hits)) {
+                            best = { start: m.index, end: m.index + m[0].length, ratio, hits };
+                        }
+                    }
+                }
+                if (best) {
+                    // Trim leading whitespace from matched sentence span
+                    let s = best.start;
+                    let e = best.end;
+                    while (s < e && /\s/.test(plainText[s])) s++;
+                    while (e > s && /\s/.test(plainText[e - 1])) e--;
+                    if (e > s) ranges.push([s, e]);
+                }
+            }
+        }
+    }
+
+    if (!ranges.length) return escapeHtmlSafe(plainText);
+
+    // Merge overlapping ranges
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [ranges[0]];
+    for (let i = 1; i < ranges.length; i++) {
+        const last = merged[merged.length - 1];
+        if (ranges[i][0] <= last[1]) {
+            last[1] = Math.max(last[1], ranges[i][1]);
+        } else {
+            merged.push(ranges[i]);
+        }
+    }
+
+    let html = "";
+    let cursor = 0;
+    for (const [start, end] of merged) {
+        if (start > cursor) html += escapeHtmlSafe(plainText.slice(cursor, start));
+        html += `<mark class="lr-key-highlight">${escapeHtmlSafe(plainText.slice(start, end))}</mark>`;
+        cursor = end;
+    }
+    if (cursor < plainText.length) html += escapeHtmlSafe(plainText.slice(cursor));
+    return html;
+}
+
+// Render paragraph text with bold speaker labels and bold highlighted evidence ([...], <...>, or matched clues)
+function renderListeningParagraphHTML(text, qId, fallbackClues) {
+    let speakerHtml = "";
+    let bodyText = text;
+    const spMatch = bodyText.match(/^([A-ZÀ-Ỹ][A-Za-zÀ-ỹ0-9\s.'-]{0,24}:)(\s+)/);
+    if (spMatch && !/^\d{1,2}:\d{2}/.test(bodyText) && !/^https?:/i.test(bodyText)) {
+        speakerHtml = `<strong class="lr-speaker">${escapeHtmlSafe(spMatch[1])}</strong> `;
+        bodyText = bodyText.slice(spMatch[0].length);
+    }
+
+    const markerRe = /(?:\((\d{1,2})\)\s*)?(?:\[([^\]]+)\]|<([^<>]{4,})>)/g;
+    if (markerRe.test(bodyText)) {
+        markerRe.lastIndex = 0;
+        let out = "";
+        let lastIdx = 0;
+        let hasMatchedTarget = false;
+        let m;
+        while ((m = markerRe.exec(bodyText)) !== null) {
+            if (m.index > lastIdx) {
+                out += escapeHtmlSafe(bodyText.slice(lastIdx, m.index));
+            }
+            const num = m[1] ? parseInt(m[1], 10) : null;
+            const inner = (m[2] || m[3] || "").trim();
+            const isTarget = !qId || !num || num === Number(qId);
+            if (isTarget) {
+                hasMatchedTarget = true;
+                out += `<mark class="lr-key-highlight">${escapeHtmlSafe(inner)}</mark>`;
+            } else {
+                out += escapeHtmlSafe(inner);
+            }
+            lastIdx = markerRe.lastIndex;
+        }
+        if (lastIdx < bodyText.length) {
+            out += escapeHtmlSafe(bodyText.slice(lastIdx));
+        }
+        if (hasMatchedTarget) {
+            return speakerHtml + out;
+        }
+    }
+
+    return speakerHtml + highlightCluesInPlainText(bodyText, fallbackClues);
+}
+
+// Extract quoted English clues (and optional Vietnamese clue) from the top "Đáp án nằm ở..." header
+function extractCluesFromHeader(headerText) {
+    const enClues = [];
+    const viClues = [];
+    if (!headerText) return { enClues, viClues };
+
+    // Quoted strings "..." or “...”
+    for (const m of headerText.matchAll(/["“]([^"”]{6,})["”]/g)) {
+        enClues.push(m[1].trim());
+    }
+    // Bracket/angle clues inside header: (9) [ EN ] - (9) [ VI ] or (9) < EN > - (9) < VI >
+    const bracketMatches = [...headerText.matchAll(/(?:\[([^\]]{6,})\]|<([^<>]{6,})>)/g)].map(m => (m[1] || m[2] || "").trim());
+    if (bracketMatches.length >= 1) enClues.push(bracketMatches[0]);
+    if (bracketMatches.length >= 2) viClues.push(bracketMatches[1]);
+
+    // Parenthesized Vietnamese translation after English quote in Test 02 P1/P3: "(Tôi sẽ lấy bằng...)"
+    for (const m of headerText.matchAll(/\(([^()]{10,})\)/g)) {
+        const inner = m[1].trim();
+        if (/[à-ỹđ]/i.test(inner)) viClues.push(inner);
+    }
+    return { enClues, viClues };
+}
+
+function formatListeningTranscriptHTML(rawText, qId = null) {
+    if (!rawText) return "";
+    const blocks = reflowListeningBlocks(rawText);
+    const headerBlock = blocks.find(b => b.type === "header");
+    const { enClues } = extractCluesFromHeader(headerBlock ? headerBlock.text : "");
+
+    return blocks.map(b => {
+        if (b.type === "header") {
+            const cleanHeader = b.text
+                .replace(/(?:\(\d{1,2}\)\s*)?\[([^\]]+)\]/g, '“$1”')
+                .replace(/(?:\(\d{1,2}\)\s*)?<([^<>]{4,})>/g, '“$1”');
+            return `<div class="lr-evidence-highlight"><i class="fa-solid fa-highlighter"></i> <span>${escapeHtmlSafe(cleanHeader)}</span></div>`;
+        }
+        if (b.type === "divider") {
+            return `<div class="lr-transcript-divider">${escapeHtmlSafe(b.text)}</div>`;
+        }
+        return `<p class="lr-transcript-line">${renderListeningParagraphHTML(b.text, qId, enClues)}</p>`;
+    }).join("");
+}
+
+function formatListeningTranslationHTML(rawVi, rawEn = "", qId = null) {
+    if (!rawVi) return "";
+    const cleaned = cleanListeningTranslationText(rawVi);
+    const enBlocks = reflowListeningBlocks(rawEn || "");
+    const enHeader = enBlocks.find(b => b.type === "header");
+    const { viClues } = extractCluesFromHeader(enHeader ? enHeader.text : "");
+
+    const blocks = reflowListeningBlocks(cleaned);
+    return blocks.map(b => {
+        if (b.type === "divider") {
+            return `<div class="lr-transcript-divider">${escapeHtmlSafe(b.text)}</div>`;
+        }
+        return `<p class="lr-transcript-vi-line">${renderListeningParagraphHTML(b.text, qId, viClues)}</p>`;
     }).join("");
 }
 
@@ -3137,11 +3417,11 @@ function renderListeningResultView(body) {
                             <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
                             <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Dòng nổi bật = Chứa đáp án</span>
                         </div>
-                        <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript)}</div>
+                        <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript, q.id)}</div>
                         ${q.transcriptTranslation ? `
                         <div class="lr-transcript-vi-box">
                             <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
-                            <div class="lr-transcript-vi-text">${escapeHtmlSafe(q.transcriptTranslation)}</div>
+                            <div class="lr-transcript-vi-text">${formatListeningTranslationHTML(q.transcriptTranslation, q.transcript, q.id)}</div>
                         </div>` : ""}
                     </div>
                 </div>
