@@ -1199,9 +1199,15 @@ function renderListeningPart(partId) {
             groupCard.appendChild(inlinePlayer);
             
             groupQuestions.forEach(q => {
-                const qBox = createQuestionDOM(q);
+                const qBox = createQuestionDOM(q, { isGroupedPart: true });
                 groupCard.appendChild(qBox);
             });
+
+            // In Review Mode for Part 2 & Part 3: append ONE shared Full Transcript + Vietnamese Translation right after the group's questions
+            if (state.isReviewMode && groupQuestions.length > 0) {
+                const sharedDom = buildSharedGroupTranscriptDOM(audioInfo, groupQuestions);
+                if (sharedDom) groupCard.appendChild(sharedDom);
+            }
             
             DOM.listeningQuestions.appendChild(groupCard);
         });
@@ -1328,7 +1334,8 @@ function renderListeningPart(partId) {
     }
 }
 
-function createQuestionDOM(q) {
+function createQuestionDOM(q, opts = {}) {
+    const isGroupedPart = Boolean(opts.isGroupedPart);
     const qBox = document.createElement("div");
     const savedAns = state.answers.listening[q.id];
     const isCorrect = savedAns === q.correctAnswer;
@@ -1401,36 +1408,49 @@ function createQuestionDOM(q) {
     
     qBox.appendChild(optionsList);
 
-    // Inline Question Translation + Collapsible Transcript & Evidence right on the exam question!
+    // Inline Question Translation + Evidence right on the exam question!
+    // Part 2 & Part 3 (grouped): show concise per-question evidence quote here; 1 shared Full Transcript sits at the bottom of the Conversation/Talk card.
+    // Part 1 (independent): show full short Transcript & Vietnamese translation right under each question.
     if (state.isReviewMode) {
         const revExtras = document.createElement("div");
         revExtras.className = "inline-listening-extras";
-        revExtras.innerHTML = `
-            ${q.translation ? `
-            <div class="lr-translation-block" style="margin-top:12px;">
-                <div class="lr-block-tag tag-blue"><i class="fa-solid fa-language"></i> Bản Dịch Câu Hỏi</div>
-                <p>Câu ${q.id}. ${q.translation}</p>
-            </div>` : ""}
-            <div class="lr-transcript-panel" style="margin-top:8px;">
-                <button type="button" class="lr-transcript-toggle" onclick="toggleResultTranscript(${q.id}, this)">
-                    <i class="fa-solid fa-file-lines"></i>
-                    <span>Xem Transcript &amp; Dẫn chứng từ audio (Câu ${q.id})</span>
-                    <i class="fa-solid fa-chevron-down lr-chev"></i>
-                </button>
-                <div id="transcript-box-${q.id}" class="lr-transcript-body" style="display:none;">
-                    <div class="lr-transcript-legend">
-                        <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
-                        <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Phần in đậm tô vàng = Chứa đáp án</span>
+        if (isGroupedPart) {
+            revExtras.innerHTML = `
+                ${q.translation ? `
+                <div class="lr-translation-block" style="margin-top:12px;">
+                    <div class="lr-block-tag tag-blue"><i class="fa-solid fa-language"></i> Bản Dịch Câu Hỏi</div>
+                    <p>Câu ${q.id}. ${q.translation}</p>
+                </div>` : ""}
+                ${buildQuestionEvidenceOnlyHTML(q)}
+            `;
+        } else {
+            revExtras.innerHTML = `
+                ${q.translation ? `
+                <div class="lr-translation-block" style="margin-top:12px;">
+                    <div class="lr-block-tag tag-blue"><i class="fa-solid fa-language"></i> Bản Dịch Câu Hỏi</div>
+                    <p>Câu ${q.id}. ${q.translation}</p>
+                </div>` : ""}
+                <div class="lr-transcript-panel" style="margin-top:8px;">
+                    <button type="button" class="lr-transcript-toggle" onclick="toggleResultTranscript(${q.id}, this)">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Xem Transcript &amp; Dẫn chứng từ audio (Câu ${q.id})</span>
+                        <i class="fa-solid fa-chevron-down lr-chev"></i>
+                    </button>
+                    <div id="transcript-box-${q.id}" class="lr-transcript-body" style="display:none;">
+                        <div class="lr-transcript-legend">
+                            <span><i class="fa-solid fa-headphones"></i> Transcript &amp; Dẫn chứng:</span>
+                            <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Phần in đậm tô vàng = Chứa đáp án</span>
+                        </div>
+                        <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript, q.id)}</div>
+                        ${q.transcriptTranslation ? `
+                        <div class="lr-transcript-vi-box">
+                            <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
+                            <div class="lr-transcript-vi-text">${formatListeningTranslationHTML(q.transcriptTranslation, q.transcript, q.id)}</div>
+                        </div>` : ""}
                     </div>
-                    <div class="lr-transcript-en">${formatListeningTranscriptHTML(q.transcript, q.id)}</div>
-                    ${q.transcriptTranslation ? `
-                    <div class="lr-transcript-vi-box">
-                        <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt</div>
-                        <div class="lr-transcript-vi-text">${formatListeningTranslationHTML(q.transcriptTranslation, q.transcript, q.id)}</div>
-                    </div>` : ""}
                 </div>
-            </div>
-        `;
+            `;
+        }
         qBox.appendChild(revExtras);
     }
 
@@ -3002,6 +3022,295 @@ function formatListeningTranslationHTML(rawVi, rawEn = "", qId = null) {
         return `<p class="lr-transcript-vi-line">${renderListeningParagraphHTML(b.text, qId, viClues)}</p>`;
     }).join("");
 }
+
+// Extract concise per-question evidence quote (English + Vietnamese) for Part 2 & Part 3 questions
+function buildQuestionEvidenceOnlyHTML(q) {
+    const enBlocks = reflowListeningBlocks(q.transcript || "");
+    const headerBlock = enBlocks.find(b => b.type === "header");
+    let enQuote = "";
+    let viQuote = "";
+
+    if (headerBlock) {
+        const h = headerBlock.text;
+        // Format 1: Đáp án nằm ở : (9) [EN] - (9) [VI]  or  (9) <EN> - (9) <VI>
+        const brMatches = [...h.matchAll(/(?:\[([^\]]{4,})\]|<([^<>]{4,})>)/g)].map(m => (m[1] || m[2] || "").trim());
+        if (brMatches.length >= 1) {
+            enQuote = brMatches[0];
+            if (brMatches.length >= 2) viQuote = brMatches[1];
+        } else {
+            // Format 2: Đáp án nằm ở: "EN" -> VI  or  "EN" (VI)
+            const qMatches = [...h.matchAll(/["“]([^"”]{4,})["”]/g)].map(m => m[1].trim());
+            if (qMatches.length >= 1) {
+                enQuote = qMatches.join(" ... ");
+            }
+            const arrowIdx = h.indexOf("->");
+            if (arrowIdx !== -1) {
+                viQuote = h.slice(arrowIdx + 2).trim();
+            } else {
+                const parenMatch = h.match(/\(([^()]{8,})\)\s*$/);
+                if (parenMatch && /[à-ỹđ]/i.test(parenMatch[1])) {
+                    viQuote = parenMatch[1].trim();
+                }
+            }
+        }
+    }
+
+    // Fallback (e.g. Test 01 Part 3 Q26-Q35 where evidence is inline as (26) [...]):
+    if (!enQuote && q.transcript) {
+        const numRe = new RegExp(`\\(${q.id}\\)\\s*(?:\\[([^\\]]+)\\]|<([^<>]{4,})>)`);
+        const mEn = String(q.transcript).match(numRe);
+        if (mEn) enQuote = (mEn[1] || mEn[2] || "").trim();
+    }
+    if (!viQuote && q.transcriptTranslation) {
+        const numRe = new RegExp(`\\(${q.id}\\)\\s*(?:\\[([^\\]]+)\\]|<([^<>]{4,})>)`);
+        const mVi = String(q.transcriptTranslation).match(numRe);
+        if (mVi) viQuote = (mVi[1] || mVi[2] || "").trim();
+    }
+
+    if (!enQuote && !viQuote) return "";
+
+    return `
+        <div class="lr-q-evidence-card">
+            <div class="lr-q-evidence-head">
+                <i class="fa-solid fa-highlighter"></i>
+                <span>TRÍCH DẪN ĐÁP ÁN TỪ AUDIO (CÂU ${q.id})</span>
+            </div>
+            ${enQuote ? `<div class="lr-q-evidence-en"><mark class="lr-key-highlight">“${escapeHtmlSafe(enQuote)}”</mark></div>` : ""}
+            ${viQuote ? `<div class="lr-q-evidence-vi"><i class="fa-solid fa-arrow-right-long"></i> ${escapeHtmlSafe(viQuote)}</div>` : ""}
+        </div>
+    `;
+}
+
+// Highlight multiple labeled clues [{ qId, clue }] in a shared Full Transcript (for Test 03 Part 2/3)
+function highlightMultiLabeledClues(plainText, labeledClues) {
+    if (!plainText) return "";
+    if (!labeledClues || !labeledClues.length) return escapeHtmlSafe(plainText);
+
+    const normalizeChar = (ch) => {
+        if (ch === "’" || ch === "‘" || ch === "`") return "'";
+        if (ch === "“" || ch === "”") return '"';
+        if (ch === "—" || ch === "–") return "-";
+        return ch.toLowerCase();
+    };
+
+    let normStr = "";
+    const mapIdx = [];
+    let lastWasSpace = false;
+    for (let i = 0; i < plainText.length; i++) {
+        const ch = plainText[i];
+        if (/\s/.test(ch)) {
+            if (!lastWasSpace && normStr.length > 0) {
+                normStr += " ";
+                mapIdx.push(i);
+                lastWasSpace = true;
+            }
+        } else {
+            normStr += normalizeChar(ch);
+            mapIdx.push(i);
+            lastWasSpace = false;
+        }
+    }
+
+    const normSimple = (s) =>
+        String(s || "")
+            .replace(/[‘’`]/g, "'")
+            .replace(/[“”]/g, '"')
+            .replace(/[—–]/g, "-")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+
+    const ranges = [];
+    for (const item of labeledClues) {
+        const parts = normSimple(item.clue)
+            .split(/\s*\.\.\.\s*/)
+            .map(s => s.replace(/^[.,;:\s]+|[.,;:\s]+$/g, "").trim())
+            .filter(s => s.length >= 10);
+
+        let matched = false;
+        for (const seg of parts) {
+            const pos = normStr.indexOf(seg);
+            if (pos !== -1) {
+                const origStart = mapIdx[pos];
+                const endPos = Math.min(mapIdx.length - 1, pos + seg.length - 1);
+                const origEnd = mapIdx[endPos] + 1;
+                ranges.push({ start: origStart, end: origEnd, qId: item.qId });
+                matched = true;
+            }
+        }
+
+        if (!matched) {
+            const clueWords = normSimple(item.clue)
+                .replace(/[^a-z0-9à-ỹ\s']/gi, " ")
+                .split(/\s+/)
+                .filter(w => w.length >= 4);
+            if (clueWords.length >= 3) {
+                const sentRe = /[^.!?]+[.!?]?/g;
+                let m;
+                let best = null;
+                while ((m = sentRe.exec(plainText)) !== null) {
+                    const sentNorm = normSimple(m[0]);
+                    if (sentNorm.length < 15) continue;
+                    let hits = 0;
+                    for (const w of clueWords) {
+                        if (sentNorm.includes(w)) hits++;
+                    }
+                    const ratio = hits / clueWords.length;
+                    if ((ratio >= 0.5 && hits >= 3) || hits >= 5) {
+                        if (!best || ratio > best.ratio || (ratio === best.ratio && hits > best.hits)) {
+                            best = { start: m.index, end: m.index + m[0].length, ratio, hits };
+                        }
+                    }
+                }
+                if (best) {
+                    let s = best.start;
+                    let e = best.end;
+                    while (s < e && /\s/.test(plainText[s])) s++;
+                    while (e > s && /\s/.test(plainText[e - 1])) e--;
+                    if (e > s) ranges.push({ start: s, end: e, qId: item.qId });
+                }
+            }
+        }
+    }
+
+    if (!ranges.length) return escapeHtmlSafe(plainText);
+
+    ranges.sort((a, b) => a.start - b.start);
+    const merged = [{ start: ranges[0].start, end: ranges[0].end, qIds: [ranges[0].qId] }];
+    for (let i = 1; i < ranges.length; i++) {
+        const last = merged[merged.length - 1];
+        if (ranges[i].start <= last.end) {
+            last.end = Math.max(last.end, ranges[i].end);
+            if (!last.qIds.includes(ranges[i].qId)) last.qIds.push(ranges[i].qId);
+        } else {
+            merged.push({ start: ranges[i].start, end: ranges[i].end, qIds: [ranges[i].qId] });
+        }
+    }
+
+    let html = "";
+    let cursor = 0;
+    for (const r of merged) {
+        if (r.start > cursor) html += escapeHtmlSafe(plainText.slice(cursor, r.start));
+        const pinLabel = r.qIds.map(id => `Câu ${id}`).join(", ");
+        html += `<mark class="lr-key-highlight"><span class="lr-q-pin">${pinLabel}</span> ${escapeHtmlSafe(plainText.slice(r.start, r.end))}</mark>`;
+        cursor = r.end;
+    }
+    if (cursor < plainText.length) html += escapeHtmlSafe(plainText.slice(cursor));
+    return html;
+}
+
+// Render ONE shared Full Transcript (EN or VI) highlighting ALL questions of a Conversation/Talk group
+function formatSharedGroupBodyHTML(rawText, groupQuestions, isVietnamese = false) {
+    if (!rawText) return "";
+    const cleaned = isVietnamese ? cleanListeningTranslationText(rawText) : rawText;
+    const blocks = reflowListeningBlocks(cleaned).filter(b => b.type === "para");
+
+    // Collect labeled clues from all questions in this group for fallback matching (Test 03)
+    const labeledClues = [];
+    if (!isVietnamese) {
+        groupQuestions.forEach(q => {
+            const qBlocks = reflowListeningBlocks(q.transcript || "");
+            const hdr = qBlocks.find(b => b.type === "header");
+            if (hdr) {
+                const { enClues } = extractCluesFromHeader(hdr.text);
+                enClues.forEach(clue => labeledClues.push({ qId: q.id, clue }));
+            }
+        });
+    } else {
+        groupQuestions.forEach(q => {
+            const qBlocks = reflowListeningBlocks(q.transcript || "");
+            const hdr = qBlocks.find(b => b.type === "header");
+            if (hdr) {
+                const { viClues } = extractCluesFromHeader(hdr.text);
+                viClues.forEach(clue => labeledClues.push({ qId: q.id, clue }));
+            }
+        });
+    }
+
+    const cls = isVietnamese ? "lr-transcript-vi-line" : "lr-transcript-line";
+    return blocks.map(b => {
+        let speakerHtml = "";
+        let bodyText = b.text;
+        const spMatch = bodyText.match(/^([A-ZÀ-Ỹ][A-Za-zÀ-ỹ0-9\s.'-]{0,24}:)(\s+)/);
+        if (spMatch && !/^\d{1,2}:\d{2}/.test(bodyText) && !/^https?:/i.test(bodyText)) {
+            speakerHtml = `<strong class="lr-speaker">${escapeHtmlSafe(spMatch[1])}</strong> `;
+            bodyText = bodyText.slice(spMatch[0].length);
+        }
+
+        const markerRe = /(?:\((\d{1,2})\)\s*)?(?:\[([^\]]+)\]|<([^<>]{4,})>)/g;
+        if (markerRe.test(bodyText)) {
+            markerRe.lastIndex = 0;
+            let out = "";
+            let lastIdx = 0;
+            let m;
+            while ((m = markerRe.exec(bodyText)) !== null) {
+                if (m.index > lastIdx) out += escapeHtmlSafe(bodyText.slice(lastIdx, m.index));
+                const num = m[1] ? parseInt(m[1], 10) : null;
+                const inner = (m[2] || m[3] || "").trim();
+                const pin = num ? `<span class="lr-q-pin">Câu ${num}</span> ` : "";
+                out += `<mark class="lr-key-highlight">${pin}${escapeHtmlSafe(inner)}</mark>`;
+                lastIdx = markerRe.lastIndex;
+            }
+            if (lastIdx < bodyText.length) out += escapeHtmlSafe(bodyText.slice(lastIdx));
+            return `<p class="${cls}">${speakerHtml}${out}</p>`;
+        }
+
+        return `<p class="${cls}">${speakerHtml}${highlightMultiLabeledClues(bodyText, labeledClues)}</p>`;
+    }).join("");
+}
+
+function buildSharedGroupTranscriptDOM(audioInfo, groupQuestions) {
+    if (!groupQuestions || !groupQuestions.length) return null;
+    const firstQ = groupQuestions[0];
+    const lastQ = groupQuestions[groupQuestions.length - 1];
+    const baseQ = groupQuestions.find(q => q.transcript && q.transcript.trim()) || firstQ;
+    const baseViQ = groupQuestions.find(q => q.transcriptTranslation && q.transcriptTranslation.trim()) || firstQ;
+    const boxId = `shared-full-transcript-${audioInfo.id || firstQ.id}`;
+
+    const enHTML = formatSharedGroupBodyHTML(baseQ.transcript || "", groupQuestions, false);
+    const viHTML = baseViQ.transcriptTranslation
+        ? formatSharedGroupBodyHTML(baseViQ.transcriptTranslation, groupQuestions, true)
+        : "";
+
+    const wrap = document.createElement("div");
+    wrap.className = "lr-shared-transcript-card";
+    wrap.innerHTML = `
+        <div class="lr-shared-transcript-header">
+            <div class="lr-shared-title-group">
+                <span class="lr-shared-badge"><i class="fa-solid fa-file-lines"></i> FULL TRANSCRIPT</span>
+                <h4>${escapeHtmlSafe(audioInfo.title || `Đoạn nghe (Câu ${firstQ.id}–${lastQ.id})`)} <small>(Câu ${firstQ.id}–${lastQ.id})</small></h4>
+            </div>
+            <div class="lr-shared-header-right">
+                <span class="legend-pill"><i class="fa-solid fa-highlighter"></i> Phần in đậm tô vàng = Chứa đáp án</span>
+                <button type="button" class="lr-shared-toggle-btn" onclick="toggleSharedGroupTranscript('${boxId}', this)">
+                    <span>Thu gọn</span> <i class="fa-solid fa-chevron-up"></i>
+                </button>
+            </div>
+        </div>
+        <div id="${boxId}" class="lr-shared-transcript-body">
+            <div class="lr-transcript-en">${enHTML}</div>
+            ${viHTML ? `
+            <div class="lr-transcript-vi-box">
+                <div class="lr-block-tag tag-emerald"><i class="fa-solid fa-earth-asia"></i> Bản dịch tiếng Việt đầy đủ (${escapeHtmlSafe(audioInfo.title || `Câu ${firstQ.id}–${lastQ.id}`)})</div>
+                <div class="lr-transcript-vi-text">${viHTML}</div>
+            </div>` : ""}
+        </div>
+    `;
+    return wrap;
+}
+
+window.toggleSharedGroupTranscript = function(boxId, btnEl) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    const isHidden = box.style.display === "none";
+    box.style.display = isHidden ? "block" : "none";
+    if (btnEl) {
+        const span = btnEl.querySelector("span");
+        const icon = btnEl.querySelector("i");
+        if (span) span.textContent = isHidden ? "Thu gọn" : "Xem Full Transcript";
+        if (icon) icon.className = isHidden ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
+    }
+};
 
 async function submitExam(silent = false) {
     // 1. Stop global timer interval
