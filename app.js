@@ -2037,7 +2037,11 @@ async function startSpeakingRecord(speakTime) {
         };
         
         mediaRecorder.onstop = async () => {
-            const audioBlob = new Blob(state.speakingAudioChunks, { type: "audio/ogg; codecs=opus" });
+            const actualMime =
+                (mediaRecorder && mediaRecorder.mimeType) ||
+                (state.speakingAudioChunks[0] && state.speakingAudioChunks[0].type) ||
+                "audio/webm";
+            const audioBlob = new Blob(state.speakingAudioChunks, { type: actualMime });
             
             // Save inside IndexedDB
             await VstepDB.saveAudioRecording(state.testId, state.activePart, audioBlob);
@@ -4625,6 +4629,9 @@ function renderSpeakingResultView(body) {
         };
     }
 
+    // 1B. Trợ lý Miss Nguyệt Speaking AI Grader (Part 1-3 · Hẹn trả sau 4 tiếng)
+    mountSpeakingAiGraderPanel(body);
+
     // 2. Detailed Solution Card (3 Part Tabs + Level Filter + Download .doc — matching SPEAKING MOCK TESTS Screen 6)
     const solShell = document.createElement("div");
     solShell.className = "spk-solution-wrapper";
@@ -4753,6 +4760,9 @@ function renderSpeakingPlaybackOnlyView(container, activePartId) {
             }
         };
     }
+
+    // Gắn khung nộp bài Speaking chấm AI (Part 1-3 · Hẹn trả sau 4 tiếng)
+    mountSpeakingAiGraderPanel(container);
 }
 
 // In-Exam Review Tab 2 for Speaking: Dedicated BÀI GIẢI CHI TIẾT SPEAKING (B1 & B2)
@@ -5254,6 +5264,10 @@ function attachLockGateListeners() {
             
             // Load and init data
             await initUnlockedExam();
+            if (speakingBellController) {
+                speakingBellController.updateVisibility();
+                speakingBellController.refresh();
+            }
             
             showToast("Mở khóa đề thi thành công!", "success");
         } else {
@@ -5369,4 +5383,111 @@ function formatAudioTime(secs) {
     const m = Math.floor(secs / 60);
     const s = Math.floor(secs % 60);
     return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+// ==========================================================================
+// TRỢ LÝ MISS NGUYỆT — SPEAKING AI GRADER BRIDGE (HẸN TRẢ SAU 4 TIẾNG)
+// ==========================================================================
+let speakingBellController = null;
+
+function getNumericSpeakingMockTestId(testCode) {
+    const m = String(testCode || state.testId || "VSTEPTEST01").match(/(\d+)/);
+    const num = m ? parseInt(m[1], 10) : 1;
+    // Mã 101, 102, 103... tách biệt hoàn toàn với Speaking Mock Tests 01..99
+    return 100 + Math.max(1, num);
+}
+
+function htmlToCleanPromptText(html) {
+    if (!html) return "";
+    const div = document.createElement("div");
+    div.innerHTML = String(html)
+        .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, "\n")
+        .replace(/<br\s*\/?>/gi, "\n");
+    return (div.textContent || div.innerText || "")
+        .replace(/[ \t]+\n/g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+}
+
+function extractSpeakingPromptsForGrader(testData) {
+    const parts = (testData && testData.speaking && Array.isArray(testData.speaking.parts))
+        ? testData.speaking.parts
+        : [];
+    const byId = (pid) => {
+        const found = parts.find(p => Number(p.partId) === pid);
+        return found ? htmlToCleanPromptText(found.prompt) : "";
+    };
+    return {
+        part1: byId(1),
+        part2: byId(2),
+        part3: byId(3)
+    };
+}
+
+function mountSpeakingAiGraderPanel(parentEl) {
+    if (!parentEl || typeof window.VstepSpeakingGrader === "undefined" || typeof window.VstepSpeakingGrader.mountCustomTestPanel !== "function") {
+        return;
+    }
+    const host = document.createElement("div");
+    host.className = "spk-ai-grader-host";
+    host.style.margin = "16px 0 8px";
+    parentEl.appendChild(host);
+
+    const numericId = getNumericSpeakingMockTestId(state.testId);
+    const shortNum = String(Math.max(1, numericId - 100)).padStart(2, "0");
+    const testTitle = `Full Mock Test ${shortNum} · Speaking`;
+
+    window.VstepSpeakingGrader.mountCustomTestPanel(host, {
+        testId: numericId,
+        testTitle,
+        releaseDelayHours: 4,
+        getStudentIdentity: () => ({
+            name: state.candidateName || localStorage.getItem("vstep_student_name") || "",
+            classCode: state.candidateClass || localStorage.getItem("vstep_student_class") || ""
+        }),
+        getRecordings: async () => {
+            const [b1, b2, b3] = await Promise.all([
+                VstepDB.getAudioRecording(state.testId, 1).catch(() => null),
+                VstepDB.getAudioRecording(state.testId, 2).catch(() => null),
+                VstepDB.getAudioRecording(state.testId, 3).catch(() => null)
+            ]);
+            return { 1: b1 || null, 2: b2 || null, 3: b3 || null };
+        },
+        getPrompts: () => extractSpeakingPromptsForGrader(state.testData),
+        onSubmitted: () => {
+            if (speakingBellController && typeof speakingBellController.refresh === "function") {
+                speakingBellController.refresh();
+            }
+        }
+    });
+}
+
+function initSpeakingAiBell() {
+    if (typeof window.VstepSpeakingGrader === "undefined" || typeof window.VstepSpeakingGrader.mountFloatingBell !== "function") {
+        return;
+    }
+    speakingBellController = window.VstepSpeakingGrader.mountFloatingBell({
+        releaseDelayHours: 4,
+        getStudentIdentity: () => ({
+            name: state.candidateName || localStorage.getItem("vstep_student_name") || "",
+            classCode: state.candidateClass || localStorage.getItem("vstep_student_class") || ""
+        }),
+        isTeacher: () => Boolean(state.isTeacher),
+        shouldShow: () => {
+            const lockEl = document.getElementById("lock-screen");
+            if (lockEl && lockEl.classList.contains("active")) return false;
+            const examEl = document.getElementById("exam-screen");
+            // Ẩn chuông trong lúc học viên đang làm bài thi bấm giờ để không gây xao nhãng
+            if (examEl && examEl.classList.contains("active") && !state.isReviewMode && !state.isTeacher) {
+                return false;
+            }
+            return true;
+        }
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSpeakingAiBell);
+} else {
+    initSpeakingAiBell();
 }
