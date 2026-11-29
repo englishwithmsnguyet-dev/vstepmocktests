@@ -215,6 +215,8 @@ const state = {
     speakingMediaRecorder: null,
     speakingAudioChunks: [],
     speakingStream: null,
+    speakingRecordingsCache: {}, // { `${testId}_${partId}`: Blob }
+    speakingStopPromise: null,
     
     // Audio contexts for notification & visualization
     audioContext: null,
@@ -796,17 +798,23 @@ DOM.btnRecordTest.addEventListener("click", async () => {
         // Init visualizer
         setupDeviceVisualizer(stream);
         
-        const mediaRecorder = new MediaRecorder(stream);
+        const preferredMime = getSupportedAudioMimeType();
+        const mediaRecorder = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
         state.deviceCheckRecorder = mediaRecorder;
         
         mediaRecorder.ondataavailable = (e) => {
-            if (e.data.size > 0) {
+            if (e.data && e.data.size > 0) {
                 state.deviceCheckChunks.push(e.data);
             }
         };
         
         mediaRecorder.onstop = () => {
-            state.deviceCheckBlob = new Blob(state.deviceCheckChunks, { type: "audio/ogg; codecs=opus" });
+            const actualMime =
+                (mediaRecorder && mediaRecorder.mimeType) ||
+                (state.deviceCheckChunks[0] && state.deviceCheckChunks[0].type) ||
+                preferredMime ||
+                "audio/webm";
+            state.deviceCheckBlob = new Blob(state.deviceCheckChunks, { type: actualMime });
             DOM.btnPlayTest.disabled = false;
             DOM.recordingStatusText.textContent = "Kiểm tra hoàn thành";
             DOM.waveformContainer.classList.remove("active");
@@ -816,7 +824,7 @@ DOM.btnRecordTest.addEventListener("click", async () => {
             stopDeviceVisualizer();
         };
         
-        mediaRecorder.start();
+        mediaRecorder.start(500);
         DOM.recordingStatusText.textContent = "Đang thu âm (5s)...";
         DOM.waveformContainer.classList.add("active");
         DOM.btnPlayTest.disabled = true;
@@ -1030,17 +1038,15 @@ function loadSkillPart(skill, part) {
     if (DOM.btnNextPart) {
         DOM.btnNextPart.style.display = "";
     }
+    // Stop any listening audio playing & finalize active speaking recording BEFORE changing activeSkill/activePart
+    stopListeningAudio();
+    stopSpeakingSubTimer();
+
     // 1. Reset active visual indicators on skill areas
     document.querySelectorAll(".skill-area").forEach(area => area.classList.remove("active"));
     
     state.activeSkill = skill;
     state.activePart = part;
-    
-    // Stop any listening audio playing
-    stopListeningAudio();
-    
-    // Stop speaking timer if switching away
-    stopSpeakingSubTimer();
     
     // Toggle body scroll locking for split layout screens (reading, writing exam view)
     if (skill === "reading" || (skill === "writing" && (!state.isReviewMode || state.writingReviewTab === "exam"))) {
@@ -1098,11 +1104,11 @@ function updateProgressRatioLabel() {
         total = 3;
         let countSpeak = 0;
         Promise.all([
-            VstepDB.getAudioRecording(state.testId, 1),
-            VstepDB.getAudioRecording(state.testId, 2),
-            VstepDB.getAudioRecording(state.testId, 3)
+            getSavedSpeakingBlob(state.testId, 1),
+            getSavedSpeakingBlob(state.testId, 2),
+            getSavedSpeakingBlob(state.testId, 3)
         ]).then(blobs => {
-            blobs.forEach(b => { if (b) countSpeak++; });
+            blobs.forEach(b => { if (b && b.size > 0) countSpeak++; });
             DOM.answeredRatioLbl.textContent = `Đã trả lời: ${countSpeak}/${total}`;
         }).catch(() => {
             DOM.answeredRatioLbl.textContent = `Đã trả lời: 0/${total}`;
@@ -1998,9 +2004,104 @@ DOM.btnSpeakingSkipPrep.addEventListener("click", () => {
     }
 });
 
+// Pick the best cross-browser audio MIME type (Chrome/Edge -> webm/opus, Safari/macOS -> mp4)
+function getSupportedAudioMimeType() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+        return "";
+    }
+    const candidates = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus"
+    ];
+    for (const mime of candidates) {
+        try {
+            if (MediaRecorder.isTypeSupported(mime)) return mime;
+        } catch (e) {}
+    }
+    return "";
+}
+
+function getAudioFileExtension(mimeType) {
+    const m = String(mimeType || "").toLowerCase();
+    if (m.includes("mp4") || m.includes("m4a") || m.includes("aac")) return "m4a";
+    if (m.includes("ogg")) return "ogg";
+    if (m.includes("wav")) return "wav";
+    return "webm";
+}
+
+async function getSavedSpeakingBlob(testId, partId) {
+    const cacheKey = `${testId}_${partId}`;
+    const cached = state.speakingRecordingsCache && state.speakingRecordingsCache[cacheKey];
+    if (cached && cached.size > 0) return cached;
+    try {
+        const dbBlob = await VstepDB.getAudioRecording(testId, partId);
+        if (dbBlob && dbBlob.size > 0) {
+            if (state.speakingRecordingsCache) state.speakingRecordingsCache[cacheKey] = dbBlob;
+            return dbBlob;
+        }
+    } catch (e) {
+        console.warn("IndexedDB getAudioRecording fallback error:", e);
+    }
+    return null;
+}
+
+function clearSpeakingTimerOnly() {
+    if (state.speakingTimerInterval) {
+        clearInterval(state.speakingTimerInterval);
+        state.speakingTimerInterval = null;
+    }
+}
+
+async function finalizeSpeakingRecording() {
+    clearSpeakingTimerOnly();
+    const rec = state.speakingMediaRecorder;
+    if (rec && rec.state === "recording") {
+        const stopDone = new Promise((resolve) => {
+            const origOnStop = rec.onstop;
+            rec.onstop = async (ev) => {
+                try {
+                    if (typeof origOnStop === "function") {
+                        await origOnStop(ev);
+                    }
+                } finally {
+                    resolve();
+                }
+            };
+            // Safety fallback in case browser never fires onstop
+            setTimeout(resolve, 2500);
+        });
+        state.speakingStopPromise = stopDone;
+        state.speakingMediaRecorder = null;
+        try {
+            if (typeof rec.requestData === "function") rec.requestData();
+        } catch (e) {}
+        try {
+            rec.stop();
+        } catch (e) {
+            state.speakingStopPromise = null;
+            return;
+        }
+        await stopDone;
+        state.speakingStopPromise = null;
+    } else if (state.speakingStopPromise) {
+        await state.speakingStopPromise;
+    }
+}
+
 async function startSpeakingRecord(speakTime) {
+    // Ensure any previous speaking recorder is cleanly finalized before starting a new one
+    await finalizeSpeakingRecording();
+
+    // Abort if user already switched away from Speaking or entered Review Mode while awaiting
+    if (state.activeSkill !== "speaking" || state.isReviewMode) return;
+
     state.speakingStage = "speak";
     state.speakingTimeRemaining = speakTime;
+
+    const recordedTestId = state.testId;
+    const recordedPartId = state.activePart;
 
     const panel = document.querySelector(".speaking-recording-panel");
     if (panel) {
@@ -2021,41 +2122,63 @@ async function startSpeakingRecord(speakTime) {
     // Initialize recording
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Abort cleanly if user navigated away while granting mic permission
+        if (state.activeSkill !== "speaking" || state.isReviewMode || state.activePart !== recordedPartId) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+        }
+
         state.speakingStream = stream;
-        state.speakingAudioChunks = [];
+        const localChunks = [];
+        state.speakingAudioChunks = localChunks;
         
         // Start lively responsive bar equalizer visualizer
         setupSpeakingVisualizer(stream);
         
-        const mediaRecorder = new MediaRecorder(stream);
+        const preferredMime = getSupportedAudioMimeType();
+        const mediaRecorder = preferredMime
+            ? new MediaRecorder(stream, { mimeType: preferredMime })
+            : new MediaRecorder(stream);
         state.speakingMediaRecorder = mediaRecorder;
         
         mediaRecorder.ondataavailable = (e) => {
-            if (e.data.size > 0) {
-                state.speakingAudioChunks.push(e.data);
+            if (e.data && e.data.size > 0) {
+                localChunks.push(e.data);
             }
         };
         
         mediaRecorder.onstop = async () => {
-            const actualMime =
-                (mediaRecorder && mediaRecorder.mimeType) ||
-                (state.speakingAudioChunks[0] && state.speakingAudioChunks[0].type) ||
-                "audio/webm";
-            const audioBlob = new Blob(state.speakingAudioChunks, { type: actualMime });
-            
-            // Save inside IndexedDB
-            await VstepDB.saveAudioRecording(state.testId, state.activePart, audioBlob);
-            
-            // Stop tracks
-            stream.getTracks().forEach(track => track.stop());
-            stopSpeakingVisualizer();
-            
-            showToast(`Đã lưu bài thu âm Speaking Part ${state.activePart} thành công.`, "success");
-            updateBottomNavPills();
-            updateProgressRatioLabel();
+            try {
+                const actualMime =
+                    (mediaRecorder && mediaRecorder.mimeType) ||
+                    (localChunks[0] && localChunks[0].type) ||
+                    preferredMime ||
+                    "audio/webm";
+                const audioBlob = new Blob(localChunks, { type: actualMime });
+
+                if (audioBlob.size > 0) {
+                    state.speakingRecordingsCache[`${recordedTestId}_${recordedPartId}`] = audioBlob;
+                    try {
+                        await VstepDB.saveAudioRecording(recordedTestId, recordedPartId, audioBlob);
+                    } catch (dbErr) {
+                        console.warn("IndexedDB saveAudioRecording error (kept in memory cache):", dbErr);
+                    }
+                    showToast(`Đã lưu bài thu âm Speaking Part ${recordedPartId} thành công.`, "success");
+                }
+            } finally {
+                // Always release mic tracks & visualizer cleanly
+                stream.getTracks().forEach(track => track.stop());
+                if (state.speakingStream === stream) {
+                    state.speakingStream = null;
+                }
+                stopSpeakingVisualizer();
+                updateBottomNavPills();
+                updateProgressRatioLabel();
+            }
         };
         
-        mediaRecorder.start();
+        // Timeslice 1000ms guarantees chunks are continuously collected across Chrome, Safari, and Edge
+        mediaRecorder.start(1000);
         DOM.speakingStatusText.textContent = "GHI ÂM ĐANG BẬT — NÓI VÀO MICRO";
         
     } catch (e) {
@@ -2065,20 +2188,16 @@ async function startSpeakingRecord(speakTime) {
         drawIdleSpeakingBars(DOM.speakingWaveformCanvas);
     }
     
-    // Start countdown timer
+    // Start countdown timer (IMPORTANT: runSpeakingSubTimer only clears timers, NEVER stops the active recorder!)
     runSpeakingSubTimer(speakTime, () => {
-        // Callback when speaking finishes
         stopSpeakingRecording();
     });
 }
 
-function stopSpeakingRecording() {
-    if (state.speakingMediaRecorder && state.speakingMediaRecorder.state === "recording") {
-        state.speakingMediaRecorder.stop();
-        state.speakingMediaRecorder = null;
-    }
+async function stopSpeakingRecording() {
+    await finalizeSpeakingRecording();
     
-    // Double beep at completion
+    // Beep at completion
     playSynthesizedTone(440, 0.3);
     
     DOM.speakingRecordIndicator.style.display = "none";
@@ -2092,19 +2211,21 @@ function stopSpeakingRecording() {
     
     // Auto advance to next Speaking part, or auto-submit
     setTimeout(() => {
+        if (state.isReviewMode || state.activeSkill !== "speaking") return;
         if (state.activePart < 3) {
             loadSkillPart("speaking", state.activePart + 1);
         } else {
             showToast("Đã hoàn thành phần thi Nói. Đang tự động nộp bài...", "success");
             setTimeout(() => {
                 submitExam();
-            }, 1000);
+            }, 800);
         }
-    }, 1500);
+    }, 1000);
 }
 
 function runSpeakingSubTimer(totalSecs, callback) {
-    stopSpeakingSubTimer();
+    // Only clear any previous countdown interval; do NOT stop an active MediaRecorder!
+    clearSpeakingTimerOnly();
     
     let elapsed = 0;
     DOM.speakingRingTimerVal.textContent = formatTime(totalSecs);
@@ -2130,15 +2251,7 @@ function runSpeakingSubTimer(totalSecs, callback) {
 }
 
 function stopSpeakingSubTimer() {
-    if (state.speakingTimerInterval) {
-        clearInterval(state.speakingTimerInterval);
-        state.speakingTimerInterval = null;
-    }
-    // Stop mic recording if active
-    if (state.speakingMediaRecorder && state.speakingMediaRecorder.state === "recording") {
-        state.speakingMediaRecorder.stop();
-        state.speakingMediaRecorder = null;
-    }
+    finalizeSpeakingRecording();
 }
 
 function setTimerRingProgress(percent) {
@@ -2441,7 +2554,7 @@ function attachEventListeners() {
         if (!doubleCheck) return;
         closeExamReportModal();
         stopListeningAudio();
-        stopSpeakingSubTimer();
+        await finalizeSpeakingRecording();
         stopSpeakingVisualizer();
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         if (state.globalInterval) {
@@ -2449,6 +2562,7 @@ function attachEventListeners() {
             state.globalInterval = null;
         }
         await VstepDB.clearAll(state.testId);
+        state.speakingRecordingsCache = {};
 
         // Reset state answers & review mode
         state.answers = {
@@ -2701,9 +2815,9 @@ function updateBottomNavPills() {
                 pill.classList.add("answered");
             }
         } else if (skill === "speaking") {
-            // Speaks are async indexedDB checks
-            VstepDB.getAudioRecording(state.testId, part).then(blob => {
-                if (blob) {
+            // Speaks are async cache/IndexedDB checks
+            getSavedSpeakingBlob(state.testId, part).then(blob => {
+                if (blob && blob.size > 0) {
                     pill.classList.add("answered");
                 }
             });
@@ -3547,9 +3661,9 @@ async function submitExam(silent = false) {
         state.globalInterval = null;
     }
     
-    // Stop listening audios & speaking timers
+    // Stop listening audios & wait for any active speaking recording to finish saving!
     stopListeningAudio();
-    stopSpeakingSubTimer();
+    await finalizeSpeakingRecording();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     
     // Remove scroll lock if it was active
@@ -3588,11 +3702,11 @@ async function submitExam(silent = false) {
     let spkRecCount = 0;
     try {
         const blobs = await Promise.all([
-            VstepDB.getAudioRecording(state.testId, 1),
-            VstepDB.getAudioRecording(state.testId, 2),
-            VstepDB.getAudioRecording(state.testId, 3)
+            getSavedSpeakingBlob(state.testId, 1),
+            getSavedSpeakingBlob(state.testId, 2),
+            getSavedSpeakingBlob(state.testId, 3)
         ]);
-        blobs.forEach(b => { if (b) spkRecCount++; });
+        blobs.forEach(b => { if (b && b.size > 0) spkRecCount++; });
     } catch (e) {}
 
     const listBand = getVstepBandInfo(listScore, 35, listAnswered);
@@ -4599,16 +4713,17 @@ function renderSpeakingResultView(body) {
     `;
     body.appendChild(reviewCard);
 
-    // Load saved recordings from IndexedDB + attach Download links
+    // Load saved recordings from cache/IndexedDB + attach Download links
     parts.forEach(part => {
-        VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
+        getSavedSpeakingBlob(state.testId, part.partId).then(blob => {
             const container = document.getElementById(`speaking-playback-container-${part.partId}`);
             if (!container) return;
-            if (blob) {
+            if (blob && blob.size > 0) {
                 const audioUrl = URL.createObjectURL(blob);
+                const ext = getAudioFileExtension(blob.type);
                 container.innerHTML = `
-                    <audio controls src="${audioUrl}"></audio>
-                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.webm">
+                    <audio controls preload="metadata" src="${audioUrl}"></audio>
+                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.${ext}">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Tải về
                     </a>
                 `;
@@ -4733,14 +4848,15 @@ function renderSpeakingPlaybackOnlyView(container, activePartId) {
     container.appendChild(shell);
 
     parts.forEach(part => {
-        VstepDB.getAudioRecording(state.testId, part.partId).then(blob => {
+        getSavedSpeakingBlob(state.testId, part.partId).then(blob => {
             const box = document.getElementById(`inline-speaking-playback-${part.partId}`);
             if (!box) return;
-            if (blob) {
+            if (blob && blob.size > 0) {
                 const audioUrl = URL.createObjectURL(blob);
+                const ext = getAudioFileExtension(blob.type);
                 box.innerHTML = `
-                    <audio controls src="${audioUrl}"></audio>
-                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.webm">
+                    <audio controls preload="metadata" src="${audioUrl}"></audio>
+                    <a class="spk-rec-download" href="${audioUrl}" download="${state.testId}_Speaking_Part0${part.partId}.${ext}">
                         <i class="fa-solid fa-cloud-arrow-down"></i> Tải về
                     </a>
                 `;
@@ -5446,10 +5562,11 @@ function mountSpeakingAiGraderPanel(parentEl) {
             classCode: state.candidateClass || localStorage.getItem("vstep_student_class") || ""
         }),
         getRecordings: async () => {
+            await finalizeSpeakingRecording();
             const [b1, b2, b3] = await Promise.all([
-                VstepDB.getAudioRecording(state.testId, 1).catch(() => null),
-                VstepDB.getAudioRecording(state.testId, 2).catch(() => null),
-                VstepDB.getAudioRecording(state.testId, 3).catch(() => null)
+                getSavedSpeakingBlob(state.testId, 1),
+                getSavedSpeakingBlob(state.testId, 2),
+                getSavedSpeakingBlob(state.testId, 3)
             ]);
             return { 1: b1 || null, 2: b2 || null, 3: b3 || null };
         },
