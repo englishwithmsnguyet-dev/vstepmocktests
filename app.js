@@ -665,9 +665,218 @@ async function initUnlockedExam() {
 
     // Apply Teacher Mode UI controls
     applyTeacherModeUI();
+
+    // Update Prep screen saved-progress & history panel
+    await refreshPrepProgressCard();
     
     // Startup webcam
     initWebcam();
+}
+
+// ==========================================================================
+// SAVE PROGRESS & CLEAR EXAM HISTORY SYSTEM
+// ==========================================================================
+function getProgressStorageKey(testId) {
+    const tid = testId || state.testId || "VSTEPTEST01";
+    const studentKey = normalizeVietnameseName(state.candidateName || "student").replace(/\s+/g, "_") || "student";
+    return `vstep_mock_progress_${tid}_${studentKey}`;
+}
+
+function readExamProgressSnapshot(testId) {
+    try {
+        const raw = localStorage.getItem(getProgressStorageKey(testId));
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch (e) {
+        return null;
+    }
+}
+
+async function collectCurrentProgressStats() {
+    const listCount = Object.keys(state.answers.listening || {}).length;
+    const readCount = Object.keys(state.answers.reading || {}).length;
+    const w1 = (state.answers.writing && state.answers.writing["1"] || "").trim();
+    const w2 = (state.answers.writing && state.answers.writing["2"] || "").trim();
+    const writeWords =
+        (w1 ? w1.split(/\s+/).filter(Boolean).length : 0) +
+        (w2 ? w2.split(/\s+/).filter(Boolean).length : 0);
+    let spkCount = 0;
+    try {
+        const blobs = await Promise.all([
+            getSavedSpeakingBlob(state.testId, 1),
+            getSavedSpeakingBlob(state.testId, 2),
+            getSavedSpeakingBlob(state.testId, 3)
+        ]);
+        blobs.forEach(b => { if (b && b.size > 0) spkCount++; });
+    } catch (e) {}
+    return { listCount, readCount, writeWords, spkCount };
+}
+
+async function saveExamProgressSnapshot(silent = false) {
+    try {
+        await VstepDB.saveAnswers(state.testId, state.answers);
+        const stats = await collectCurrentProgressStats();
+        const now = new Date();
+        const hhmm = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
+        const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        const snapshot = {
+            testId: state.testId,
+            activeSkill: state.activeSkill || "listening",
+            activePart: state.activePart || 1,
+            skillTimeRemaining: { ...state.skillTimeRemaining },
+            listeningAudioPlayed: { ...state.listeningAudioPlayed },
+            savedAt: Date.now(),
+            savedAtText: `${hhmm} - ${dateStr}`,
+            savedAtShort: hhmm,
+            stats
+        };
+        localStorage.setItem(getProgressStorageKey(state.testId), JSON.stringify(snapshot));
+
+        const badge = document.getElementById("save-progress-time-badge");
+        if (badge) {
+            badge.textContent = hhmm;
+            badge.style.display = "inline-block";
+        }
+        if (!silent) {
+            showToast(
+                `💾 Đã lưu tiến độ lúc ${hhmm} (Nghe ${stats.listCount}/35 • Đọc ${stats.readCount}/40 • Viết ${stats.writeWords} từ • Nói ${stats.spkCount}/3).`,
+                "success"
+            );
+        }
+        return snapshot;
+    } catch (e) {
+        console.error("saveExamProgressSnapshot error:", e);
+        if (!silent) showToast("Không thể lưu tiến độ vào bộ nhớ trình duyệt.", "error");
+        return null;
+    }
+}
+
+async function refreshPrepProgressCard() {
+    const statusEl = document.getElementById("prep-progress-status");
+    const resumeBtn = document.getElementById("btn-resume-progress");
+    const clearBtn = document.getElementById("btn-prep-clear-history");
+    if (!statusEl) return;
+
+    const snap = readExamProgressSnapshot(state.testId);
+    const stats = await collectCurrentProgressStats();
+    const hasAnyData = Boolean(
+        snap ||
+        stats.listCount > 0 ||
+        stats.readCount > 0 ||
+        stats.writeWords > 0 ||
+        stats.spkCount > 0
+    );
+
+    if (hasAnyData) {
+        const skillNames = {
+            listening: "Listening",
+            reading: "Reading",
+            writing: "Writing",
+            speaking: "Speaking"
+        };
+        const curSkillLbl = snap ? `${skillNames[snap.activeSkill] || "Listening"} Part ${snap.activePart || 1}` : "Listening Part 1";
+        const remSecs = snap && snap.skillTimeRemaining ? snap.skillTimeRemaining[snap.activeSkill || "listening"] : null;
+        const remTxt = typeof remSecs === "number" ? ` (còn ${formatTimerDigital(remSecs)})` : "";
+        const timeMeta = snap && snap.savedAtText ? `Lưu lúc: <strong>${snap.savedAtText}</strong>` : `Đang có dữ liệu bài làm trước đó`;
+
+        statusEl.innerHTML = `
+            <div class="prep-progress-meta"><i class="fa-solid fa-bookmark"></i> ${timeMeta}</div>
+            <div class="prep-progress-loc">Vị trí: <strong>${curSkillLbl}</strong>${remTxt}</div>
+            <div class="prep-progress-chips">
+                <span class="prep-progress-chip">Nghe: <strong>${stats.listCount}/35</strong></span>
+                <span class="prep-progress-chip">Đọc: <strong>${stats.readCount}/40</strong></span>
+                <span class="prep-progress-chip">Viết: <strong>${stats.writeWords} từ</strong></span>
+                <span class="prep-progress-chip">Nói: <strong>${stats.spkCount}/3</strong></span>
+            </div>
+        `;
+        if (resumeBtn) resumeBtn.style.display = "inline-flex";
+        if (clearBtn) clearBtn.classList.add("has-history");
+    } else {
+        statusEl.innerHTML = `<span class="prep-progress-empty">Chưa có tiến độ hoặc lịch sử làm bài cho mã đề <strong>${state.testId}</strong>.</span>`;
+        if (resumeBtn) resumeBtn.style.display = "none";
+        if (clearBtn) clearBtn.classList.remove("has-history");
+    }
+}
+
+async function clearExamHistoryForCurrentTest({ returnToPrep = false } = {}) {
+    const snap = readExamProgressSnapshot(state.testId);
+    const stats = await collectCurrentProgressStats();
+    const hasAnyData = Boolean(
+        snap ||
+        stats.listCount > 0 ||
+        stats.readCount > 0 ||
+        stats.writeWords > 0 ||
+        stats.spkCount > 0 ||
+        state.tabSwitchCount > 0 ||
+        state.isReviewMode
+    );
+
+    if (!hasAnyData && !returnToPrep) {
+        showToast("Hiện chưa có lịch sử làm bài nào cho đề thi này.", "info");
+        return false;
+    }
+
+    const ok = confirm(
+        `Bạn có chắc chắn muốn XOÁ TOÀN BỘ lịch sử làm bài của mã đề ${state.testId}?\n\n` +
+        `• Xoá đáp án Listening, Reading, bài viết Writing\n` +
+        `• Xoá toàn bộ bản ghi âm Speaking\n` +
+        `• Xoá tiến độ đã lưu & ghi chú nhận xét`
+    );
+    if (!ok) return false;
+
+    closeExamReportModal();
+    stopListeningAudio();
+    await finalizeSpeakingRecording();
+    stopSpeakingVisualizer();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (state.globalInterval) {
+        clearInterval(state.globalInterval);
+        state.globalInterval = null;
+    }
+
+    await VstepDB.clearAll(state.testId);
+    state.speakingRecordingsCache = {};
+    try {
+        localStorage.removeItem(getProgressStorageKey(state.testId));
+        localStorage.removeItem(`vstep_writing_teacher_comment_${state.testId}_t1`);
+        localStorage.removeItem(`vstep_writing_teacher_comment_${state.testId}_t2`);
+        localStorage.removeItem(`vstep_speaking_self_note_${state.testId}`);
+    } catch (e) {}
+
+    state.answers = { listening: {}, reading: {}, writing: {} };
+    state.activeSkill = "listening";
+    state.activePart = 1;
+    state.listeningAudioPlayed = {};
+    state.isReviewMode = false;
+    state.examStartTime = null;
+    state.writingReviewTab = "exam";
+    state.speakingReviewTab = "exam";
+    state.writingGraderBundle = null;
+    state.writingGraderHost = null;
+    state.writingGraderError = false;
+    state.lastReportSummary = null;
+    resetTabSwitchState();
+
+    if (DOM.writingTextarea) {
+        DOM.writingTextarea.readOnly = false;
+        DOM.writingTextarea.value = "";
+    }
+    const badge = document.getElementById("save-progress-time-badge");
+    if (badge) badge.style.display = "none";
+
+    applyReviewModeHeaderUI();
+    document.body.classList.remove("lock-scroll");
+
+    if (returnToPrep) {
+        DOM.examScreen.classList.remove("active");
+        DOM.resultScreen.classList.remove("active");
+        DOM.prepScreen.classList.add("active");
+        initWebcam();
+    }
+
+    await refreshPrepProgressCard();
+    showToast(`🗑️ Đã xoá toàn bộ lịch sử làm bài của mã đề ${state.testId}!`, "success");
+    return true;
 }
 
 // Webcam start
@@ -903,24 +1112,21 @@ function stopDeviceVisualizer() {
 // 6. Exam Navigation & Screen Transition
 // ==========================================================================
 
-// Click NHẬN ĐỀ
-DOM.btnStartExam.addEventListener("click", () => {
+// Shared exam launcher (Fresh start OR Resume from saved progress snapshot)
+function enterExamPortal({ resumeSnapshot = null } = {}) {
     if (!state.isTeacher && typeof VstepExamRoom !== 'undefined' && !VstepExamRoom.canStudentStartExam('vstep')) {
         alert("⛔ PHÒNG THI VSTEP TỔNG HỢP HIỆN ĐANG ĐÓNG!\n\nVui lòng chờ Giáo viên (Cô Nguyệt) mở phòng để vào làm bài.");
         return;
     }
-    // 1. Release prep devices
     stopWebcam();
     stopDeviceVisualizer();
     DOM.sampleAudio.pause();
-    
-    // 2. Set default candidate avatar in Exam Header
+
     if (!state.candidatePhoto) {
         DOM.examAvatar.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>";
         DOM.resultAvatar.src = DOM.examAvatar.src;
     }
-    
-    // 3. Screen transition
+
     state.isReviewMode = false;
     state.writingReviewTab = "exam";
     state.speakingReviewTab = "exam";
@@ -928,27 +1134,52 @@ DOM.btnStartExam.addEventListener("click", () => {
     loadTabSwitchState();
     applyReviewModeHeaderUI();
 
+    if (resumeSnapshot) {
+        state.activeSkill = resumeSnapshot.activeSkill || "listening";
+        state.activePart = resumeSnapshot.activePart || 1;
+        state.listeningAudioPlayed = resumeSnapshot.listeningAudioPlayed ? { ...resumeSnapshot.listeningAudioPlayed } : {};
+        const badge = document.getElementById("save-progress-time-badge");
+        if (badge && resumeSnapshot.savedAtShort) {
+            badge.textContent = resumeSnapshot.savedAtShort;
+            badge.style.display = "inline-block";
+        }
+    } else {
+        state.activeSkill = "listening";
+        state.activePart = 1;
+        state.listeningAudioPlayed = {};
+    }
+
     DOM.prepScreen.classList.remove("active");
+    DOM.resultScreen.classList.remove("active");
     DOM.examScreen.classList.add("active");
-    
-    // 4. Initialize exam timers
-    initExamTimers();
-    
-    // 5. Render first skill/part
+
+    initExamTimers(resumeSnapshot ? resumeSnapshot.skillTimeRemaining : null);
     loadSkillPart(state.activeSkill, state.activePart);
-    
-    showToast(state.isTeacher ? "👑 Chế độ Giáo viên: Đã mở khóa toàn bộ quyền tự do!" : "Bài thi bắt đầu! Chúc bạn thi tốt.", "info");
+
+    if (resumeSnapshot) {
+        showToast(`▶️ Đã khôi phục tiến độ làm bài (${state.activeSkill.toUpperCase()} Part ${state.activePart})!`, "success");
+    } else {
+        showToast(state.isTeacher ? "👑 Chế độ Giáo viên: Đã mở khóa toàn bộ quyền tự do!" : "Bài thi bắt đầu! Chúc bạn thi tốt.", "info");
+    }
+}
+
+DOM.btnStartExam.addEventListener("click", () => {
+    enterExamPortal({ resumeSnapshot: null });
 });
 
-function initExamTimers() {
+function initExamTimers(restoredRemaining = null) {
     if (state.globalInterval) {
         clearInterval(state.globalInterval);
         state.globalInterval = null;
     }
-    // Set timing durations from state
+    // Set timing durations from state (or restore saved remaining seconds)
     for (let skill in state.skillTimers) {
-        state.skillTimeRemaining[skill] = state.skillTimers[skill];
+        const savedVal = restoredRemaining && typeof restoredRemaining[skill] === "number" ? restoredRemaining[skill] : null;
+        state.skillTimeRemaining[skill] = (savedVal !== null && savedVal > 0) ? savedVal : state.skillTimers[skill];
     }
+    updateTimerUI();
+
+    let autoSaveTick = 0;
     
     // Main global countdown interval
     state.globalInterval = setInterval(() => {
@@ -977,6 +1208,12 @@ function initExamTimers() {
         
         // Update timer UI capsule
         updateTimerUI();
+
+        // Silent auto-save progress every 30 seconds while actively taking the exam
+        autoSaveTick++;
+        if (autoSaveTick % 30 === 0 && !state.isReviewMode) {
+            saveExamProgressSnapshot(true);
+        }
     }, 1000);
 }
 
@@ -2550,47 +2787,38 @@ function attachEventListeners() {
     }
 
     const restartExamFlow = async () => {
-        const doubleCheck = confirm("Bạn muốn xóa kết quả và thực hiện lại bài thi từ đầu?");
-        if (!doubleCheck) return;
-        closeExamReportModal();
-        stopListeningAudio();
-        await finalizeSpeakingRecording();
-        stopSpeakingVisualizer();
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        if (state.globalInterval) {
-            clearInterval(state.globalInterval);
-            state.globalInterval = null;
-        }
-        await VstepDB.clearAll(state.testId);
-        state.speakingRecordingsCache = {};
-
-        // Reset state answers & review mode
-        state.answers = {
-            listening: {},
-            reading: {},
-            writing: {}
-        };
-        state.activeSkill = "listening";
-        state.activePart = 1;
-        state.listeningAudioPlayed = {};
-        state.isReviewMode = false;
-        state.examStartTime = null;
-        state.writingReviewTab = "exam";
-        state.speakingReviewTab = "exam";
-        state.writingGraderBundle = null;
-        state.writingGraderHost = null;
-        state.writingGraderError = false;
-        state.lastReportSummary = null;
-        resetTabSwitchState();
-        if (DOM.writingTextarea) DOM.writingTextarea.readOnly = false;
-        applyReviewModeHeaderUI();
-        document.body.classList.remove("lock-scroll");
-
-        DOM.examScreen.classList.remove("active");
-        DOM.resultScreen.classList.remove("active");
-        DOM.prepScreen.classList.add("active");
-        initWebcam();
+        await clearExamHistoryForCurrentTest({ returnToPrep: true });
     };
+
+    // Prep Screen: Resume Saved Progress & Clear Exam History
+    const btnResumeProgress = document.getElementById("btn-resume-progress");
+    if (btnResumeProgress) {
+        btnResumeProgress.addEventListener("click", () => {
+            const snap = readExamProgressSnapshot(state.testId);
+            enterExamPortal({ resumeSnapshot: snap || { activeSkill: "listening", activePart: 1 } });
+        });
+    }
+
+    const btnPrepClearHistory = document.getElementById("btn-prep-clear-history");
+    if (btnPrepClearHistory) {
+        btnPrepClearHistory.addEventListener("click", async () => {
+            await clearExamHistoryForCurrentTest({ returnToPrep: false });
+        });
+    }
+
+    const btnClearHistoryExam = document.getElementById("btn-clear-history-exam");
+    if (btnClearHistoryExam) {
+        btnClearHistoryExam.addEventListener("click", async () => {
+            await clearExamHistoryForCurrentTest({ returnToPrep: true });
+        });
+    }
+
+    // Auto-save quietly before closing/refreshing tab during an active exam
+    window.addEventListener("beforeunload", () => {
+        if (DOM.examScreen && DOM.examScreen.classList.contains("active") && !state.isReviewMode) {
+            saveExamProgressSnapshot(true);
+        }
+    });
 
     const btnReviewRestart = document.getElementById("btn-review-restart");
     if (btnReviewRestart) {
@@ -2731,10 +2959,9 @@ function attachEventListeners() {
         }
     });
     
-    // Save button
+    // Save progress button (answers + current skill/part + remaining timers)
     DOM.btnSaveProgress.addEventListener("click", async () => {
-        await VstepDB.saveAnswers(state.testId, state.answers);
-        showToast("Đã lưu bài làm vào bộ nhớ cục bộ thành công!", "success");
+        await saveExamProgressSnapshot(false);
     });
     
     // Submit Exam click

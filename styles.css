@@ -5503,3 +5503,153 @@ body.dark-theme .rd-opt-vi-row {
 body.dark-theme .rd-opt-vi-row.is-correct-vi {
     color: #4ade80;
 }
+
+/* ==========================================================================
+   SAVE PROGRESS & CLEAR HISTORY UI (Prep Screen + Exam Footer)
+   ========================================================================== */
+.prep-progress-card {
+    margin-top: 16px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.prep-progress-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #334155;
+    letter-spacing: 0.4px;
+}
+.prep-progress-head i {
+    color: #4f46e5;
+}
+.prep-progress-status {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #475569;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.prep-progress-meta {
+    color: #065f46;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.prep-progress-meta i {
+    color: #10b981;
+}
+.prep-progress-loc {
+    font-size: 12.5px;
+    color: #1e293b;
+}
+.prep-progress-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+.prep-progress-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    color: #334155;
+}
+.prep-progress-empty {
+    color: #64748b;
+    font-size: 12.5px;
+}
+.prep-progress-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.btn-resume-progress {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    border: none;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-resume-progress:hover {
+    filter: brightness(1.06);
+}
+.btn-clear-history {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1.5px solid #fda4af;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.15s ease;
+}
+.btn-clear-history:hover {
+    background: #ffe4e6;
+    border-color: #f43f5e;
+    color: #9f1239;
+}
+.btn-clear-history-footer {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1.5px solid #fda4af;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+.btn-clear-history-footer:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+.save-time-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 4px;
+}
+
+body.dark-theme .prep-progress-card {
+    background: #0f172a;
+    border-color: #334155;
+}
+body.dark-theme .prep-progress-head,
+body.dark-theme .prep-progress-loc {
+    color: #f1f5f9;
+}
+body.dark-theme .prep-progress-chip {
+    background: #1e293b;
+    border-color: #475569;
+    color: #e2e8f0;
+}
