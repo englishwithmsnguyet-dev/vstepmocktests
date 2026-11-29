@@ -439,12 +439,14 @@ function applyTeacherModeUI() {
     document.body.classList.toggle("teacher-mode", isT);
 
     const quickSolBtn = document.getElementById("btn-teacher-quick-solutions");
+    const studentMgmtBtn = document.getElementById("btn-teacher-student-mgmt");
     const examTools = document.getElementById("teacher-exam-tools");
     const resultTools = document.getElementById("teacher-result-tools");
     const examSwitcher = document.getElementById("teacher-test-switcher");
     const resultSwitcher = document.getElementById("teacher-result-test-switcher");
 
     if (quickSolBtn) quickSolBtn.style.display = isT ? "inline-flex" : "none";
+    if (studentMgmtBtn) studentMgmtBtn.style.display = isT ? "inline-flex" : "none";
     if (examTools) examTools.style.display = isT ? "flex" : "none";
     if (resultTools) resultTools.style.display = isT ? "flex" : "none";
     if (examSwitcher && state.testId) examSwitcher.value = state.testId;
@@ -2825,6 +2827,22 @@ function attachEventListeners() {
         btnReviewRestart.addEventListener("click", restartExamFlow);
     }
 
+    const btnTeacherStudentMgmt = document.getElementById("btn-teacher-student-mgmt");
+    if (btnTeacherStudentMgmt) {
+        btnTeacherStudentMgmt.addEventListener("click", () => {
+            if (!state.isTeacher) return;
+            if (window.VstepStudentManager) window.VstepStudentManager.openModal();
+        });
+    }
+
+    const btnTeacherExamStudentMgmt = document.getElementById("btn-teacher-exam-student-mgmt");
+    if (btnTeacherExamStudentMgmt) {
+        btnTeacherExamStudentMgmt.addEventListener("click", () => {
+            if (!state.isTeacher) return;
+            if (window.VstepStudentManager) window.VstepStudentManager.openModal();
+        });
+    }
+
     // Teacher Freedom Tools Listeners
     const btnTeacherQuickSol = document.getElementById("btn-teacher-quick-solutions");
     if (btnTeacherQuickSol) {
@@ -3237,6 +3255,9 @@ function initWritingGraderForCurrentTest(totalWritingWords) {
             state.writingGraderBundle = bundle;
             state.writingGraderError = false;
             updateWritingOverviewCard(bundle, totalWritingWords, "graded");
+            if (!state.isTeacher && window.VstepStudentManager) {
+                window.VstepStudentManager.patchWritingScore(bundle);
+            }
             document.querySelectorAll(".wr-offline-eval-block").forEach(el => {
                 el.style.display = "none";
             });
@@ -4006,6 +4027,34 @@ async function submitExam(silent = false) {
 
     // 6. Display official PHIẾU BÁO KẾT QUẢ modal immediately on top of the graded exam
     openExamReportModal();
+
+    // 7. Sync student submission to Teacher Student Management Dashboard (Firebase + Local backup)
+    if (!state.isTeacher && window.VstepStudentManager) {
+        window.VstepStudentManager.recordSubmission({
+            studentName: state.candidateName || "Học viên",
+            studentClass: state.candidateClass || "—",
+            testId: state.testId,
+            testTitle: state.testData ? state.testData.title : state.testId,
+            submitTimeText,
+            durationText,
+            tabSwitchCount: state.tabSwitchCount || 0,
+            tabSwitchLog: (state.tabSwitchLog || []).slice(-20),
+            listScore,
+            listAnswered,
+            listVstep: listBand.score10,
+            listBand: listBand.badge,
+            readScore,
+            readAnswered,
+            readVstep: readBand.score10,
+            readBand: readBand.badge,
+            writingWords: totalWritingWords,
+            essay1: w1,
+            essay2: w2,
+            speakingRecCount: spkRecCount,
+            answersListening: { ...(state.answers.listening || {}) },
+            answersReading: { ...(state.answers.reading || {}) }
+        });
+    }
 
     if (!silent) {
         showToast("Đã nộp bài! Xem Phiếu Báo Kết Quả và đối chiếu trực tiếp trên đề thi.", "success");
