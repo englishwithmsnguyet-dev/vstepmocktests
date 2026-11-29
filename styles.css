@@ -2178,10 +2178,65 @@ span.vstep-highlight {
 }
 
 .spk-level-text {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #1e293b;
+    text-align: justify;
+}
+.spk-level-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.spk-wc-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #cbd5e1;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+.spk-para {
+    margin: 0 0 13px 0;
+    line-height: 1.85;
+    text-align: justify;
+}
+.spk-para:last-child {
+    margin-bottom: 0;
+}
+.spk-situation-en {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.7;
+    margin: 0 0 6px 0;
+}
+.spk-mindmap-bullets {
+    margin: 8px 0 4px 0;
+    padding-left: 22px;
     font-size: 14.5px;
     line-height: 1.75;
     color: #1e293b;
-    white-space: pre-line;
+}
+.spk-mindmap-bullets.bullets-vi {
+    color: #475569;
+    font-size: 13.5px;
+    margin-top: 4px;
+}
+.spk-part3-tip {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #dc2626;
+    line-height: 1.55;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+.spk-part3-tip i {
+    margin-top: 3px;
+    flex-shrink: 0;
 }
 
 .hl-b1 { color: #0284c7; font-weight: 700; }

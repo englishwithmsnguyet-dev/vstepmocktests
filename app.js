@@ -3676,35 +3676,45 @@ function escapeHtmlSafe(str) {
         .replace(/"/g, "&quot;");
 }
 
-// Helper: Render a single B1/B2 Speaking answer box (Miss Nguyet signature style)
+// Helper: Render a single B1/B2 Speaking answer box (Miss Nguyet SPEAKING MOCK TESTS flagship style)
+function formatSpeakingParagraphsHTML(rawHtml) {
+    const parts = String(rawHtml || "").trim().split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+    if (parts.length <= 1) return String(rawHtml || "").trim();
+    return parts.map(p => `<p class="spk-para">${p}</p>`).join("");
+}
+
 function buildSpeakingLevelBox(level, htmlText, viText) {
     const isB1 = level === "b1";
     const badgeLabel = isB1 ? "B1 LEVEL" : "B2 LEVEL";
     const levelClass = isB1 ? "spk-level-b1" : "spk-level-b2";
     const badgeClass = isB1 ? "b1" : "b2";
     const accentColor = isB1 ? "#0284c7" : "#15803d";
+    const plainWords = String(htmlText || "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
 
     return `
         <div class="spk-level-box ${levelClass}" data-level="${level}">
             <div class="spk-level-top">
-                <span class="spk-level-badge ${badgeClass}">${badgeLabel}</span>
+                <div class="spk-level-badges">
+                    <span class="spk-level-badge ${badgeClass}">${badgeLabel}</span>
+                    <span class="spk-wc-pill">${plainWords} từ</span>
+                </div>
                 <button type="button" class="spk-tts-btn" onclick="playMockTestTTS(this)">
                     <i class="fa-solid fa-volume-high"></i> <span>Nghe đọc mẫu</span>
                 </button>
             </div>
-            <div class="spk-level-text">${htmlText}</div>
+            <div class="spk-level-text">${formatSpeakingParagraphsHTML(htmlText)}</div>
             ${viText ? `
             <div class="spk-trans-wrap">
                 <button type="button" class="spk-trans-toggle" style="color:${accentColor};" onclick="toggleSpkTranslation(this)">
                     <i class="fa-solid fa-language"></i> <span>Vietnamese meaning</span> <i class="fa-solid fa-chevron-down spk-chevron"></i>
                 </button>
-                <div class="spk-trans-body" style="display:none;">${viText}</div>
+                <div class="spk-trans-body" style="display:none;">${formatSpeakingParagraphsHTML(viText)}</div>
             </div>` : ""}
         </div>
     `;
 }
 
-// Helper: Render structured Speaking Part Solution content
+// Helper: Render structured Speaking Part Solution content (matching SPEAKING MOCK TESTS)
 function buildSpeakingPartContentHTML(part) {
     const sd = part.solutionData;
     if (!sd) {
@@ -3751,11 +3761,23 @@ function buildSpeakingPartContentHTML(part) {
         ` : "";
         return `
             <div class="spk-topic-card">
+                <div class="spk-topic-header">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>SITUATION</span>
+                    <span class="spk-topic-vi">(tình huống)</span>
+                </div>
                 <div class="spk-situation-banner">
-                    <div class="spk-situation-meta">
+                    ${sd.situationEn ? `<p class="spk-situation-en">${sd.situationEn}</p>` : ""}
+                    <p class="spk-situation-vi">(${sd.situationVi})</p>
+                    <div class="spk-situation-meta" style="margin-top: 10px; margin-bottom: 0;">
                         <span class="spk-chosen-badge"><i class="fa-solid fa-star"></i> Phương án gợi ý: ${sd.chosenOption}</span>
                     </div>
-                    <p class="spk-situation-vi"><strong>Tóm tắt tình huống:</strong> ${sd.situationVi}</p>
+                </div>
+
+                <div class="spk-topic-header" style="margin-top: 20px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>SAMPLE ANSWERS</span>
+                    <span class="spk-topic-vi">(gợi ý bài mẫu chuẩn B1 &amp; B2)</span>
                 </div>
                 <div class="spk-levels-stack">
                     ${buildSpeakingLevelBox("b1", sd.b1, sd.b1Vi)}
@@ -3766,12 +3788,14 @@ function buildSpeakingPartContentHTML(part) {
         `;
     }
     if (sd.type === "part3") {
+        const ideasListEn = (sd.ideasEn || []).map(x => `<li>${x}</li>`).join("");
+        const ideasListVi = (sd.ideasVi || []).map(x => `<li>${x}</li>`).join("");
         const followupsHTML = (sd.followups && sd.followups.length) ? `
-            <div class="spk-topic-card" style="margin-top: 18px;">
+            <div class="spk-topic-card" style="margin-top: 20px;">
                 <div class="spk-topic-header spk-followup-header">
                     <i class="fa-solid fa-circle-question"></i>
                     <span>FOLLOW-UP QUESTIONS</span>
-                    <span class="spk-topic-vi">(Câu hỏi mở rộng)</span>
+                    <span class="spk-topic-vi">(câu hỏi mở rộng)</span>
                 </div>
                 <div class="spk-questions-list">
                     ${sd.followups.map(item => `
@@ -3791,8 +3815,35 @@ function buildSpeakingPartContentHTML(part) {
         ` : "";
         return `
             <div class="spk-topic-card">
-                <div class="spk-situation-banner">
-                    <p class="spk-situation-vi"><strong>Tóm tắt chủ đề:</strong> ${sd.topicVi}</p>
+                <div class="spk-topic-header">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>TOPIC DEVELOPMENT</span>
+                    <span class="spk-topic-vi">(phát triển chủ đề)</span>
+                </div>
+                <div class="spk-situation-banner spk-topic-dev-box">
+                    ${sd.topicEn ? `<div class="spk-situation-en"><strong>Topic:</strong> ${sd.topicEn}</div>` : ""}
+                    ${ideasListEn ? `
+                    <ul class="spk-mindmap-bullets">
+                        ${ideasListEn}
+                        ${sd.ownIdeaEn ? `<li><em>[your own idea: ${sd.ownIdeaEn}]</em></li>` : ""}
+                    </ul>` : ""}
+                    <div class="spk-situation-vi" style="margin-top: 8px;">
+                        (Chủ đề: ${sd.topicVi})
+                        ${ideasListVi ? `
+                        <ul class="spk-mindmap-bullets bullets-vi">
+                            ${ideasListVi}
+                            ${sd.ownIdeaVi ? `<li><em>[ý riêng: ${sd.ownIdeaVi}]</em></li>` : ""}
+                        </ul>` : ""}
+                    </div>
+                    <div class="spk-part3-tip">
+                        <i class="fa-solid fa-lightbulb"></i> Lưu ý: Thí sinh có thể phát triển ý riêng của mình hoặc không cần phát triển ý riêng vẫn đạt điểm tối đa nếu phát triển 3 nhánh chính xuất sắc.
+                    </div>
+                </div>
+
+                <div class="spk-topic-header" style="margin-top: 20px;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>SAMPLE ANSWERS</span>
+                    <span class="spk-topic-vi">(gợi ý bài mẫu chuẩn B1 &amp; B2)</span>
                 </div>
                 <div class="spk-levels-stack">
                     ${buildSpeakingLevelBox("b1", sd.b1, sd.b1Vi)}
@@ -4737,10 +4788,6 @@ function renderSpeakingSolutionOnlyView(container, activePartId) {
         <div class="spk-solution-body">
             ${parts.map(part => `
                 <div class="spk-part-panel" data-spart-panel="${part.partId}" style="display:${part.partId === initPartId ? "block" : "none"};">
-                    <div class="spk-prompt-recap">
-                        <div class="spk-prompt-recap-lbl"><i class="fa-solid fa-file-lines"></i> ĐỀ BÀI PART 0${part.partId}</div>
-                        <div class="spk-prompt-recap-body">${part.prompt}</div>
-                    </div>
                     ${buildSpeakingPartContentHTML(part)}
                 </div>
             `).join("")}
