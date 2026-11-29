@@ -782,7 +782,18 @@ const VSTEP_TESTS_DATA = {
                 "There is newfound iest in manned and unmanned missions to space.",
                 "More and more private companies are beginning to explore space."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Câu nào về khám phá không gian là KHÔNG đúng?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Năm 2012, một công ty tư nhân đã gửi một tên lửa không người lái lên ISS.",
+                "Con người gần đây đã đi xa Trái đất hơn 650 km.",
+                "Có mối quan tâm mới đến các chuyến bay có người lái và không người lái vào vu trụ.",
+                "Ngày càng nhiều công ty tư nhân bắt đầu khám phá không gian."
+              ],
+              "evidence": "Though we have sent unmanned spacecraft to Mars and other parts of our solar system for decades, humans haven't ventured more than 650 kilometers (400 miles) from Earth since 1973. [Paragraph 1]",
+              "evidenceVi": "Mặc dù chúng ta đã gửi tàu vũ trụ không người lái đến sao Hóa và các nơi khác của hệ mặt trời trong nhiều thập ký, con người vẫn chưa dám đi xa Trái đất hơn 650 kilomet (400 dặm) từ năm 1973. [Đoạn 1]",
+              "explanation": "GIẢI THÍCH ĐÁP ÁN PASSAGE 1 Which statement about space exploration is NOT true? (Câu nào về khám phá không gian là KHÔNG đúng?) Though we have sent unmanned spacecraft to Mars and other parts of our solar system for decades, humans haven't ventured more than 650 kilometers (400 miles) from Earth since 1973. [Paragraph 1] Mặc dù chúng ta đã gửi tàu vũ trụ không người lái đến sao Hóa và các nơi khác của hệ mặt trời trong nhiều thập ký, con người vẫn chưa dám đi xa Trái đất hơn 650 kilomet (400 dặm) từ năm 1973. [Đoạn 1] A. Năm 2012, một công ty tư nhân đã gửi một tên lửa không người lái lên ISS. B. Con người gần đây đã đi xa Trái đất hơn 650 km. C. Có mối quan tâm mới đến các chuyến bay có người lái và không người lái vào vu trụ. D. Ngày càng nhiều công ty tư nhân bắt đầu khám phá không gian."
             },
             {
               "id": 2,
@@ -793,7 +804,18 @@ const VSTEP_TESTS_DATA = {
                 "It has sent robotic missions into space to search for rare metals.",
                 "It is supported by some people working for Google."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều gì được đề cập về công ty Planetary Resources?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Đó là một công ty trực thuộc chính phủ. → Sai, đó là một công ty tư nhân.",
+                "Nó đã đưa con người vào vũ trụ → Không được đề cập trong bài",
+                "Nó đã đưa rô bốt vào vũ trụ để tìm kiếm kim loại quý hiếm. → Sai, đây là điều công ty có kế hoạch thực hiện chứ chưa thực hiện.",
+                "Nó được hậu thuẫn bởi một số người làm việc cho Google. → Đúng"
+              ],
+              "evidence": "Another company called Planetary Resources - which is backed by billionaires from Google - plans to use robotic spacecraft to mine asteroids for precious metals... Robots will have to travel millions of kilometers to locate and mine asteroids, and this requires technology that doesn't exist yet. [Paragraph 3]",
+              "evidenceVi": "Một công ty khác tên là Planetary Resources được hậu thuẫn bởi các ti phú từ Google có kế hoạch sử dụng tàu vũ trụ chở rô bốt để khai thác kim loại quý hiếm... Các rô bốt sẽ phải di chuyển hàng triệu km để định vị và khai thác kim loại và việc làm này cần sử dụng công nghệ vẫn chưa được phát triển. [Đoạn 3]",
+              "explanation": "What is mentioned about Planetary Resources company? (Điều gì được đề cập về công ty Planetary Resources?) Another company called Planetary Resources - which is backed by billionaires from Google - plans to use robotic spacecraft to mine asteroids for precious metals... Robots will have to travel millions of kilometers to locate and mine asteroids, and this requires technology that doesn't exist yet. [Paragraph 3] Một công ty khác tên là Planetary Resources được hậu thuẫn bởi các ti phú từ Google có kế hoạch sử dụng tàu vũ trụ chở rô bốt để khai thác kim loại quý hiếm... Các rô bốt sẽ phải di chuyển hàng triệu km để định vị và khai thác kim loại và việc làm này cần sử dụng công nghệ vẫn chưa được phát triển. [Đoạn 3] A. Đó là một công ty trực thuộc chính phủ. → Sai, đó là một công ty tư nhân. B. Nó đã đưa con người vào vũ trụ → Không được đề cập trong bài 252 C. Nó đã đưa rô bốt vào vũ trụ để tìm kiếm kim loại quý hiếm. → Sai, đây là điều công ty có kế hoạch thực hiện chứ chưa thực hiện. D. Nó được hậu thuẫn bởi một số người làm việc cho Google. → Đúng"
             },
             {
               "id": 3,
@@ -804,7 +826,18 @@ const VSTEP_TESTS_DATA = {
                 "one spacecraft",
                 "one reason"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'one' trong đoạn 3đề cập đến điều gì?",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "một tiểu hành tinh",
+                "một kim loại",
+                "một tàu vũ trụ",
+                "một lý do"
+              ],
+              "evidence": "Another company called Planetary Resources - which is backed by billionaires from Google - plans to use robotic spacecraft to mine asteroids for precious metals. One that the company hopes to find is platinum, a metal so rare on Earth that an ounce (about 28 grams) costs $1,600.",
+              "evidenceVi": "Một công ty khác có tên Planetary Resources - được các ty phú từ Google hậu thuẫn - có kế hoạch sử dụng tàu vũ trụ robot để khai thác các tiểu hành tinh để lấy các kim loại quý. Một thứ mà công ty hy vọng sẽ tìm thấy là bạch kim, một kim loại rất hiếm trên Trái đất đến mức một ounce (khoảng 28 gram) có giá 1.600 đô la.",
+              "explanation": "3 What does 'one' in paragraph 3 refer to? (Từ 'one' trong đoạn 3đề cập đến điều gì?) Another company called Planetary Resources - which is backed by billionaires from Google - plans to use robotic spacecraft to mine asteroids for precious metals. One that the company hopes to find is platinum, a metal so rare on Earth that an ounce (about 28 grams) costs $1,600. Một công ty khác có tên Planetary Resources - được các ty phú từ Google hậu thuẫn - có kế hoạch sử dụng tàu vũ trụ robot để khai thác các tiểu hành tinh để lấy các kim loại quý. Một thứ mà công ty hy vọng sẽ tìm thấy là bạch kim, một kim loại rất hiếm trên Trái đất đến mức một ounce (khoảng 28 gram) có giá 1.600 đô la. A. một tiểu hành tinh B. một kim loại C. một tàu vũ trụ D. một lý do"
             },
             {
               "id": 4,
@@ -815,7 +848,18 @@ const VSTEP_TESTS_DATA = {
                 "enthusiasm",
                 "capacity"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ 'energy' trong đoạn 3 có thể được thay thế bằng từ nào?",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "nhiên liệu",
+                "sự đầu tư",
+                "sự nhiệt tình",
+                "khả năng"
+              ],
+              "evidence": "The energy we see now - the economic motivation to go into space - we haven't seen that before.",
+              "evidenceVi": "Năng lượng mà chúng ta thấy bây giờ - chính là động lực kinh tế để đi vào không gian - chúng ta chưa từng thấy điều đó trước đây.",
+              "explanation": "What could the word 'energy' in paragraph 3 be replaced with? (Từ 'energy' trong đoạn 3 có thể được thay thế bằng từ nào?) The energy we see now - the economic motivation to go into space - we haven't seen that before. Năng lượng mà chúng ta thấy bây giờ - chính là động lực kinh tế để đi vào không gian - chúng ta chưa từng thấy điều đó trước đây. A. nhiên liệu B. sự đầu tư C. sự nhiệt tình D. khả năng"
             },
             {
               "id": 5,
@@ -826,7 +870,18 @@ const VSTEP_TESTS_DATA = {
                 "Space mining is not available at present.",
                 "The government has invested a lot of money into space mining."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Điều gì là đúng về khai thác không gian?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Tàu vũ trụ chở người đi khai thác kim loại quý.",
+                "Rô-bốt xác định vị trí và khai thác các tiểu hành tinh ở cách xa hàng triệu kilomet.",
+                "Khai thác không gian hiện nay không có sẵn.",
+                "Chính phủ đã đầu tư rất nhiều tiền vào việc khai thác không gian."
+              ],
+              "evidence": "They are investing millions into research, hoping to create tools that will make space mining possible. [Paragraph 3]",
+              "evidenceVi": "Họ đang đầu tư hàng triệu USD vào việc nghiên cứu, với hy vọng tạo ra các công cụ giúp việc khai thác không gian khả thi. [Đoạn 3]",
+              "explanation": "What is true about space mining? (Điều gì là đúng về khai thác không gian?) They are investing millions into research, hoping to create tools that will make space mining possible. [Paragraph 3] Họ đang đầu tư hàng triệu USD vào việc nghiên cứu, với hy vọng tạo ra các công cụ giúp việc khai thác không gian khả thi. [Đoạn 3] A. Tàu vũ trụ chở người đi khai thác kim loại quý. B. Rô-bốt xác định vị trí và khai thác các tiểu hành tinh ở cách xa hàng triệu kilomet. C. Khai thác không gian hiện nay không có sẵn. D. Chính phủ đã đầu tư rất nhiều tiền vào việc khai thác không gian."
             },
             {
               "id": 6,
@@ -837,7 +892,18 @@ const VSTEP_TESTS_DATA = {
                 "The development of space travel has been slow due to economic reasons.",
                 "The search for knowledge is what should drive space exploration rather than"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Y chính của đoạn 4 là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "Việc kiếm tiền luôn thúc đẩy sự khám phá, và việc khám phá không gian cũng giống như vậy.",
+                "Sẽ cần nhiều nguồn lực hơn nữa để thuyết phục mọi người du hành vào vũ trụ.",
+                "Sự phát triển của du hành vũ trụ bị chậm lại do các nguyên nhân kinh tế.",
+                "Việc tìm kiếm trí thức nên là thứ thúc đẩy việc khám phá không gian hơn là kinh tế."
+              ],
+              "evidence": "For centuries, economics has driven exploration... If you want people to explore space, he says, create an economic incentive.",
+              "evidenceVi": "Trong nhiều thế ký, kinh tế học đã thúc đầy sự khám phá ... Ông ấy nói rằng nếu bạn muốn mọi người khám phá không gian, hãy tạo ra một động lực kinh tế.",
+              "explanation": "6 What is the main idea of paragraph 42 (Y chính của đoạn 4 là gì?) For centuries, economics has driven exploration... If you want people to explore space, he says, create an economic incentive. Trong nhiều thế ký, kinh tế học đã thúc đầy sự khám phá ... Ông ấy nói rằng nếu bạn muốn mọi người khám phá không gian, hãy tạo ra một động lực kinh tế. A. Việc kiếm tiền luôn thúc đẩy sự khám phá, và việc khám phá không gian cũng giống như vậy. B. Sẽ cần nhiều nguồn lực hơn nữa để thuyết phục mọi người du hành vào vũ trụ. C. Sự phát triển của du hành vũ trụ bị chậm lại do các nguyên nhân kinh tế. D. Việc tìm kiếm trí thức nên là thứ thúc đẩy việc khám phá không gian hơn là kinh tế."
             },
             {
               "id": 7,
@@ -848,7 +914,18 @@ const VSTEP_TESTS_DATA = {
                 "partner with Planetary Resources to mine asteroids for platinum",
                 "develop a reusable rocket that can take supplies to the ISS"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "SpaceX muốn làm gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "xây dựng một trạm vũ trụ có thể thay thế ISS",
+                "nhận được sự chấp thuận của chính phủ để vận chuyển các phi hành gia lên ISS",
+                "hợp tác với Planetary Resources để khai thác các tiểu hành tinh để lấy bạch kim",
+                "phát triển một tên lửa tái sử dụng có thể tiếp tế cho ISS"
+              ],
+              "evidence": "SpaceX, as mentioned earlier, is developing a new rocket that can transport supplies to the ISS. [Paragraph 5]",
+              "evidenceVi": "SpaceX, như đã đề cập trước đó, đang phát triển một tên lửa mới có thể vận chuyển vật tư lên ISS. [Đoạn 5]",
+              "explanation": "What does SpaceX want to do? (SpaceX muốn làm gì?) SpaceX, as mentioned earlier, is developing a new rocket that can transport supplies to the ISS. [Paragraph 5] SpaceX, như đã đề cập trước đó, đang phát triển một tên lửa mới có thể vận chuyển vật tư lên ISS. [Đoạn 5] A. xây dựng một trạm vũ trụ có thể thay thế ISS B. nhận được sự chấp thuận của chính phủ để vận chuyển các phi hành gia lên ISS C. hợp tác với Planetary Resources để khai thác các tiểu hành tinh để lấy bạch kim D. phát triển một tên lửa tái sử dụng có thể tiếp tế cho ISS"
             },
             {
               "id": 8,
@@ -859,7 +936,18 @@ const VSTEP_TESTS_DATA = {
                 "Its transportation cost is 20 percent of the government's shuttle.",
                 "It will be used for space mining."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Người ta nói gì về tên lửa mới của SpaceX?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó có thể chở số lượng người giống như máy bay.",
+                "Nó có thể chở số lượng hàng hóa tương đương với tàu con thoi của chính phủ.",
+                "Chi phí vận chuyển của nó là 20% so với tàu con thoi của chính phủ.",
+                "Nó sẽ được sử dụng để khai thác không gian."
+              ],
+              "evidence": "It will be capable of carrying twice the cargo of the U.S. government's space shuttle, Musk says, for about one-fifth the price. [Paragraph 5]",
+              "evidenceVi": "Musk cho biết nó sẽ có khá năng chớ gấp đôi lượng hàng hóa của tàu con thoi của chính phủ Hoa Kỳ, với giá bằng khoảng 1/5. [Đoạn 5]",
+              "explanation": "8 What is said about the new rocket of SpaceX? (Người ta nói gì về tên lửa mới của SpaceX?) 254 It will be capable of carrying twice the cargo of the U.S. government's space shuttle, Musk says, for about one-fifth the price. [Paragraph 5] Musk cho biết nó sẽ có khá năng chớ gấp đôi lượng hàng hóa của tàu con thoi của chính phủ Hoa Kỳ, với giá bằng khoảng 1/5. [Đoạn 5] A. Nó có thể chở số lượng người giống như máy bay. B. Nó có thể chở số lượng hàng hóa tương đương với tàu con thoi của chính phủ. C. Chi phí vận chuyển của nó là 20% so với tàu con thoi của chính phủ. D. Nó sẽ được sử dụng để khai thác không gian."
             },
             {
               "id": 9,
@@ -870,7 +958,18 @@ const VSTEP_TESTS_DATA = {
                 "making a self-sustaining civilization on Mars",
                 "transporting supplies to the ISS"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ 'it trong đoạn 6 đề cập đến điều gì?",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "đưa một vài phi hành gia lên sao Hỏa",
+                "gửi một số tàu vũ trụ không người lái lên sao Hóa",
+                "tạo ra một nền văn minh tự duy trì trên sao Hỏa",
+                "vận chuyển vật tư lên ISS"
+              ],
+              "evidence": "He says. \"We have to take millions of people and lots of equipment to Mars to make it a self-sustaining civilization.\" It will be the hardest thing that humanity has ever done, but Musk thinks his company can do it and he's eager to see it happen.",
+              "evidenceVi": "Ông ấy nói rằng \"Chúng tôi phải đưa hàng triệu người và rất nhiều thiết bị lên sao Hóa để biến nó thành một nền văn minh tự duy trì.\" Đó sẽ là điều khó nhất mà nhân loại từng làm, nhưng Musk cho rằng công ty của ông ấy có thể làm được điều đó và ông ấy rất háo hức được chứng kiến điều đó xảy ra.",
+              "explanation": "What does 'it' in paragraph 6 refer to? (Từ 'it trong đoạn 6 đề cập đến điều gì?) He says. \"We have to take millions of people and lots of equipment to Mars to make it a self-sustaining civilization.\" It will be the hardest thing that humanity has ever done, but Musk thinks his company can do it and he's eager to see it happen. Ông ấy nói rằng \"Chúng tôi phải đưa hàng triệu người và rất nhiều thiết bị lên sao Hóa để biến nó thành một nền văn minh tự duy trì.\" Đó sẽ là điều khó nhất mà nhân loại từng làm, nhưng Musk cho rằng công ty của ông ấy có thể làm được điều đó và ông ấy rất háo hức được chứng kiến điều đó xảy ra. A. đưa một vài phi hành gia lên sao Hỏa B. gửi một số tàu vũ trụ không người lái lên sao Hóa C. tạo ra một nền văn minh tự duy trì trên sao Hỏa D. vận chuyển vật tư lên ISS"
             },
             {
               "id": 10,
@@ -881,11 +980,22 @@ const VSTEP_TESTS_DATA = {
                 "government",
                 "life"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Từ 'civilization' trong đoạn 6 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "xã hội",
+                "nhóm",
+                "chính phủ",
+                "cuộc sống"
+              ],
+              "evidence": "\"We have to take millions of people and lots of equipment to Mars to make it a self-sustaining civilization .\" It will be the hardest thing that humanity has ever done, but Musk thinks his company can do it and he's eager to see it happen.",
+              "evidenceVi": "Civilization có nghĩa là một nền văn minh.",
+              "explanation": "The word 'civilization' in paragraph 6 is closest in meaning to (Từ 'civilization' trong đoạn 6 gần nghĩa nhất với từ) Civilization có nghĩa là một nền văn minh. A. xã hội B. nhóm C. chính phủ D. cuộc sống"
             }
           ],
           "partId": 1,
-          "title": "Reading Passage 1"
+          "title": "Passage 1: The Commercial Space Exploration Era"
         },
         {
           "passage": "<p>&nbsp;&nbsp;&nbsp;&nbsp;Why do we spend so much of our time not doing the work we should be doing, or putting off minor tasks that have since piled up to create one enormous, insurmountable obstacle? Procrastinating, as putting things off like this is called, is in our genetic make-up; we avoid dull or difficult jobs, opting to browse the internet instead, until it's too late to do anything else.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;'We often put things off despite knowing that it will make life harder and more stressful,' says Dr Piers Steel, the author of a book on procrastination and an authority on the science of motivation. 'If these tasks were fun, we'd just do them now, but we put off what is difficult or unpleasant.' Such as the paperwork that needs doing before leaving the office or cleaning the bits of your home that people can't see.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;However, getting on and doing things bring people many benefits. </p><p><em>The fact is, the less people procrastinate, the better relationships they have, and the healthier they are.</em> This is obvious when you look at the couples who don't argue about whether anyone has cleaned the kitchen yet, then they can have more time to do physical exercise together, thus helping them keep fit and becoming closer. Some others, on the other hand, have endlessly rescheduling in their own heads and feel the chores piling up around them daily.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;'We've evolved to respond to the moment, and not to set our sights too far in an uncertain world,' Dr Steel adds. 'We are not set up to appreciate long-term rewards, whether it's the benefit of a four-year degree, doing exercise or dieting. You feel the cost now and the reward comes much later. But humans value the short term.' Procrastination is often associated with unhappiness, so now is the time to unlearn your time-wasting techniques and work-avoidance tactics. 'You have two decision-making systems in your brain,' Dr Steel says, 'the limbic, which is responsible for the short term, and the prefrontal cortex, which deals with the future - it's responsible for civilisation. We bounce between long-term goals and short-term <strong>temptations</strong>, so we need goals that will translate our plans for the limbic system.'</p><p>&nbsp;&nbsp;&nbsp;&nbsp;For example, take students writing dissertations; they set themselves targets and word counts per day. <strong>These</strong> are thus turned from seemingly endless tasks into something concrete with easily measured progress. Dr Steel recommends such techniques, or '<strong>pre-commitments</strong>', adding that engaging yourself and others a month or so before the 'deadline' makes it more likely a task will be completed.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;Overcoming procrastination ultimately comes down to planning, which, if you're not careful, becomes procrastination in itself. But it's worth making sure you have everything in place to change your strategies for the better - a separate computer log-on screen for work and for play, the former with a plain background, fewer applications and limited internet access. If you wish to check your personal emails, make sure they're a log-out, rather than a click, away and remember every time you disengage, that it takes 15 minutes fully to re-immerse yourself in the task at hand.</p>",
@@ -899,7 +1009,18 @@ const VSTEP_TESTS_DATA = {
                 "It is caused by the technology in people's lives.",
                 "It is more common when people have small jobs to do."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Điều gì là đúng về sự trì hoãn?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó là một cái gì đó mọi người sử dụng như một cái cớ.",
+                "Nó là điều mà nhiều người không thể không làm.",
+                "Nó được gây ra do công nghệ trong cuộc sống của con người.",
+                "Nó phổ biến hơn khi mọi người làm những công việc nhỏ."
+              ],
+              "evidence": "Procrastinating, as putting things off like this is called, is in our genetic make-up; we avoid dull or difficult jobs, opting to browse the internet instead, until it's too late to do anything else. [Paragraph 1]",
+              "evidenceVi": "Sự trì hoãn (sự chần chừ), được hiểu là hoãn làm mọi thứ, là thứ nằm trong gen của chúng ta; chúng ta tránh những công việc buồn tẻ hoặc khó khăn, thay vào đó chọn lướt Internet, cho đến khi quá muộn để làm bất cứ điều gì khác. [Đoạn 1]",
+              "explanation": "PASSAGE 2 11 What is true about procrastinating? (Điều gì là đúng về sự trì hoãn?) Procrastinating, as putting things off like this is called, is in our genetic make-up; we avoid dull or difficult jobs, opting to browse the internet instead, until it's too late to do anything else. [Paragraph 1] Sự trì hoãn (sự chần chừ), được hiểu là hoãn làm mọi thứ, là thứ nằm trong gen của chúng ta; chúng ta tránh những công việc buồn tẻ hoặc khó khăn, thay vào đó chọn lướt Internet, cho đến khi quá muộn để làm bất cứ điều gì khác. [Đoạn 1] A. Nó là một cái gì đó mọi người sử dụng như một cái cớ. B. Nó là điều mà nhiều người không thể không làm. C. Nó được gây ra do công nghệ trong cuộc sống của con người. D. Nó phổ biến hơn khi mọi người làm những công việc nhỏ."
             },
             {
               "id": 12,
@@ -910,7 +1031,18 @@ const VSTEP_TESTS_DATA = {
                 "to compare it with housework",
                 "to talk about a subject of the book by Dr Piers Steel."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tại sao tác giả đề cập đến công việc giấy tờ ở đoạn 2?",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "để đưa ra một ví dụ về một cái gì đó mà mọi người thường trì hoãn",
+                "để chỉ ra một công việc mà mọi người cảm thấy thích thú khi làm",
+                "để so sánh nó với việc nhà",
+                "để nói về một chủ đề của cuốn sách của Tiến sĩ Piers Steel"
+              ],
+              "evidence": "'If these tasks were fun, we'd just do them now, but we put off what is difficult or unpleasant.' Such as the paperwork that needs doing before leaving the office or cleaning the bits of your home that people can't see.",
+              "evidenceVi": "'Nếu những nhiệm vụ này là thú vị, chúng ta sẽ chỉ làm chúng ngay, nhưng chúng ta trì hoãn những gì khó khăn hoặc gây khó chịu.' Chẳng hạn như các công việc giấy tờ cần làm trước khi rời văn phòng hoặc dọn dẹp những thứ trong nhà mà mọi người không thể nhìn thấy.",
+              "explanation": "° 12 Why does the author mention the paperwork in paragraph 2? (Tại sao tác giả đề cập đến công việc giấy tờ ở đoạn 2?) 'If these tasks were fun, we'd just do them now, but we put off what is difficult or unpleasant.' Such as the paperwork that needs doing before leaving the office or cleaning the bits of your home that people can't see. 'Nếu những nhiệm vụ này là thú vị, chúng ta sẽ chỉ làm chúng ngay, nhưng chúng ta trì hoãn những gì khó khăn hoặc gây khó chịu.' Chẳng hạn như các công việc giấy tờ cần làm trước khi rời văn phòng hoặc dọn dẹp những thứ trong nhà mà mọi người không thể nhìn thấy. A. để đưa ra một ví dụ về một cái gì đó mà mọi người thường trì hoãn B. để chỉ ra một công việc mà mọi người cảm thấy thích thú khi làm C. để so sánh nó với việc nhà D. để nói về một chủ đề của cuốn sách của Tiến sĩ Piers Steel"
             },
             {
               "id": 13,
@@ -921,7 +1053,18 @@ const VSTEP_TESTS_DATA = {
                 "Relationships can be badly affected when people put things off.",
                 "The less people procrastinate, the more relationships they have and the stronger they become."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 3?",
+              "questionType": "DẠNG 05: CÂU HỎI DIỄN GIẢI CÂU (Paraphrasing)",
+              "optionsVi": [
+                "Mọi người có thể cải thiện các mối quan hệ và sức khỏe của mình khi họ không trì hoãn.",
+                "Mọi người càng trì hoãn thì họ càng có nhiều mối quan hệ hơn.",
+                "Các mối quan hệ có thể bị ảnh hưởng xấu khi mọi người trì hoãn nhiều thứ.",
+                "Người nào càng ít trì hoãn thì mối quan hệ của họ càng nhiều và bền chặt hơn."
+              ],
+              "evidence": "The fact is, the less people procrastinate, the better relationships they have, and the healthier they are.",
+              "evidenceVi": "Thực tế là những người càng ít trì hoãn thì họ càng có nhiều mối quan hệ tốt hơn và họ càng khỏe mạnh.",
+              "explanation": "13 What best paraphrases the following sentence in paragraph 3? (Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 3?) 250 The fact is, the less people procrastinate, the better relationships they have, and the healthier they are. Thực tế là những người càng ít trì hoãn thì họ càng có nhiều mối quan hệ tốt hơn và họ càng khỏe mạnh. A. Mọi người có thể cải thiện các mối quan hệ và sức khỏe của mình khi họ không trì hoãn. B. Mọi người càng trì hoãn thì họ càng có nhiều mối quan hệ hơn. C. Các mối quan hệ có thể bị ảnh hưởng xấu khi mọi người trì hoãn nhiều thứ. D. Người nào càng ít trì hoãn thì mối quan hệ của họ càng nhiều và bền chặt hơn."
             },
             {
               "id": 14,
@@ -932,7 +1075,18 @@ const VSTEP_TESTS_DATA = {
                 "attempt to overcome their natural tendencies.",
                 "take the advice of others in the same situation."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Theo đoạn 4, những người hay trì hoãn phải làm gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "tìm hiểu thêm về cách họ đưa ra quyết định.",
+                "nhận thức được rằng vấn đề của họ là tương đối nhỏ.",
+                "nỗ lực vượt qua khuynh hướng tự nhiên của họ.",
+                "nghe theo lời khuyên của những người khác cùng cảnh ngộ."
+              ],
+              "evidence": "We are not set up to appreciate long-term rewards, whether it's the benefit of a four-year degree, doing exercise or dieting. You feel the cost now and the reward comes much later. But humans value the short term. Procrastination is often associated with unhappiness, so now is the time to unlearn your time-wasting techniques and work-avoidance tactics.",
+              "evidenceVi": "'Chúng ta không được thiết lập để đánh giá cao những phần thưởng dài hạn, cho dù đó là lợi ích của bằng cấp đạt được trong 4 năm, việc tập thể dục hay việc ăn kiêng. Bạn cảm thấy cái giá phải trả ngay bây giờ và phần thường sẽ đến muộn hơn nhiều. Thế nhưng con người coi trọng những mục tiêu ngắn hạn. ' Sự trì hoãn thường đi kèm với sự không hạnh phúc, vì vậy bây giờ là lúc bạn từ bỏ những công việc gây lãng phí thời gian và những cách làng tránh công việc.",
+              "explanation": "According to paragraph 4, what should people who procrastinate do? (Theo đoạn 4, những người hay trì hoãn phải làm gì?) We are not set up to appreciate long-term rewards, whether it's the benefit of a four-year degree, doing exercise or dieting. You feel the cost now and the reward comes much later. But humans value the short term. Procrastination is often associated with unhappiness, so now is the time to unlearn your time-wasting techniques and work-avoidance tactics. 'Chúng ta không được thiết lập để đánh giá cao những phần thưởng dài hạn, cho dù đó là lợi ích của bằng cấp đạt được trong 4 năm, việc tập thể dục hay việc ăn kiêng. Bạn cảm thấy cái giá phải trả ngay bây giờ và phần thường sẽ đến muộn hơn nhiều. Thế nhưng con người coi trọng những mục tiêu ngắn hạn. ' Sự trì hoãn thường đi kèm với sự không hạnh phúc, vì vậy bây giờ là lúc bạn từ bỏ những công việc gây lãng phí thời gian và những cách làng tránh công việc. A. tìm hiểu thêm về cách họ đưa ra quyết định. B. nhận thức được rằng vấn đề của họ là tương đối nhỏ. C. nỗ lực vượt qua khuynh hướng tự nhiên của họ. D. nghe theo lời khuyên của những người khác cùng cảnh ngộ."
             },
             {
               "id": 15,
@@ -943,7 +1097,18 @@ const VSTEP_TESTS_DATA = {
                 "wishes",
                 "values"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ 'temptations' trong đoạn 4 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "mục tiêu SERGESH CENTER",
+                "mục tiêu",
+                "sự mong muốn",
+                "giá trị"
+              ],
+              "evidence": "We bounce between long-term goals and short-term temptations , so we need goals that will translate our plans for the limbic system.'",
+              "evidenceVi": "Temptation có nghĩa là sự cám dỗ",
+              "explanation": "15 The word 'temptations' in paragraph 4 is closest in meaning to (Từ 'temptations' trong đoạn 4 gần nghĩa nhất với từ) Temptation có nghĩa là sự cám dỗ A. mục tiêu SERGESH CENTER B. mục tiêu C. sự mong muốn D. giá trị"
             },
             {
               "id": 16,
@@ -954,7 +1119,18 @@ const VSTEP_TESTS_DATA = {
                 "targets",
                 "word counts"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'these' trong đoạn 5 đề cập đến điều gì?",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "học sinh",
+                "luận văn",
+                "mục tiêu",
+                "số lượng từ"
+              ],
+              "evidence": "For example, take students writing dissertations; they set themselves targets and word counts per day. These are thus turned from seemingly endless tasks into something concrete with easily measured progress.",
+              "evidenceVi": "Ví dụ, yêu cầu học sinh viết luận văn; họ tự đặt mục tiêu và số lượng từ mỗi ngày. Do đó, những bài luận văn này từ những nhiệm vụ dường như vô tận trở thành một thứ gì đó cụ thể với tiến độ dễ đo lường.",
+              "explanation": "16 What does the word 'these' in paragraph 5 refers to? (Từ 'these' trong đoạn 5 đề cập đến điều gì?) For example, take students writing dissertations; they set themselves targets and word counts per day. These are thus turned from seemingly endless tasks into something concrete with easily measured progress. Ví dụ, yêu cầu học sinh viết luận văn; họ tự đặt mục tiêu và số lượng từ mỗi ngày. Do đó, những bài luận văn này từ những nhiệm vụ dường như vô tận trở thành một thứ gì đó cụ thể với tiến độ dễ đo lường. A. học sinh B. luận văn C. mục tiêu D. số lượng từ"
             },
             {
               "id": 17,
@@ -965,7 +1141,18 @@ const VSTEP_TESTS_DATA = {
                 "They allow people to achieve their aims sooner.",
                 "They make challenges feel more manageable."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Tại sao Dr Steel khuyến nghị thực hiện \"cam kết trước ?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Chúng là một sự thay thế cho những mục tiêu không thể.",
+                "Chúng là một cách hiệu quả để gây ấn tượng với người khác.",
+                "Chúng cho phép mọi người đạt được mục tiêu của họ sớm hơn.",
+                "Chúng làm cho các thử thách dường như dễ kiểm soát hơn."
+              ],
+              "evidence": "Dr Steel recommends such techniques, or 'pre-commitments', adding that engaging yourself and others a month or so before the 'deadline' makes it more likely a task will be completed. [Paragraph 5]",
+              "evidenceVi": "Tiến sĩ Steel khuyến nghị những kỳ thuật như vậy, hay còn gọi là 'cam kết trước', thêm răng việc cam kết với bản thân và những người khác một tháng hoặc lâu hơn trước thời hạn cuối cùng' sẽ khiến nhiệm vụ có nhiều khả năng được hoàn thành hơn. [Đoạn 5]",
+              "explanation": "7 Why does Dr Steel recommend making 'pre-commitments? (Tại sao Dr Steel khuyến nghị thực hiện \"cam kết trước ?) Dr Steel recommends such techniques, or 'pre-commitments', adding that engaging yourself and others a month or so before the 'deadline' makes it more likely a task will be completed. [Paragraph 5] Tiến sĩ Steel khuyến nghị những kỳ thuật như vậy, hay còn gọi là 'cam kết trước', thêm răng việc cam kết với bản thân và những người khác một tháng hoặc lâu hơn trước thời hạn cuối cùng' sẽ khiến nhiệm vụ có nhiều khả năng được hoàn thành hơn. [Đoạn 5] A. Chúng là một sự thay thế cho những mục tiêu không thể. B. Chúng là một cách hiệu quả để gây ấn tượng với người khác. C. Chúng cho phép mọi người đạt được mục tiêu của họ sớm hơn. D. Chúng làm cho các thử thách dường như dễ kiểm soát hơn."
             },
             {
               "id": 18,
@@ -976,7 +1163,18 @@ const VSTEP_TESTS_DATA = {
                 "advises the reader to deal with non-work tasks quickly",
                 "encourages the reader to use breaks effectively"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Tác giá làm gì trong đoạn 6?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "nhắc nhở người đọc dành thời gian để tập trung đúng vào một nhiệm vụ",
+                "cảnh báo người đọc không nên dành quá nhiều thời gian lập kế hoạch",
+                "khuyên người đọc nên nhanh chóng giải quyết các công việc không liên quan",
+                "khuyến khích người đọc nghỉ ngơi một cách hiệu quả"
+              ],
+              "evidence": "Overcoming procrastination ultimately comes down to planning, which, if you're not careful, becomes procrastination in itself.",
+              "evidenceVi": "Cuối cùng cách vượt qua sự trì hoãn đó là lập kế hoạch, mà nếu bạn không cần thận, bản thân việc lập kế hoạch sẽ trở thành sự trì hoãn.",
+              "explanation": "258 What does the author do in paragraph 6? (Tác giá làm gì trong đoạn 6?) Overcoming procrastination ultimately comes down to planning, which, if you're not careful, becomes procrastination in itself. Cuối cùng cách vượt qua sự trì hoãn đó là lập kế hoạch, mà nếu bạn không cần thận, bản thân việc lập kế hoạch sẽ trở thành sự trì hoãn. A. nhắc nhở người đọc dành thời gian để tập trung đúng vào một nhiệm vụ B. cảnh báo người đọc không nên dành quá nhiều thời gian lập kế hoạch C. khuyên người đọc nên nhanh chóng giải quyết các công việc không liên quan D. khuyến khích người đọc nghỉ ngơi một cách hiệu quả"
             },
             {
               "id": 19,
@@ -987,7 +1185,18 @@ const VSTEP_TESTS_DATA = {
                 "People should stay focused on important tasks only.",
                 "People should get on with things however difficult they are."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Tác giá có thể đồng ý với ý kiến nào sau đây?",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "Các thành viên trong gia đình hoặc bạn bè có thể giúp tránh sự trì hoãn. → Không được đề cập trong đoạn văn",
+                "Mọi người nên làm những công việc nhỏ trước khi làm những công việc đầy thử thách. → Không được đề cập trong đoạn văn",
+                "Mọi người chỉ nên tập trung vào những nhiệm vụ quan trọng. → Không được đề cập trong đoạn văn",
+                "Mọi người nên tiếp tục với những nhiệm vụ dù chúng khó khăn đến đâu. → Suy ra được từ đoạn văn"
+              ],
+              "evidence": "'We often put things off despite knowing that it will make life harder and more stressful,' says Dr Piers Steel, the author of a book on procrastination and an authority on the science of motivation. 'If these tasks were fun, we'd just do them now, but we put off what is difficult or unpleasant.' [Paragraph 2] ... However, getting on and doing things bring people many benefits. [Paragraph 3]",
+              "evidenceVi": "\"Chúng ta thường trì hoãn mọi thứ mặc dù biết rằng điều đó sẽ khiến cuộc sống trở nên khó khăn và căng thẳng hơn\", Tiến sĩ Piers Steel, tác giả của một cuốn sách về sự trì hoãn và chuyên về nghiên cứu sự động lực cho biết. \"Nếu những nhiệm vụ này là thú vị, chúng ta sẽ làm chúng ngay, thế nhưng chúng ta bỏ qua những gì khó khăn hoặc gây khó chịu. \" [Đoạn 2] Tuy nhiên, việc tiếp tục và bắt tay vào làm mọi thứ và mang lại cho con người nhiều lợi ích. [Đoạn 3]",
+              "explanation": "o 19 Which of the following idea will the author probably agree with? (Tác giá có thể đồng ý với ý kiến nào sau đây?) 'We often put things off despite knowing that it will make life harder and more stressful,' says Dr Piers Steel, the author of a book on procrastination and an authority on the science of motivation. 'If these tasks were fun, we'd just do them now, but we put off what is difficult or unpleasant.' [Paragraph 2] \"Chúng ta thường trì hoãn mọi thứ mặc dù biết rằng điều đó sẽ khiến cuộc sống trở nên khó khăn và căng thẳng hơn\", Tiến sĩ Piers Steel, tác giả của một cuốn sách về sự trì hoãn và chuyên về nghiên cứu sự động lực cho biết. \"Nếu những nhiệm vụ này là thú vị, chúng ta sẽ làm chúng ngay, thế nhưng chúng ta bỏ qua những gì khó khăn hoặc gây khó chịu. \" [Đoạn 2] However, getting on and doing things bring people many benefits. [Paragraph 3] Tuy nhiên, việc tiếp tục và bắt tay vào làm mọi thứ và mang lại cho con người nhiều lợi ích. [Đoạn 3] A. Các thành viên trong gia đình hoặc bạn bè có thể giúp tránh sự trì hoãn. → Không được đề cập trong đoạn văn B. Mọi người nên làm những công việc nhỏ trước khi làm những công việc đầy thử thách. → Không được đề cập trong đoạn văn C. Mọi người chỉ nên tập trung vào những nhiệm vụ quan trọng. → Không được đề cập trong đoạn văn D. Mọi người nên tiếp tục với những nhiệm vụ dù chúng khó khăn đến đâu. → Suy ra được từ đoạn văn"
             },
             {
               "id": 20,
@@ -998,11 +1207,22 @@ const VSTEP_TESTS_DATA = {
                 "effects of procrastination",
                 "causes, effects and solutions of procrastination"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "nguyên nhân của sự trì hoàn",
+                "lợi ích của việc không trì hoàn",
+                "ảnh hưởng của sự trì hoăn",
+                "nguyên nhân, ảnh hưởng và giải pháp của sự trì hoãn"
+              ],
+              "evidence": "Procrastinating, as putting things off like this is called, is in our genetic make-up; we avoid dull or difficult jobs. [Paragraph 1] ... Procrastination is often associated with unhappiness, so now is the time to unlearn your time-wasting techniques and work-avoidance tactics. [Paragraph 4] ... Overcoming procrastination ultimately comes down to planning, which, if you're not careful, becomes procrastination in itself. [Paragraph 6]",
+              "evidenceVi": "Sự trì hoãn (sự chần chừ), được hiểu là hoãn làm mọi thứ, là thứ ở trong gen của chúng ta; chúng ta tránh làm những công việc buồn tẻ hoặc khó khăn. [Đoạn 1] Sự trì hoãn thường đi kèm với sự không hạnh phúc, vì vậy bây giờ là lúc bạn từ bỏ những kỹ thuật giết thời gian và chiến thuật tránh công việc. [Đoạn 4] Cuối cùng cách vượt qua sự trì hoãn đó là lập kế hoạch, nếu bạn không cần thận, bản thân nó sẽ trở thành sự trì hoãn. [Đoạn 6]",
+              "explanation": "What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) Procrastinating, as putting things off like this is called, is in our genetic make-up; we avoid dull or difficult jobs. [Paragraph 1] Sự trì hoãn (sự chần chừ), được hiểu là hoãn làm mọi thứ, là thứ ở trong gen của chúng ta; chúng ta tránh làm những công việc buồn tẻ hoặc khó khăn. [Đoạn 1] Procrastination is often associated with unhappiness, so now is the time to unlearn your time-wasting techniques and work-avoidance tactics. [Paragraph 4] Sự trì hoãn thường đi kèm với sự không hạnh phúc, vì vậy bây giờ là lúc bạn từ bỏ những kỹ thuật giết thời gian và chiến thuật tránh công việc. [Đoạn 4] Overcoming procrastination ultimately comes down to planning, which, if you're not careful, becomes procrastination in itself. [Paragraph 6] Cuối cùng cách vượt qua sự trì hoãn đó là lập kế hoạch, nếu bạn không cần thận, bản thân nó sẽ trở thành sự trì hoãn. [Đoạn 6] A. nguyên nhân của sự trì hoàn B. lợi ích của việc không trì hoàn C. ảnh hưởng của sự trì hoăn D. nguyên nhân, ảnh hưởng và giải pháp của sự trì hoãn"
             }
           ],
           "partId": 2,
-          "title": "Reading Passage 2"
+          "title": "Passage 2: Procrastination & Working Memory"
         },
         {
           "passage": "<p>&nbsp;&nbsp;&nbsp;&nbsp;A few languages have only one class of nouns and treat all nouns the same way, but most languages have different classes of nouns. One common way to classify nouns is by gender. In Indo-European languages, genders typically include feminine, masculine, and neuter. Latin has all three of these, but in many of its modern descendants, such as Spanish and French, the neuter gender has all but disappeared. However, a few words in French, especially pronouns with no clear gender, such as <em>cela</em> (this), are considered neuter by some grammarians.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;English is one language that uses natural gender (also called logical gender). Gender depends on biology. Mother is feminine, father is masculine, and chair is neuter. There are, however, a few oddities. Ships are sometimes referred to as she, and so are nations. Animals can be neuter or follow natural gender.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;Other languages use grammatical gender. Languages that have only two genders, such as Arabic, Spanish, French, and Urdu, all use grammatical gender. So do some languages, such as German, Russian, and Greek, which have masculine, feminine, and neuter nouns.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;Sometimes grammatical gender is logical, especially for nouns that refer to people. In Spanish, for example, <em>hijo</em> (son) is masculine and <em>hija</em> (daughter) is feminine. However, while the assignment of gender to certain nouns seems obvious to a native speaker of these languages, it seems <strong>arbitrary</strong> and confusing to non-native speakers. Why is <em>chaise</em> (chair) feminine in French but <em>banc</em> (bench) masculine? Why, in German, is Fels (rock) masculine, Fenster (window) neuter, and Tür (door) feminine? And noun gender varies by culture. In French, soleil (sun) is masculine, while lune (moon) is feminine. The reverse is true in German: Sonne (sun) is feminine, but Mond (moon) is masculine. In some languages, such as modern Greek, it is impossible to predict the gender of a noun by the form of the noun. Gender must simply be memorized. In other languages, it is possible, or at least it is sometimes possible. In Latin, most singular nouns that end in a are feminine, most singular nouns that end in us are masculine, and most nouns that end in um are neuter. There are, however, exceptions, such as agricola (farmer), which is masculine, and ulmus (elm tree), which is feminine. For some languages, there are complicated and often incomplete rules that relate form to gender. This is true in German. It may be useful to learn the rule that nouns that end in lein and chen (meaning young or small) are all neuter. The noun Mädchen (little girl) is, rather unexpectedly, neuter. However, is it worth learning that, of the 107 single-syllable nouns ending in a nasal sound plus another consonant, 70% are masculine? A student may end up learning more rules than nouns.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;Besides gender, there are many other classes of nouns. According to the linguist Carl Meinhof, the Bantu language family has a total of 22 noun classes. Tamil - spoken in Sri Lanka - divides nouns into rational versus non-rational. In Ojibwa (a Native American language), there is a distinction between animate and inanimate nouns. The names of all living things, as well as sacred things and things connected to the earth, belong to the animate class. Still, the assignment is somewhat <strong>arbitrary</strong>, as the word for raspberry is animate but the word for strawberry is inanimate.</p>",
@@ -1016,7 +1236,18 @@ const VSTEP_TESTS_DATA = {
                 "animate and inanimate nouns",
                 "rational and non-rational nouns."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "giống ngữ pháp của danh từ",
+                "phân loại danh từ",
+                "danh từ chỉ vật hữu tri và danh từ chỉ vật vô tri",
+                "danh từ chỉ người và danh từ chỉ vật"
+              ],
+              "evidence": "A few languages have only one class of nouns and treat all nouns the same way, but most languages have different classes of nouns. [Paragraph 1]",
+              "evidenceVi": "Đối chiếu nội dung toàn bài đọc với các phương án trên, phương án B (phân loại danh từ) là đáp án chính xác.",
+              "explanation": "PASSAGE 3 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) A few languages have only one class of nouns and treat all nouns the same way, but most languages have different classes of nouns. [Paragraph 1]. Một số ngôn ngữ chỉ có một lớp danh từ và sử dụng tất cả các danh từ theo cách giống nhau, nhưng hầu hết các ngôn ngữ đều có các lớp danh từ khác nhau. [Đoạn 2]. A. giống ngữ pháp của danh từ B. phân loại danh từ C. danh từ chỉ vật hữu tri và danh từ chỉ vật vô tri D. danh từ chỉ người và danh từ chỉ vật"
             },
             {
               "id": 22,
@@ -1027,7 +1258,18 @@ const VSTEP_TESTS_DATA = {
                 "It originates from the Latin language.",
                 "gender depends on biology."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Điều gì là đúng về ngôn ngữ Tây Ban Nha?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó chỉ có một lớp danh từ.",
+                "Giống trung tồn tại.",
+                "Nó có nguồn gốc từ ngôn ngữ Latinh.",
+                "Giới tính phụ thuộc vào sinh học."
+              ],
+              "evidence": "Latin has all three of these, but in many of its modern descendants, such as Spanish and French, the neuter gender has all but disappeared. [Paragraph 1]",
+              "evidenceVi": "Tiếng Latinh có tất cả ba điều này, thế nhưng trong nhiều ngôn ngữ hiện đại có nguồn gốc từ nó, chẳng hạn như tiếng Tây Ban Nha và tiếng Pháp, giống trung không tồn tại. [Đoạn 1]",
+              "explanation": "260 What is true about Spanish language? (Điều gì là đúng về ngôn ngữ Tây Ban Nha?) Latin has all three of these, but in many of its modern descendants, such as Spanish and French, the neuter gender has all but disappeared. [Paragraph 1] Tiếng Latinh có tất cả ba điều này, thế nhưng trong nhiều ngôn ngữ hiện đại có nguồn gốc từ nó, chẳng hạn như tiếng Tây Ban Nha và tiếng Pháp, giống trung không tồn tại. [Đoạn 1] A. Nó chỉ có một lớp danh từ. B. Giống trung tồn tại. C. Nó có nguồn gốc từ ngôn ngữ Latinh. D. Giới tính phụ thuộc vào sinh học."
             },
             {
               "id": 23,
@@ -1038,7 +1280,18 @@ const VSTEP_TESTS_DATA = {
                 "is neither masculine nor feminine",
                 "should not be considered neuter"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Theo các nhà ngữ pháp, từ tiếng Pháp 'cela'",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "có thể là giống cái hoặc giống đực",
+                "không thực sự là một đại từ",
+                "không là giống đực cũng không là giống cái",
+                "không nên được coi là lưỡng tính"
+              ],
+              "evidence": "However, a few words in French, especially pronouns with no clear gender, such as cela (this), are considered neuter by some grammarians. [Paragraph 1]",
+              "evidenceVi": "Tuy nhiên, một số từ trong tiếng Pháp, đặc biệt là các đại từ không chỉ giới tính rõ ràng, chẳng hạn như cela (this), được một số nhà ngữ pháp coi là lưỡng tính. [Đoạn 1]",
+              "explanation": "O 23 According to the grammarians, the French word cela (Theo các nhà ngữ pháp, từ tiếng Pháp 'cela') However, a few words in French, especially pronouns with no clear gender, such as cela (this), are considered neuter by some grammarians. [Paragraph 1] Tuy nhiên, một số từ trong tiếng Pháp, đặc biệt là các đại từ không chỉ giới tính rõ ràng, chẳng hạn như cela (this), được một số nhà ngữ pháp coi là lưỡng tính. [Đoạn 1] A. có thể là giống cái hoặc giống đực B. không thực sự là một đại từ C. không là giống đực cũng không là giống cái D. không nên được coi là lưỡng tính"
             },
             {
               "id": 24,
@@ -1049,7 +1302,18 @@ const VSTEP_TESTS_DATA = {
                 "they always follow natural gender",
                 "they show that natural gender is always logical"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Điều gì là đúng về những ngoại lệ trong đoạn 2?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "chúng là ngoại lệ đối với các quy tắc giới tính chung trong tiếng Anh",
+                "họ chứng minh rằng tiếng Anh tuân theo ngữ pháp về giống ngữ pháp",
+                "chúng là những danh từ không chỉ người nhưng lại có giống ngữ pháp",
+                "chúng chứng tỏ rằng giới tính tự nhiên luôn logic"
+              ],
+              "evidence": "Mother is feminine, father is masculine, and chair is neuter. There are, however, a few oddities. Ships are sometimes referred to as she, and so are nations. Animals can be neuter or follow natural gender. [Paragraph 1]",
+              "evidenceVi": "'Mẹ là danh từ giống cái, bố là danh từ giống đực và cái ghế là danh từ giống trung. Tuy nhiên, có một vài ngoại lệ. Tàu thuyền' đôi khi được đề cập như là 'cô ấy (giống cái), và các quốc gia cũng vậy. Động vật có thể lưỡng tính hoặc theo giới tính tự nhiên. [Đoạn 1]",
+              "explanation": "What is true about the oddities in paragraph 2? (Điều gì là đúng về những ngoại lệ trong đoạn 2?) Mother is feminine, father is masculine, and chair is neuter. There are, however, a few oddities. Ships are sometimes referred to as she, and so are nations. Animals can be neuter or follow natural gender. [Paragraph 1] 'Mẹ là danh từ giống cái, bố là danh từ giống đực và cái ghế là danh từ giống trung. Tuy nhiên, có một vài ngoại lệ. Tàu thuyền' đôi khi được đề cập như là 'cô ấy (giống cái), và các quốc gia cũng vậy. Động vật có thể lưỡng tính hoặc theo giới tính tự nhiên. [Đoạn 1] 261 A. chúng là ngoại lệ đối với các quy tắc giới tính chung trong tiếng Anh B. họ chứng minh rằng tiếng Anh tuân theo ngữ pháp về giống ngữ pháp D. chúng chứng tỏ rằng giới tính tự nhiên luôn logic"
             },
             {
               "id": 25,
@@ -1060,7 +1324,18 @@ const VSTEP_TESTS_DATA = {
                 "English",
                 "Russian"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Ngôn ngữ nào KHÔNG sử dụng giống ngữ pháp?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "tiếng Pháp → Được đề cập trong đoạn văn",
+                "tiếng Tây Ban Nha → Được đề cập trong đoạn văn",
+                "tiếng Anh → Không được đề cập trong đoạn văn",
+                "tiếng Nga → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "Other languages use grammatical gender. Languages that have only two genders, such as Arabic, Spanish, French, and Urdu, all use grammatical gender. So do some languages, such as German, Russian, and Greek, which have masculine, feminine, and neuter nouns. [Paragarph 3]",
+              "evidenceVi": "Các ngôn ngữ khác sử dụng giống ngữ pháp. Các ngôn ngữ chỉ có 2 giống, chẳng hạn như tiếng Á Rập, tiếng Tây Ban Nha, tiếng Pháp và tiếng Urdu, đều sử dụng giống ngữ pháp. Vì vậy, một số ngôn ngữ, chẳng hạn như tiếng Đức, tiếng Nga và tiếng Hy Lạp, có danh từ giống đực, danh từ giống cái và danh từ giống trung. [Đoạn 3]",
+              "explanation": "What language does NOT use grammatical gender? (Ngôn ngữ nào KHÔNG sử dụng giống ngữ pháp?) Other languages use grammatical gender. Languages that have only two genders, such as Arabic, Spanish, French, and Urdu, all use grammatical gender. So do some languages, such as German, Russian, and Greek, which have masculine, feminine, and neuter nouns. [Paragarph 3] Các ngôn ngữ khác sử dụng giống ngữ pháp. Các ngôn ngữ chỉ có 2 giống, chẳng hạn như tiếng Á Rập, tiếng Tây Ban Nha, tiếng Pháp và tiếng Urdu, đều sử dụng giống ngữ pháp. Vì vậy, một số ngôn ngữ, chẳng hạn như tiếng Đức, tiếng Nga và tiếng Hy Lạp, có danh từ giống đực, danh từ giống cái và danh từ giống trung. [Đoạn 3] A. tiếng Pháp → Được đề cập trong đoạn văn B. tiếng Tây Ban Nha → Được đề cập trong đoạn văn C. tiếng Anh → Không được đề cập trong đoạn văn D. tiếng Nga → Được đề cập trong đoạn văn"
             },
             {
               "id": 26,
@@ -1071,7 +1346,18 @@ const VSTEP_TESTS_DATA = {
                 "The only rule that students must know is the one about nouns that end in lein and chen.",
                 "Some of them are confusing and are probably not very useful."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều gì thể hiện rõ nhất quan điểm của tác giả về các quy tắc về giống của danh từ trong tiếng Đức?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Chúng quan trọng hơn đối với những người bản ngữ nói tiếng Đức hơn là đổi với những người không phải là người bản ngữ.",
+                "Học sinh học các quy tắc này quan trọng hơn là học danh từ.",
+                "Quy tắc duy nhất mà học sinh phải biết là quy tắc về danh từ kết thúc bằng lein và chen.",
+                "Một số trong số đó khó hiểu và có lẽ không hữu ích lắm."
+              ],
+              "evidence": "For some languages, there are complicated and often incomplete rules that relate form to gender. This is true in German... However, is it worth learning that, of the 107 single-syllable nouns ending in a nasal sound plus another consonant, 70% are masculine? [Paragraph 4]",
+              "evidenceVi": "Đối với một số ngôn ngữ, có những quy tắc phức tạp và thường không đầy đủ liên quan đến dạng từ và giống. Điều này đúng trong tiếng Đức... Tuy nhiên, có đáng để học điều này khi trong số 107 danh từ đơn âm tiết kết thúc bằng âm mũi cộng với một phụ âm khác thì có 70% danh từ giống đực? [Đoạn 4]",
+              "explanation": "What best expresses the author's opinion of rules about the gender of nouns in German? (Điều gì thể hiện rõ nhất quan điểm của tác giả về các quy tắc về giống của danh từ trong tiếng Đức?) For some languages, there are complicated and often incomplete rules that relate form to gender. This is true in German... However, is it worth learning that, of the 107 single-syllable nouns ending in a nasal sound plus another consonant, 70% are masculine? [Paragraph 4] Đối với một số ngôn ngữ, có những quy tắc phức tạp và thường không đầy đủ liên quan đến dạng từ và giống. Điều này đúng trong tiếng Đức... Tuy nhiên, có đáng để học điều này khi trong số 107 danh từ đơn âm tiết kết thúc bằng âm mũi cộng với một phụ âm khác thì có 70% danh từ giống đực? [Đoạn 4] 262 A. Chúng quan trọng hơn đối với những người bản ngữ nói tiếng Đức hơn là đổi với những người không phải là người bản ngữ. B. Học sinh học các quy tắc này quan trọng hơn là học danh từ. C. Quy tắc duy nhất mà học sinh phải biết là quy tắc về danh từ kết thúc bằng lein và chen. D. Một số trong số đó khó hiểu và có lẽ không hữu ích lắm."
             },
             {
               "id": 27,
@@ -1082,7 +1368,18 @@ const VSTEP_TESTS_DATA = {
                 "noun classes in the Bantu language family",
                 "gender in non-Western languages"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Y chính của đoạn 5 là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "các lớp danh từ khác ngoài giống",
+                "công việc của nhà ngôn ngữ học Carl Meinhof",
+                "các lớp danh từ trong ngữ hệ Bantu",
+                "giống trong các ngôn ngữ không phải phương Tây"
+              ],
+              "evidence": "Besides gender, there are many other classes of nouns.",
+              "evidenceVi": "Ngoài giống, còn có nhiều lớp danh từ khác.",
+              "explanation": "What is the main idea of paragraph 52 (Y chính của đoạn 5 là gì?) Besides gender, there are many other classes of nouns. Ngoài giống, còn có nhiều lớp danh từ khác. A. các lớp danh từ khác ngoài giống B. công việc của nhà ngôn ngữ học Carl Meinhof C. các lớp danh từ trong ngữ hệ Bantu D. giống trong các ngôn ngữ không phải phương Tây"
             },
             {
               "id": 28,
@@ -1093,7 +1390,18 @@ const VSTEP_TESTS_DATA = {
                 "sensible",
                 "rational"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'arbitrary' trong đoạn 5 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "hợp lý",
+                "không nhất quán",
+                "hợp lý",
+                "hợp lý"
+              ],
+              "evidence": "However, while the assignment of gender to certain nouns seems obvious to a native speaker of these languages, it seems arbitrary and confusing to non-native speakers.",
+              "evidenceVi": "Arbitrary có nghĩa là tùy ý/ không nhất quán",
+              "explanation": "O 28 The word 'arbitrary' in paragraph 5 is closest in meaning to (Từ 'arbitrary' trong đoạn 5 gần nghĩa nhất với từ) Arbitrary có nghĩa là tùy ý/ không nhất quán A. hợp lý B. không nhất quán C. hợp lý D. hợp lý"
             },
             {
               "id": 29,
@@ -1104,7 +1412,18 @@ const VSTEP_TESTS_DATA = {
                 "distinguishes between thinking and non-thinking",
                 "has a class for all nouns that don't fit into other classes"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Tác giá lấy tiếng Tamil như một ví dụ về ngôn ngữ",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "phân biệt giữa danh từ chỉ vật hữu tri và danh từ chỉ vật vô tri",
+                "có 22 lớp danh từ",
+                "phân biệt giữa danh từ chỉ cá thể có suy nghĩ và không có suy nghĩ",
+                "có một lớp cho tất cả các danh từ không phù hợp với các lớp khác"
+              ],
+              "evidence": "Tamil - spoken in Sri Lanka - divides nouns into rational versus non-rational. [Paragraph 5]",
+              "evidenceVi": "Tiếng Tamil - được nói ở Sri Lanka - chia danh từ thành danh từ chi người và danh từ chi vật. [Đoạn 5]",
+              "explanation": "The author gives Tamil as an example of a language that (Tác giá lấy tiếng Tamil như một ví dụ về ngôn ngữ) Tamil - spoken in Sri Lanka - divides nouns into rational versus non-rational. [Paragraph 5] Tiếng Tamil - được nói ở Sri Lanka - chia danh từ thành danh từ chi người và danh từ chi vật. [Đoạn 5] A. phân biệt giữa danh từ chỉ vật hữu tri và danh từ chỉ vật vô tri B. có 22 lớp danh từ C. phân biệt giữa danh từ chỉ cá thể có suy nghĩ và không có suy nghĩ D. có một lớp cho tất cả các danh từ không phù hợp với các lớp khác"
             },
             {
               "id": 30,
@@ -1115,11 +1434,22 @@ const VSTEP_TESTS_DATA = {
                 "By showing that two very similar items belong to different classes",
                 "By suggesting that raspberries and strawberries are connected to the earth"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Tác giá cho thấy việc phân chia lớp danh từ trong tiếng Ojibwa có phần không nhất quán như thế nào?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Bằng cách chi ra rằng những điều thiêng liêng được coi là hữu tri.",
+                "Bằng cách giải thích rằng hai loại quả thuộc cùng một lớp danh từ.",
+                "Bằng cách cho thấy rằng hai thứ rất giống nhau thuộc các lớp khác nhau.",
+                "Bằng cách gợi ý rằng quả mâm xôi và dâu tây có liên quan tới trái đất."
+              ],
+              "evidence": "Still, the assignment is somewhat arbitrary, as the word for raspberry is animate but the word for strawberry is inanimate. [Paragraph 5]",
+              "evidenceVi": "Tuy nhiên, việc phân loại có phần hơi không nhất quán, vì từ 'mâm xôi là danh từ chỉ vật hữu tri nhưng từ 'dâu tây' thì là danh từ chỉ vật vô tri. [Đoạn 5]",
+              "explanation": "How does the author show that noun class assignment in Ojibwa is somewhat arbitrary? (Tác giá cho thấy việc phân chia lớp danh từ trong tiếng Ojibwa có phần không nhất quán như thế nào?) Still, the assignment is somewhat arbitrary, as the word for raspberry is animate but the word for strawberry is inanimate. [Paragraph 5] Tuy nhiên, việc phân loại có phần hơi không nhất quán, vì từ 'mâm xôi là danh từ chỉ vật hữu tri nhưng từ 'dâu tây' thì là danh từ chỉ vật vô tri. [Đoạn 5] A. Bằng cách chi ra rằng những điều thiêng liêng được coi là hữu tri. B. Bằng cách giải thích rằng hai loại quả thuộc cùng một lớp danh từ. C. Bằng cách cho thấy rằng hai thứ rất giống nhau thuộc các lớp khác nhau. D. Bằng cách gợi ý rằng quả mâm xôi và dâu tây có liên quan tới trái đất."
             }
           ],
           "partId": 3,
-          "title": "Reading Passage 3"
+          "title": "Passage 3: Noun Classes & Grammatical Gender"
         },
         {
           "passage": "<p>&nbsp;&nbsp;&nbsp;&nbsp;Super-alloys are a group of metal alloys that have two or more characteristics. These include excellent resistance to stress, resistance to corrosion, and resistance to extreme temperatures. Because of these characteristics, super-alloys are commonly used in safety-critical parts where stress and high temperatures could cause failure.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;When exposed to the high temperatures found in engines, a regular metal alloy might creep - or expand - causing an engine failure. Super-alloys do not creep. One type of super-alloy is stainless steel. While many people believe that stainless steel is used to make cutlery, surgical tools, and buildings, most stainless steel is, in fact, used in safety-critical parts in engines and machines where the stainless steel's characteristics are essential to the safe operation of the machine.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;The majority of super-alloys are based on nickel, iron, or cobalt. Iron and cobalt super-alloys are quite common, but the most common super-alloys are those containing nickel. A staggering 60 percent of the nickel produced each year is used in making super-alloys.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;Nickel is extracted from ore by roasting at high temperatures. <strong>[A]</strong> This achieves up to a 75 percent purity level, which is enough for the many alloys creating stainless steel. <strong>[B]</strong> For more resistant alloys, however, the nickel must be <strong>refined</strong> further. <strong>[C]</strong> The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process, in which the nickel is treated with hydrogen sulfide (which removes any copper) and then a solvent that separates the nickel from any cobalt. <strong>[D]</strong> <strong>This procedure</strong> can achieve 99 percent purity, which is enough for most industrial applications, but is still not high-purity nickel.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;High-purity nickel is further <strong>refined</strong> using the Mond process achieving 99.99 percent purity to create high-purity nickel. Named after its creator, Ludwig Mond, this process involves treating the nickel with carbon monoxide to form a gas, and then heating the gas to a very high temperature. At high temperatures, the gas decomposes into its two parts, carbon monoxide and high-purity nickel.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;High-purity nickel is costly to produce. Only two companies worldwide produce high-purity nickel, and is extremely valuable because only a small portion of the nickel mined worldwide is ever <strong>refined</strong> to the required state of purity to be labeled high-purity nickel.</p>",
@@ -1133,7 +1463,18 @@ const VSTEP_TESTS_DATA = {
                 "Nickel extraction",
                 "Nickel mining"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "Hợp kim thông dụng dựa trên niken → Không phải nội dung chính của đoạn văn",
+                "Siêu hợp kim dựa trên niken → Không phải nội dung chính của đoạn văn",
+                "Chiết xuất niken → Không phải nội dung chính của đoạn văn",
+                "Khai thác niken → Là nội dung chính của đoạn văn"
+              ],
+              "evidence": "The majority of super-alloys are based on nickel, iron, or cobalt.",
+              "evidenceVi": "Đối chiếu nội dung toàn bài đọc với các phương án trên, phương án D (Khai thác niken → Là nội dung chính của đoạn văn) là đáp án chính xác.",
+              "explanation": "PASSAGE 4 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) A. Hợp kim thông dụng dựa trên niken → Không phải nội dung chính của đoạn văn B. Siêu hợp kim dựa trên niken → Không phải nội dung chính của đoạn văn C. Chiết xuất niken → Không phải nội dung chính của đoạn văn D. Khai thác niken → Là nội dung chính của đoạn văn"
             },
             {
               "id": 32,
@@ -1144,7 +1485,18 @@ const VSTEP_TESTS_DATA = {
                 "super-alloys contain cobalt instead of iron",
                 "stainless steel is a super-alloy with stress-resistant characteristics"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Điều gì có thể được suy ra từ đoạn 23",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "siêu hợp kim chống lại ứng suất và nhiệt độ khắc nghiệt tốt hơn các hợp kim thông thường",
+                "siêu hợp kim chứa sắt giống nhu thép không gỉ",
+                "siêu hợp kim chứa coban thay vì sắt",
+                "thép không gi là siêu hợp kim có đặc điểm chịu ứng suất"
+              ],
+              "evidence": "Super-alloys are a group of metal alloys that have two or more characteristics. These include excellent resistance to stress, resistance to corrosion, and resistance to extreme temperatures. [Paragraph 1]",
+              "evidenceVi": "Các hợp kim chứa tý lệ niken thấp hơn sẽ chống lại ứng suất và nhiệt độ khắc nghiệt kém hơn so với các hợp kim có tý lệ niken cao hơn. Các hợp kim có tý lệ niken cao hơn được gọi là siêu hợp kim ...",
+              "explanation": "What can be inferred from paragraph 2? (Điều gì có thể được suy ra từ đoạn 23) Alloys containing lower percentages of nickel resist stress and extreme temperatures more poorly compared to alloys with higher percentages of nickel. Alloys with higher percentages of nickel are called super-alloys... Các hợp kim chứa tý lệ niken thấp hơn sẽ chống lại ứng suất và nhiệt độ khắc nghiệt kém hơn so với các hợp kim có tý lệ niken cao hơn. Các hợp kim có tý lệ niken cao hơn được gọi là siêu hợp kim ... 264 A. siêu hợp kim chống lại ứng suất và nhiệt độ khắc nghiệt tốt hơn các hợp kim thông thường B. siêu hợp kim chứa sắt giống nhu thép không gỉ C. siêu hợp kim chứa coban thay vì sắt D. thép không gi là siêu hợp kim có đặc điểm chịu ứng suất"
             },
             {
               "id": 33,
@@ -1155,7 +1507,18 @@ const VSTEP_TESTS_DATA = {
                 "combined",
                 "purified"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Từ 'refined' trong đoạn 3 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "được trả tiền",
+                "được khai thác",
+                "được kết hợp",
+                "được tinh chế"
+              ],
+              "evidence": "[B] For more resistant alloys, however, the nickel must be refined further.",
+              "evidenceVi": "Refine có nghĩa là tinh luyện/tinh chế",
+              "explanation": "The word 'refined' in paragraph 3 is closest in meaning to (Từ 'refined' trong đoạn 3 gần nghĩa nhất với từ) Refine có nghĩa là tinh luyện/tinh chế A. được trả tiền B. được khai thác C. được kết hợp D, được tinh chế"
             },
             {
               "id": 34,
@@ -1166,7 +1529,18 @@ const VSTEP_TESTS_DATA = {
                 "they require longer mining times",
                 "they do not contain nickel"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Siêu hợp kim khác hợp kim như thế nào?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "chúng chứa phần trăm niken cao hơn",
+                "chúng chứa phần trăm thép không gi cao hơn",
+                "chúng yêu cầu thời gian khai thác lâu hơn",
+                "chúng không chứa niken"
+              ],
+              "evidence": "The majority of super-alloys are based on nickel, iron, or cobalt. Iron and cobalt super-alloys are quite common, but the most common super-alloys are those containing nickel. A staggering 60 percent of the nickel produced each year is used in making super-alloys. [Paragraph 3]",
+              "evidenceVi": "Hợp kim có tỷ lệ niken cao hơn được gọi là siêu hợp kim, và có thể có tý lệ niken cao tới 70% ... [Đoạn 2]",
+              "explanation": "34 How are super-alloys different from alloys? (Siêu hợp kim khác hợp kim như thế nào?) Alloys with higher percentages of nickel are called super-alloys, and may have nickel percentages as high as 70 percent ... [Paragraph 2] Hợp kim có tỷ lệ niken cao hơn được gọi là siêu hợp kim, và có thể có tý lệ niken cao tới 70% ... [Đoạn 2] A. chúng chứa phần trăm niken cao hơn B. chúng chứa phần trăm thép không gi cao hơn C. chúng yêu cầu thời gian khai thác lâu hơn D. chúng không chứa niken"
             },
             {
               "id": 35,
@@ -1177,7 +1551,18 @@ const VSTEP_TESTS_DATA = {
                 "creating a super-alloy",
                 "achieving 99.9 percent purity"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Một phần của quy trình Sherritt- Gordon liên quan đến",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "khai thác niken",
+                "loại bỏ đồng khỏi niken",
+                "tạo ra siêu hợp kim",
+                "đạt độ tinh khiết 99,9 %"
+              ],
+              "evidence": "The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process, in which the nickel is treated with hydrogen sulfide (which removes any copper) and then a solvent that separates the nickel from any cobalt. [Paragraph 4]",
+              "evidenceVi": "Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyến nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon, trong đó niken được xử lý bằng hydro sunfua (loại bỏ tất cả đồng) và sau đó là dung môi tách niken khỏi coban. [Đoạn 4]",
+              "explanation": "35 Part of the Sherritt-Gordon process involves (Một phần của quy trình Sherritt- Gordon liên quan đến) The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process, in which the nickel is treated with hydrogen sulfide (which removes any copper) and then a solvent that separates the nickel from any cobalt. [Paragraph 4] 265 Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyến nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon, trong đó niken được xử lý bằng hydro sunfua (loại bỏ tất cả đồng) và sau đó là dung môi tách niken khỏi coban. [Đoạn 4] A. khai thác niken B. loại bỏ đồng khỏi niken C. tạo ra siêu hợp kim D. đạt độ tinh khiết 99,9 %"
             },
             {
               "id": 36,
@@ -1188,7 +1573,18 @@ const VSTEP_TESTS_DATA = {
                 "the Mond process",
                 "the carbony nickel process"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Cum từ This procedure' trong oạn 4đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "quy trình hợp kim",
+                "quy trình Sherritt-Gordon",
+                "quy trình Mond",
+                "quy trình niken cacbony!"
+              ],
+              "evidence": "The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process, in which the nickel is treated with hydrogen sulfide (which removes any copper) and then a solvent that separates the nickel from any cobalt. This procedure can achieve 99 percent purity, which is enough for most industrial applications, but is still not high-purity nickel.",
+              "evidenceVi": "Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chây, và một bước được gọi là quy trình Sherritt-Gordon, trong đó niken được xử lý bằng hydro sunfua (loại bó tất cả đồng) và sau đó là dung môi tách niken khói coban. Quy trình này có thể đạt được độ tinh khiết 99%, đủ cho hầu hết các ứng dụng công nghiệp, nhưng vẫn không phải là niken có độ tinh khiết cao.",
+              "explanation": "The phrase 'This procedure' in paragraph 4 refers to (Cum từ This procedure' trong oạn 4đề cập đến) The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process, in which the nickel is treated with hydrogen sulfide (which removes any copper) and then a solvent that separates the nickel from any cobalt. This procedure can achieve 99 percent purity, which is enough for most industrial applications, but is still not high-purity nickel. Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chây, và một bước được gọi là quy trình Sherritt-Gordon, trong đó niken được xử lý bằng hydro sunfua (loại bó tất cả đồng) và sau đó là dung môi tách niken khói coban. Quy trình này có thể đạt được độ tinh khiết 99%, đủ cho hầu hết các ứng dụng công nghiệp, nhưng vẫn không phải là niken có độ tinh khiết cao. A. quy trình hợp kim B. quy trình Sherritt-Gordon C. quy trình Mond D. quy trình niken cacbony!"
             },
             {
               "id": 37,
@@ -1199,7 +1595,18 @@ const VSTEP_TESTS_DATA = {
                 "The Mond process must be started immediately after mining the nickel to be effective.",
                 "The Mond process achieves higher purity than the Sherritt-Gordon process does."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều gì là đúng về quy trình Mond?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Quy trình Mond và quy trình Sherritt-Gordon có thể hoán đổi cho nhau.",
+                "Quy trình Mond đạt được độ tinh khiết thấp hơn quy trình Sherritt-Gordon.",
+                "Quy trình Mond phải được bắt đầu ngay sau khi khai thác niken để có hiệu quả.",
+                "Quy trình Mond đạt được độ tinh khiết cao hơn quy trình Sherritt-Gordon."
+              ],
+              "evidence": "The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process... This procedure can achieve 99 percent purity .. [Paragraph 4] ... High-purity nickel is further refined using the Mond process achieving 99.99 percent purity to create high-purity nickel. [Paragraph 5]",
+              "evidenceVi": "Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon ... Quy trình này có thể đạt được độ tinh khiết 99% ... [Đoạn 4] Niken có độ tinh khiết cao được tinh chế thêm bằng cách sử dụng quy trình Mond đạt độ tinh khiết 99,99% để tạo ra niken có độ tinh khiết cao. [Đoạn 5]",
+              "explanation": "37 What is true about the Mond process? (Điều gì là đúng về quy trình Mond?) The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process... This procedure can achieve 99 percent purity .. [Paragraph 4] Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon ... Quy trình này có thể đạt được độ tinh khiết 99% ... [Đoạn 4] 266 High-purity nickel is further refined using the Mond process achieving 99.99 percent purity to create high-purity nickel. [Paragraph 5] Niken có độ tinh khiết cao được tinh chế thêm bằng cách sử dụng quy trình Mond đạt độ tinh khiết 99,99% để tạo ra niken có độ tinh khiết cao. [Đoạn 5] A. Quy trình Mond và quy trình Sherritt-Gordon có thể hoán đổi cho nhau. B. Quy trình Mond đạt được độ tinh khiết thấp hơn quy trình Sherritt-Gordon. C. Quy trình Mond phải được bắt đầu ngay sau khi khai thác niken để có hiệu quả. D. Quy trình Mond đạt được độ tinh khiết cao hơn quy trình Sherritt-Gordon."
             },
             {
               "id": 38,
@@ -1210,7 +1617,18 @@ const VSTEP_TESTS_DATA = {
                 "[C]",
                 "[D]"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Câu duới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?",
+              "questionType": "DẠNG 04: CÂU HỎI CHÈN CÂU (Sentence Insertion)",
+              "optionsVi": [
+                "Vị trí [A] trong đoạn văn",
+                "Vị trí [B] trong đoạn văn",
+                "Vị trí [C] trong đoạn văn",
+                "Vị trí [D] trong đoạn văn"
+              ],
+              "evidence": "There are two processes used to refine nickel to a high-enough level of purity to be used in more resistant alloys.",
+              "evidenceVi": "Có hai quy trình được sử dụng để tinh chế niken có độ tinh khiết đủ cao để được sử dụng trong các hợp kim bền hơn. Ở sau vị trí [C] là câu \"The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process ...\" (Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu cháy, và một bước được gọi là quy trình Sherritt-Gordon ....) → phù hợp với câu ở đề bài với nói đến quy trình tinh chế niken.",
+              "explanation": "38 In which space (marked A, B, C and D in the passage) will the following sentence fit? (Câu duới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?) There are two processes used to refine nickel to a high-enough level of purity to be used in more resistant alloys. Có hai quy trình được sử dụng để tinh chế niken có độ tinh khiết đủ cao để được sử dụng trong các hợp kim bền hơn. Ở sau vị trí [C] là câu \"The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process ...\" (Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu cháy, và một bước được gọi là quy trình Sherritt-Gordon ....) → phù hợp với câu ở đề bài với nói đến quy trình tinh chế niken."
             },
             {
               "id": 39,
@@ -1221,7 +1639,18 @@ const VSTEP_TESTS_DATA = {
                 "The Mond process produces high-purity nickel.",
                 "The Sherritt-Gordon process is not sufficient to refine nickel enough to make safety-critical parts."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Câu nào KHÔNG được ngụ ý trong đoạn văn?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Niken không được tinh chế và chế tạo thành siêu hợp kim được chế tạo thành thép không gỉ. → Không được đề cập trong đoạn văn",
+                "Niken phải được tinh chế trước khi nó có thể được kết hợp thành một siêu hợp kim. → Suy ra được từ đoạn văn",
+                "Quá trình Mond tạo ra niken có độ tinh khiết cao. → Suy ra được từ đoạn văn",
+                "Quy trình Sherritt-Gordon không đủ để tinh chế đủ niken để chế tạo các bộ phận cần tính an toàn cao. → Suy ra được từ đoạn văn"
+              ],
+              "evidence": "For this reason, mined nickel is refined specifically until it reaches the proper level of purity to be combined in a super-alloy for safety-critical parts. [Paragraph 2] ... The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process ... This procedure can achieve 99 percent purity, which is enough for most industrial applications, but is still not high-purity nickel. [Paragraph 4] ... High-purity nickel is further refined using the Mond process achieving 99.99 percent purity to create high-purity nickel. [Paragraph 5]",
+              "evidenceVi": "Vi lý do này, niken được tinh chế một cách đặc biệt cho đến khi nó đạt đến mức độ tinh khiết thích hợp để sử dụng trong các hợp kim khi thiết kế các bộ phận cần tính an toàn cao. [Đoạn 2] Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon.... Quy trình này có thể đạt được độ tinh khiết 99%, đủ cho hầu hết các ứng dụng công nghiệp, nhưng vẫn không phải là niken có độ tinh khiết cao. [Đoạn 4] Niken có độ tinh khiết cao được tinh chế thêm bằng cách sử dụng quy trình Mond đạt độ tinh khiết 99,99% để tạo ra niken có độ tinh khiết cao. [Đoạn 5]",
+              "explanation": "39 Which is NOT implied in the passage? (Câu nào KHÔNG được ngụ ý trong đoạn văn?) For this reason, mined nickel is refined specifically until it reaches the proper level of purity to be combined in a super-alloy for safety-critical parts. [Paragraph 2] Vi lý do này, niken được tinh chế một cách đặc biệt cho đến khi nó đạt đến mức độ tinh khiết thích hợp để sử dụng trong các hợp kim khi thiết kế các bộ phận cần tính an toàn cao. [Đoạn 2] The most common nickel-refining process is a three-step procedure of flotation, smelting, and something called the Sherritt-Gordon process ... This procedure can achieve 99 percent purity, which is enough for most industrial applications, but is still not high-purity nickel. [Paragraph 4] Quy trình tinh chế niken phổ biến nhất là quy trình ba bước gồm tuyển nổi, nấu chảy, và một bước được gọi là quy trình Sherritt-Gordon.... Quy trình này có thể đạt được độ tinh khiết 99%, đủ cho hầu hết các ứng dụng công nghiệp, nhưng vẫn không phải là niken có độ tinh khiết cao. [Đoạn 4] High-purity nickel is further refined using the Mond process achieving 99.99 percent purity to create high-purity nickel. [Paragraph 5] Niken có độ tinh khiết cao được tinh chế thêm bằng cách sử dụng quy trình Mond đạt độ tinh khiết 99,99% để tạo ra niken có độ tinh khiết cao. [Đoạn 5] A. Niken không được tinh chế và chế tạo thành siêu hợp kim được chế tạo thành thép không gỉ. → Không được đề cập trong đoạn văn B. Niken phải được tinh chế trước khi nó có thể được kết hợp thành một siêu hợp kim. → Suy ra được từ đoạn văn C. Quá trình Mond tạo ra niken có độ tinh khiết cao. → Suy ra được từ đoạn văn Quy trình Sherritt-Gordon không đủ để tinh chế đủ niken để chế tạo các bộ phận cần tính an toàn cao. → Suy ra được từ đoạn văn"
             },
             {
               "id": 40,
@@ -1232,11 +1661,22 @@ const VSTEP_TESTS_DATA = {
                 "to question why producers can't lower prices to the market",
                 "to explain why the two producers of high-purity nickel have such influence over the price of high-purity nickel"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Tại sao tác giả lại đề cập đến chi phí tinh chế niken có độ tinh khiết cao trong đoạn 6",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "để giải thích tại sao các bộ phận cần tính an toàn cao được sản xuất rất đắt",
+                "đề xuất một giải pháp cho các vấn đề doanh thu mà các nhà sản xuất niken có độ tinh khiết cao phải đối mặt",
+                "để đặt câu hỏi tại sao nhà sản xuất không thể hạ giá thị trường",
+                "để giải thích tại sao hai nhà sản xuất niken có độ tinh khiết cao lại có ảnh hưởng đến giá của niken có độ tinh khiết cao như vậy"
+              ],
+              "evidence": "High-purity nickel is costly to produce. Only two companies worldwide produce high-purity nickel, and is extremely valuable because only a small portion of the nickel mined worldwide is ever refined to the required state of purity to be labeled high-purity nickel. [Paragraph 6]",
+              "evidenceVi": "Bới vì quá trình tinh chế để tạo ra niken có độ tinh khiết cao đòi hỏi rất nhiều bước và các điều kiện cụ thể như vậy cho nên nó không được thực hiện ở nhiều địa điểm. Điều này có nghĩa là niken có độ tinh khiết cao khá đắt, và các nhà sản xuất niken có độ tinh khiết cao có quyền kiểm soát đáng kể giá thị trường.",
+              "explanation": "Why does the author mention the cost of refining high-purity nickel in paragraph 6? (Tại sao tác giả lại đề cập đến chi phí tinh chế niken có độ tinh khiết cao trong đoạn 6) Because the refining process to create high-purity nickel requires so many steps and such specific conditions, it is not performed in many locations. This means that high-purity nickel is quite expensive, and the producers of high-purity nickel have significant control over the market price. Bới vì quá trình tinh chế để tạo ra niken có độ tinh khiết cao đòi hỏi rất nhiều bước và các điều kiện cụ thể như vậy cho nên nó không được thực hiện ở nhiều địa điểm. Điều này có nghĩa là niken có độ tinh khiết cao khá đắt, và các nhà sản xuất niken có độ tinh khiết cao có quyền kiểm soát đáng kể giá thị trường. A. để giải thích tại sao các bộ phận cần tính an toàn cao được sản xuất rất đắt B. đề xuất một giải pháp cho các vấn đề doanh thu mà các nhà sản xuất niken có độ tinh khiết cao phải đối mặt C. để đặt câu hỏi tại sao nhà sản xuất không thể hạ giá thị trường D. để giải thích tại sao hai nhà sản xuất niken có độ tinh khiết cao lại có ảnh hưởng đến giá của niken có độ tinh khiết cao như vậy"
             }
           ],
           "partId": 4,
-          "title": "Reading Passage 4"
+          "title": "Passage 4: Super-alloys & Nickel Refining"
         }
       ]
     },
@@ -2219,7 +2659,7 @@ const VSTEP_TESTS_DATA = {
       "parts": [
         {
           "partId": 1,
-          "title": "Reading Passage 1",
+          "title": "Passage 1: Failure: The Secret Ingredient of Success",
           "passage": "<p>Failure: We all avoid it, and most of us fear it. However, without failure, progress would be impossible. Indeed, the word <em>success</em> comes from the Latin <em>succedere</em>, meaning \"to come after.\" And what does success usually come after? Failure. It seems that one cannot exist without the other.</p><p><strong>Learning from Failure</strong></p><p>Every failure - even the worst ones - helps us learn to do things differently in the future. \"I learned how not to climb the first four times I tried to summit Everest,\" says mountaineer Pete Athans, who has now reached the world's highest peak seven times. \"Failure gives you a chance to refine your approach. You're taking risks more and more intelligently.\" In Athans' case, his setbacks taught him that it was important to choose a less challenging route for his first climb up Everest. Learning from past mistakes and making changes helped him to reach the top successfully.</p><p>Failure also reminds us that things can go wrong - sometimes with disastrous results. Austrian Gerlinde Kaltenbrunner is the first woman to summit all 14 of the world's 8,000-meter peaks without extra oxygen. In 2007, while climbing in Nepal, she was in an avalanche. Luckily, she survived, but two nearby Spanish climbers died. The experience taught Kaltenbrunner that no matter how prepared a person is, bad things can still happen. The events of that day troubled her deeply, but in time, Kaltenbrunner decided she had to learn from the experience and move on. \"I realized that I couldn't make the tragedy unhappen,\" she says, \"and I couldn't stop climbing - this is my life.\"</p><p><strong>The Value of Negative Results</strong></p><p>Accepting failure is not easy for many, though. We are often reluctant to admit failure because our professional reputations depend on success. However, things are slowly changing, notably in the fields of business and science. In the past decade, for instance, some scientific journals - mostly in medicine and conservation have published reports of failed experiments. The belief is that the science community can also learn from \"negative\" results and that this can eventually lead to positive outcomes.</p><p>In many ways, the business world already understands the value of negative results. To encourage entrepreneurship, the Netherlands-based ABN AMRO bank started an Institute of Brilliant Failures to learn more about what works and what doesn't in banking. Similarly, Eli Lilly and Company, the pharmaceutical corporation, has \"R&D outcome celebrations\" - failure parties - to study data about drugs that don't work. (Almost 90 percent of all drug trials fail and the drugs cannot be sold.)</p><p>In fact, one of the business world's most famous failures eventually became one of its biggest successes, in part because the product's makers learned from their mistakes. In the early 1990s, Apple Corporation created a handheld device called the Apple Newton. The product, though unique at the time, was expensive and heavy; moreover, some of its most important features didn't work properly. Consequently, it became one of Apple's biggest failures, and in 1998, the company stopped selling it. However, Apple's CEO, Steve Jobs, believed the product had potential and he began to explore ways of improving it. In time, this led to the creation of the iPhone and the iPad, two of the company's most successful products.</p><p>The story of the Apple Newton can teach us another important lesson about failure. Not only should we try to learn from it; if we want to succeed, we must also be <strong>persistent</strong>. Though Apple stopped selling the Newton in 1998, the first iPhone wasn't available until 2007. It took a lot of research and hard work to go from the Apple Newton to iPhone, but in the end, the effort paid off.</p><p><strong>Ultimately</strong>, there is a lot we can learn by studying mistakes. Perhaps the most important lesson is that failure and success are two sides of the same coin. One truly cannot exist without the other.</p>",
           "questions": [
             {
@@ -2231,7 +2671,18 @@ const VSTEP_TESTS_DATA = {
                 "You may need to fail before you can succeed.",
                 "Accepting failure is very difficult."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "Sự thành công và nỗi sợ hãi về cơ bản là giống nhau.",
+                "Thất bại luôn nối tiếp thành công.",
+                "Bạn có thể cần phải thất bại trước khi bạn có thể thành công.",
+                "Chấp nhận sự thất bại là một điều rất khó khăn."
+              ],
+              "evidence": "And what does success usually come after? Failure. It seems that one cannot exist without the other. [Paragraph 1]",
+              "evidenceVi": "Và thành công thường đến sau điều gì? Đó là sự thất bại. Dường như hai điều này luôn tồn tại song song với nhau. [Đoạn 1]",
+              "explanation": "GIẢI THÍCH ĐÁP ÁN PASSAGE 1 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) And what does success usually come after? Failure. It seems that one cannot exist without the other. [Paragraph 1] Và thành công thường đến sau điều gì? Đó là sự thất bại. Dường như hai điều này luôn tồn tại song song với nhau. [Đoạn 1] A. Sự thành công và nỗi sợ hãi về cơ bản là giống nhau. B. Thất bại luôn nối tiếp thành công. C. Bạn có thể cần phải thất bại trước khi bạn có thể thành công. D. Chấp nhận sự thất bại là một điều rất khó khăn."
             },
             {
               "id": 2,
@@ -2242,7 +2693,18 @@ const VSTEP_TESTS_DATA = {
                 "He chose a challenging route for his first climb up Everest.",
                 "He made many mistakes even on his successful climb up Everest."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Điều gì là đúng về Pete Athans?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Anh ấy đã leo lên đinh Everest thành công 7 làn.",
+                "Anh ta lùi chuyến leo núi của mình để chờ những người leo núi khác.",
+                "Anh ấy đã chọn một con đường đày thử thách cho chuyến leo đầu tiên lên Everest.",
+                "Anh ấy đã mắc nhiều sai lầm ngay cả khi leo lên Everest thành công."
+              ],
+              "evidence": "\"I learned how not to climb the first four times I tried to summit Everest.\" says mountaineer Pete Athans, who has now reached the world's highest peak seven times. [Paragraph 2]",
+              "evidenceVi": "Nhà leo núi Pete Athans, người hiện đã lên tới đỉnh núi cao nhất thế giới 7 lần, nói rằng: \"Tôi đã không học cách leo núi trong 4 lần đầu tiên tôi cố gắng leo đinh Everest.\" [Đoạn 2]",
+              "explanation": "2 What is true about Pete Athans? (Điều gì là đúng về Pete Athans?) \"I learned how not to climb the first four times I tried to summit Everest.\" says mountaineer Pete Athans, who has now reached the world's highest peak seven times. [Paragraph 2] Nhà leo núi Pete Athans, người hiện đã lên tới đỉnh núi cao nhất thế giới 7 lần, nói rằng: \"Tôi đã không học cách leo núi trong 4 lần đầu tiên tôi cố gắng leo đinh Everest.\" [Đoạn 2] A. Anh ấy đã leo lên đinh Everest thành công 7 làn. B. Anh ta lùi chuyến leo núi của mình để chờ những người leo núi khác. C. Anh ấy đã chọn một con đường đày thử thách cho chuyến leo đầu tiên lên Everest. D. Anh ấy đã mắc nhiều sai lầm ngay cả khi leo lên Everest thành công."
             },
             {
               "id": 3,
@@ -2253,7 +2715,18 @@ const VSTEP_TESTS_DATA = {
                 "She made some mistakes in her climb in 2007.",
                 "She stopped climbing because she saw two climbers die."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Gerline nói gì về sự thất bại?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nếu mọi người chuẩn bị tốt; họ có thể làm bất cứ điều gì họ thích.",
+                "Cô ấy học được rằng cô ấy phải tiếp tục leo núi mặc dù thảm họa đã xảy ra.",
+                "Cô ấy đã mắc một số sai lầm trong lần leo núi năm 2007.",
+                "Có ấy ngừng leo núi vì cô ấy thấy hai người leo núi chết."
+              ],
+              "evidence": "The events of that day troubled her deeply, but in time, Kaltenbrunner decided she had to learn from the experience and move on. \"I realized that I couldn't make the tragedy unhappen.\" she says, \"and I couldn't stop climbing - this is my life.\" [Paragraph 3]",
+              "evidenceVi": "Những sự kiện ngày hôm đó đã khiến cô ấy vô cùng lo lắng, nhưng đúng lúc này, Kaltenbrunner quyết định cô phải rút kinh nghiệm và bước tiếp. Cô ấy nói rằng: \"Tôi nhận ra rằng tôi không thể làm cho bi kịch không xảy ra\" và tôi không thể ngừng leo núi - đây là cuộc sống của tôi.\" [Đoạn 3]",
+              "explanation": "What did Gerline say about failure? (Gerline nói gì về sự thất bại?) The events of that day troubled her deeply, but in time, Kaltenbrunner decided she had to learn from the experience and move on. \"I realized that I couldn't make the tragedy unhappen.\" she says, \"and I couldn't stop climbing - this is my life.\" [Paragraph 3] 286 Những sự kiện ngày hôm đó đã khiến cô ấy vô cùng lo lắng, nhưng đúng lúc này, Kaltenbrunner quyết định cô phải rút kinh nghiệm và bước tiếp. Cô ấy nói rằng: \"Tôi nhận ra rằng tôi không thể làm cho bi kịch không xảy ra\" và tôi không thể ngừng leo núi - đây là cuộc sống của tôi.\" [Đoạn 3] A. Nếu mọi người chuẩn bị tốt; họ có thể làm bất cứ điều gì họ thích. B. Cô ấy học được rằng cô ấy phải tiếp tục leo núi mặc dù thảm họa đã xảy ra. C. Cô ấy đã mắc một số sai lầm trong lần leo núi năm 2007. D. Có ấy ngừng leo núi vì cô ấy thấy hai người leo núi chết."
             },
             {
               "id": 4,
@@ -2264,7 +2737,18 @@ const VSTEP_TESTS_DATA = {
                 "to show how bad things can happen in any situation",
                 "to give examples of how failure can be a good thing"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Mục đích của đoạn 2 và đoạn 3 là gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "dạy chúng ta những điều không nên làm khi leo núi",
+                "để thuyết phục chúng ta rằng thành công là điều mà ai cũng có thể đạt được",
+                "để chỉ ra những điều tồi tệ có thể xảy ra trong bất kỳ tinh huống nào",
+                "đưa ra các ví dụ về sự thất bại có thể là một điều tốt như thế nào"
+              ],
+              "evidence": "In Athans' case, his setbacks taught him that it was important to choose a less challenging route for his first climb up Everest. Learning from past mistakes and making changes helped him to reach the top successfully. [Paragraph 2] ... Failure also reminds us that things can go wrong - sometimes with disastrous results. Austrian Gerlinde Kaltenbrunner is the first woman to summit all 14 of the world's 8,000-meter peaks without extra oxygen. [Paragraph 3]",
+              "evidenceVi": "Trong trường hợp của Athans, những thất bại đã dạy cho anh ấy rằng điều quan trọng là phải chọn một con đường ít thứ thách hơn cho lần đầu tiên leo lên Everest. Học hỏi từ những sai làm trong quá khứ và thay đổi đã giúp anh ấy leo lên đỉnh núi một cách thành công. [Đoạn 2] Thất bại cũng nhắc nhỏ chúng ta rằng mọi thứ có thể trở thành sai lầm - đôi khi dẫn đến kết quả thám hại. Gerlinde Kaltenbrunner, người có quốc tịch Áo, là người phụ nữ đầu tiên có thể lên tới tất cả 14 đỉnh núi cao 8.000 mét trên thế giới mà không cần thêm oxy. [Đoạn 3]",
+              "explanation": "What is the purpose of the second and third paragraphs? (Mục đích của đoạn 2 và đoạn 3 là gì?) In Athans' case, his setbacks taught him that it was important to choose a less challenging route for his first climb up Everest. Learning from past mistakes and making changes helped him to reach the top successfully. [Paragraph 2] Trong trường hợp của Athans, những thất bại đã dạy cho anh ấy rằng điều quan trọng là phải chọn một con đường ít thứ thách hơn cho lần đầu tiên leo lên Everest. Học hỏi từ những sai làm trong quá khứ và thay đổi đã giúp anh ấy leo lên đỉnh núi một cách thành công. [Đoạn 2] Failure also reminds us that things can go wrong - sometimes with disastrous results. Austrian Gerlinde Kaltenbrunner is the first woman to summit all 14 of the world's 8,000-meter peaks without extra oxygen. [Paragraph 3] Thất bại cũng nhắc nhỏ chúng ta rằng mọi thứ có thể trở thành sai lầm - đôi khi dẫn đến kết quả thám hại. Gerlinde Kaltenbrunner, người có quốc tịch Áo, là người phụ nữ đầu tiên có thể lên tới tất cả 14 đỉnh núi cao 8.000 mét trên thế giới mà không cần thêm oxy. [Đoạn 3] A. dạy chúng ta những điều không nên làm khi leo núi B. để thuyết phục chúng ta rằng thành công là điều mà ai cũng có thể đạt được C. để chỉ ra những điều tồi tệ có thể xảy ra trong bất kỳ tinh huống nào D. đưa ra các ví dụ về sự thất bại có thể là một điều tốt như thế nào"
             },
             {
               "id": 5,
@@ -2275,7 +2759,18 @@ const VSTEP_TESTS_DATA = {
                 "to admit that the scientific community makes mistakes",
                 "because of the belief that negative results can lead to successful outcomes"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Tại sao một số tạp chí khoa học bắt đầu công bố kết quả của những thí nghiệm thất bại?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "để khuyến khích các thử nghiệm mới trong các lĩnh vực khác",
+                "để mọi người có thể thảo luận và chia sẻ những phát hiện của họ tại các bữa tiệc chúc mừng sự thất bại",
+                "thừa nhận rằng cộng đồng khoa học mắc sai lầm",
+                "vì tin rằng kết quả tiêu cực có thể dẫn đến kết quả thành công"
+              ],
+              "evidence": "The belief is that the science community can also learn from \"negative\" results and that this can eventually lead to positive outcomes. [Paragraph 4]",
+              "evidenceVi": "Niềm tin đó là cộng đồng khoa học cũng có thể học hỏi từ kết quả \"tiêu cực\" và điều này cuối cùng có thể dẫnđến kết quả tích cực. [Đoạn 4]",
+              "explanation": "Why are some scientific journals starting to publish the results of failed experiments? (Tại sao một số tạp chí khoa học bắt đầu công bố kết quả của những thí nghiệm thất bại?) The belief is that the science community can also learn from \"negative\" results and that this can eventually lead to positive outcomes. [Paragraph 4] Niềm tin đó là cộng đồng khoa học cũng có thể học hỏi từ kết quả \"tiêu cực\" và điều này cuối cùng có thể dẫnđến kết quả tích cực. [Đoạn 4] A. để khuyến khích các thử nghiệm mới trong các lĩnh vực khác B. để mọi người có thể thảo luận và chia sẻ những phát hiện của họ tại các bữa tiệc chúc mừng sự thất bại C. thừa nhận rằng cộng đồng khoa học mắc sai lầm D. vì tin rằng kết quả tiêu cực có thể dẫn đến kết quả thành công"
             },
             {
               "id": 6,
@@ -2286,7 +2781,18 @@ const VSTEP_TESTS_DATA = {
                 "It was a unique handheld device.",
                 "It was Apple's first successful product."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều nào sau đây KHÔNG đúng về Apple Newton?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó nặng và đắt tiền. → Được đề cập trong đoạn văn",
+                "Một số tính năng của nó không hoạt động bình thường. → Được đề cập trong đoạn văn",
+                "Đó là một thiết bị cầm tay độc đáo. → Được đề cập trong đoạn văn",
+                "Đây là sản phẩm thành công đầu tiên của Apple. → Không được đề cập trong đoạn văn"
+              ],
+              "evidence": "In the early 1990s, Apple Corporation created a handheld device called the Apple Newton. The product, though unique at the time, was expensive and heavy; moreover, some of its most important features didn't work properly. [Paragraph 6]",
+              "evidenceVi": "Vào đàu những năm 1990, tập đoàn Apple đã tạo ra một thiết bị cầm tay có tên là Apple Newton. Mặc dù sản phẩm này độc đáo vào thời điểm đó thế nhưng nó đắt và nặng; hơn nữa, một số tính năng quan trọng nhất của nó không hoạt động bình thường. [Đoạn 6]",
+              "explanation": "Which of the following is NOT true about the Apple Newton? (Điều nào sau đây KHÔNG đúng về Apple Newton?) In the early 1990s, Apple Corporation created a handheld device called the Apple Newton. The product, though unique at the time, was expensive and heavy; moreover, some of its most important features didn't work properly. [Paragraph 6] Vào đàu những năm 1990, tập đoàn Apple đã tạo ra một thiết bị cầm tay có tên là Apple Newton. Mặc dù sản phẩm này độc đáo vào thời điểm đó thế nhưng nó đắt và nặng; hơn nữa, một số tính năng quan trọng nhất của nó không hoạt động bình thường. [Đoạn 6] A. Nó nặng và đắt tiền. → Được đề cập trong đoạn văn B. Một số tính năng của nó không hoạt động bình thường. → Được đề cập trong đoạn văn C. Đó là một thiết bị cầm tay độc đáo. → Được đề cập trong đoạn văn D. Đây là sản phẩm thành công đầu tiên của Apple. → Không được đề cập trong đoạn văn"
             },
             {
               "id": 7,
@@ -2297,7 +2803,18 @@ const VSTEP_TESTS_DATA = {
                 "a move toward selling more expensive products",
                 "the introduction of a cheaper version of the product"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Theo đoạn văn, kinh nghiệm của Apple Newton cuối cùng đã dẫn đếnđiều gi?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Steve Jobs trở thành CEO của Apple",
+                "sự ra đời của iPad và iPhone",
+                "hướng tới việc bán các sản phẩm đắt tiền hơn",
+                "sự ra đời của một phiên bản rẻ hơn của sản phẩm"
+              ],
+              "evidence": "However, Apple's CEO, Steve Jobs, believed the product had potential and he began to explore ways of improving it. In time, this led to the creation of the iPhone and the iPad, two of the company's most successful products. [Paragraph 6]",
+              "evidenceVi": "Tuy nhiên, CEO của Apple, Steve Jobs, tin rằng sản phẩm có tiềm năng và ông bắt đầu tìm cách cải thiện nó. Theo thời gian, điều này đã dẫn đến sự ra đời của iPhone và iPad, hai trong số những sản phẩm thành công nhất của công ty. [Đoạn 6]",
+              "explanation": "According to the passage, what did the experience of the Apple Newton eventually lead to? (Theo đoạn văn, kinh nghiệm của Apple Newton cuối cùng đã dẫn đếnđiều gi?) However, Apple's CEO, Steve Jobs, believed the product had potential and he began to explore ways of improving it. In time, this led to the creation of the iPhone and the iPad, two of the company's most successful products. [Paragraph 6] 288 Tuy nhiên, CEO của Apple, Steve Jobs, tin rằng sản phẩm có tiềm năng và ông bắt đầu tìm cách cải thiện nó. Theo thời gian, điều này đã dẫn đến sự ra đời của iPhone và iPad, hai trong số những sản phẩm thành công nhất của công ty. [Đoạn 6] A. Steve Jobs trở thành CEO của Apple B. sự ra đời của iPad và iPhone C. hướng tới việc bán các sản phẩm đắt tiền hơn D. sự ra đời của một phiên bản rẻ hơn của sản phẩm"
             },
             {
               "id": 8,
@@ -2308,7 +2825,18 @@ const VSTEP_TESTS_DATA = {
                 "ambitious",
                 "determined"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Trong đoạn 6, từ 'persistent có thể được thay thế bằng từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "hòa đồng",
+                "chăm chỉ",
+                "tham vọng",
+                "quyết tâm"
+              ],
+              "evidence": "Not only should we try to learn from it; if we want to succeed, we must also be persistent .",
+              "evidenceVi": "Persistent có nghĩa là kiên trì",
+              "explanation": "8 In paragraph 6, the word 'persistent' could be replaced by (Trong đoạn 6, từ 'persistent có thể được thay thế bằng từ) Persistent có nghĩa là kiên trì A. hòa đồng B. chăm chỉ C. tham vọng D. quyết tâm"
             },
             {
               "id": 9,
@@ -2319,7 +2847,18 @@ const VSTEP_TESTS_DATA = {
                 "If you make a mistake, ask yourself what went wrong and try to learn from it.",
                 "You should think of failure and success as the same thing."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Lời khuyên nào mà tác giả có thể đồng ý nhất?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nếu bạn muốn thành công, hãy hỏi những người thành công xem họ đã làm gì để thành công.",
+                "Hãy chấp nhận rằng một số người thất bại và không phải ai cũng thành công.",
+                "Nếu bạn mắc sai lầm, hãy tự hỏi bản thân xem điều gì đã xảy ra và cố gắng rút kinh nghiệm.",
+                "Bạn nên nghĩ thất bại và thành công giống nhau."
+              ],
+              "evidence": "In fact, one of the business world's most famous failures eventually became one of its biggest successes, in part because the product's makers learned from their mistakes. [Paragraph 5] ... Not only should we try to learn from it; if we want to succeed, we must also be persistent. [Paragraph 6] ... Ultimately, there is a lot we can learn by studying mistakes. [Paragraph 7] ... WIVIAN",
+              "evidenceVi": "Trên thực tế, một trong những thất bại nồi tiếng nhất của giới kinh doanh cuối cùng đã trở thành một trong những thành công lớn nhất của nó, một phần là do các nhà sản xuất sản phẩm đã học hỏi được từ những sai lầm của họ. [Đoạn 5] Chúng ta không chỉ nên cố gắng học hói từ nó; nếu chúng ta muốn thành công, chúng ta cũng phải kiên trì. [Đoạn 6] Cuối cùng, có rất nhiều điều chúng ta có thể học được bằng cách học hỏi từ những sai làm. [Đoạn 7]",
+              "explanation": "9 Which advice would the author most likely agree with? (Lời khuyên nào mà tác giả có thể đồng ý nhất?) In fact, one of the business world's most famous failures eventually became one of its biggest successes, in part because the product's makers learned from their mistakes. [Paragraph 5] Trên thực tế, một trong những thất bại nồi tiếng nhất của giới kinh doanh cuối cùng đã trở thành một trong những thành công lớn nhất của nó, một phần là do các nhà sản xuất sản phẩm đã học hỏi được từ những sai lầm của họ. [Đoạn 5] Not only should we try to learn from it; if we want to succeed, we must also be persistent. [Paragraph 6] Chúng ta không chỉ nên cố gắng học hói từ nó; nếu chúng ta muốn thành công, chúng ta cũng phải kiên trì. [Đoạn 6] Ultimately, there is a lot we can learn by studying mistakes. [Paragraph 7] Cuối cùng, có rất nhiều điều chúng ta có thể học được bằng cách học hỏi từ những sai làm. [Đoạn 7] A. Nếu bạn muốn thành công, hãy hỏi những người thành công xem họ đã làm gì để thành công. B. Hãy chấp nhận rằng một số người thất bại và không phải ai cũng thành công. C. Nếu bạn mắc sai lầm, hãy tự hỏi bản thân xem điều gì đã xảy ra và cố gắng rút kinh nghiệm. D. Bạn nên nghĩ thất bại và thành công giống nhau."
             },
             {
               "id": 10,
@@ -2330,13 +2869,24 @@ const VSTEP_TESTS_DATA = {
                 "After that",
                 "For example"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Trong đoạn 7, từ 'ultimately có thể được thay thế bằng",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "Cuối cùng",
+                "Tuy nhiên",
+                "Sau đó",
+                "Ví dụ"
+              ],
+              "evidence": "Ultimately , there is a lot we can learn by studying mistakes.",
+              "evidenceVi": "Ultimately có nghĩa là cuối cùng",
+              "explanation": "10 In paragraph 7, the word 'ultimately' could be replaced by (Trong đoạn 7, từ 'ultimately có thể được thay thế bằng) Ultimately có nghĩa là cuối cùng A. Cuối cùng B. Tuy nhiên C. Sau đó D. Ví dụ"
             }
           ]
         },
         {
           "partId": 2,
-          "title": "Reading Passage 2",
+          "title": "Passage 2: Peru's Transoceanic Highway",
           "passage": "<p>A new road that connects the Pacific with the Atlantic could bring riches – and environmental ruin.</p><p><strong>Bridging a Continent</strong></p><p>In early 2012, the Transoceanic Highway opened to public vehicles for the first time. A dream of Peru's leaders since the 1950s, work on the vast network of roads and bridges began in 2006 and was completed in late 2011. Today, the east-west passageway spans 2,600 kilometers (1,600 miles). From Peru's Pacific Ocean coastline, it continues across the Andes Mountains and through a large part of the Amazon rain forest in the Peruvian state of Madre de Dios. It then travels into Brazil, where it connects with a network of existing highways to the Atlantic.</p><p><strong>Improving People's Lives</strong></p><p>In addition to making travel faster and easier, supporters say the highway will also be good for business. There is enormous demand in North America and Asia for Brazilian and Peruvian products, including soybeans, beef, and gold. A number of companies in Cusco and Puerto Maldonado also sell wood to different corners of the world. Many of these companies transport their lumber to the Pacific, where it travels by ship to other countries. Thanks to the highway, wood can now reach the Pacific in days; in the past, it could take a week or more. This lowers costs and allows the wood to reach a company's customers sooner, and also in better condition. <strong>In the long run</strong>, say many business owners, this will mean more profit.</p><p><strong>Environmental Challenges</strong></p><p>Despite the highway's many potential benefits, environmentalists are concerned. The Transoceanic passes directly through a large part of the Amazon rain forest, in the state of Madre de Dios in Peru. According to a Peruvian government study, the forested area in the western mountains of this state has the greatest biodiversity of any place on Earth, and until recently, large parts of the forest were in pristine condition. As more people are moving into the region, environmentalists are worrying about the impact this will have on the Amazon's plants and animals, many of which are found nowhere else.</p><p>Shortly after the highway opened, large numbers of people began coming into Puerto Maldonado from all over Peru – and the world – to mine gold. There's a lot of money to be made in mining, as well as in farming, says environmental photographer Gabby Salazar. \"I think we're going to see a big increase in farming,\" she says. \"Right across the border in Brazil, you see soybean farms all over the place.\" Studies show three-quarters of the deforestation of the Brazilian Amazon occurs within 50 kilometers (30 miles) of a highway, and environmentalists like Salazar are concerned that the same thing will happen in Peru. \"It's having an impact on the environment,\" she explains. \"It's having an impact on the people as well.\"</p><p>Faced with <strong>these risks</strong>, many Peruvians talk about the importance of being practical. \"In rural Peru, a lot of people are living in poverty, so it's very difficult to say don't build the highway.\" explains Roger Mustalish, president of the Amazon Center for Environmental Research. \"But every time you see a road like this going through, you soon see major changes.\" Will these changes be mostly positive or negative? Many Peruvians are hopeful, but only time will tell.</p>",
           "questions": [
             {
@@ -2348,7 +2898,18 @@ const VSTEP_TESTS_DATA = {
                 "a new development that is resulting in mining and farming jobs",
                 "how environmentalists are protecting the Amazon's diverse wildlife"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "tác động của đường cao tốc đối với môi trường và người dân Peru",
+                "cách chính phủ Brazil giúp người dân Peru xây dựng đường cao tốc mới",
+                "một sự phát triển mới tạo ra công việc khai thác mỏ và trồng trọt",
+                "cách các nhà bảo vệ môi trường đang bảo vệ động vật hoang dã đa dạng của Amazon"
+              ],
+              "evidence": "A new road that connects the Pacific with the Atlantic could bring riches - and environmental ruin. [Paragraph 1]",
+              "evidenceVi": "Đối chiếu nội dung toàn bài đọc với các phương án trên, phương án A (tác động của đường cao tốc đối với môi trường và người dân Peru) là đáp án chính xác.",
+              "explanation": "PASSAGE 2 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) A new road that connects the Pacific with the Atlantic could bring riches - and environmental ruin. [Paragraph 1] Một con đường mới nối Thái Bình Dương với Đại Tây Dương có thể mang lại sự giàu có - và hủy hoại môi trường. [Đoạn 1] A. tác động của đường cao tốc đối với môi trường và người dân Peru B. cách chính phủ Brazil giúp người dân Peru xây dựng đường cao tốc mới C. một sự phát triển mới tạo ra công việc khai thác mỏ và trồng trọt D. cách các nhà bảo vệ môi trường đang bảo vệ động vật hoang dã đa dạng của Amazon"
             },
             {
               "id": 12,
@@ -2359,7 +2920,18 @@ const VSTEP_TESTS_DATA = {
                 "It was opened to the public in 2006.",
                 "It begins at the Atlantic Ocean."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Điều gì là đúng về đường cao tốc Xuyên Đại dương?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Việc xây dựng nó bắt đầu vào những năm 1950. → Không đúng",
+                "Nó giúp kết nối Thái Bình Dương với Brazil. → Được đề cập trong đoạn văn",
+                "Nó đã được mở cửa cho công chúng vào năm 2006. → Không đúng",
+                "Nó bắt đầu ở Đại Tây Dương. → Không đúng"
+              ],
+              "evidence": "A dream of Peru's leaders since the 1950s, work on the vast network of roads and bridges began in 2006 and was completed in late 2011. From Peru's Pacific Ocean coastline, it continues across the Andes Mountains and through a large part of the Amazon rain forest in the Peruvian state of Madre de Dios. It then travels into Brazil, where it connects with a network of existing highways to the Atlantic. [Paragraph 2] ... Dương. [Đoạn 2]",
+              "evidenceVi": "Đối chiếu nội dung toàn bài đọc với các phương án trên, phương án B (Nó giúp kết nối Thái Bình Dương với Brazil. → Được đề cập trong đoạn văn) là đáp án chính xác.",
+              "explanation": "12 What is true about the Transoceanic Highway? (Điều gì là đúng về đường cao tốc Xuyên Đại dương?) 290 A dream of Peru's leaders since the 1950s, work on the vast network of roads and bridges began in 2006 and was completed in late 2011. From Peru's Pacific Ocean coastline, it continues across the Andes Mountains and through a large part of the Amazon rain forest in the Peruvian state of Madre de Dios. It then travels into Brazil, where it connects with a network of existing highways to the Atlantic. [Paragraph 2] Giấc mơ của các nhà lãnh đạo Peru từ những năm 1950, việc xây dựng mạng lưới cầu đường rộng lớn bắt đầu từ năm 2006 và hoàn thành vào cuối năm 2011. Từ đường bờ biển Thái Bình Dương của Peru, nó tiếp tục băng qua Dãy núi Andes và qua một phần lớn của rừng mưa Amazon ở bang Madre de Dios của Peru. Sau đó, nó đi vào Brazil, nơi nó kết nối với mạng lưới đường cao tốc hiện có tới Đại Tây Dương. [Đoạn 2] A. Việc xây dựng nó bắt đầu vào những năm 1950. → Không đúng B. Nó giúp kết nối Thái Bình Dương với Brazil. → Được đề cập trong đoạn văn C. Nó đã được mở cửa cho công chúng vào năm 2006. → Không đúng D. Nó bắt đầu ở Đại Tây Dương. → Không đúng"
             },
             {
               "id": 13,
@@ -2370,7 +2942,18 @@ const VSTEP_TESTS_DATA = {
                 "wood",
                 "beef"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Đâu không phải là sản phẩm được xuất khẩu từ Brazil sang Bắc Mỹ?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "đậu nành",
+                "kim cương",
+                "gỗ",
+                "thịt bò"
+              ],
+              "evidence": "There is enormous demand in North America and Asia for Brazilian and Peruvian products, including soybeans, beef, and gold. A number of companies in Cusco and Puerto Maldonado also sell wood to different corners of the world [Paragraph 3]",
+              "evidenceVi": "Có nhu cầu rất lớn ở Bắc Mỹ và châu Á đối với các sản phẩm của Brazil và Peru, bao gồm đậu nành, thịt bò và vàng. Một số công ty ở Cuso và Puerto Malonao cũng bán gỗ đến các nơi khác nhau trên thế giới. [Đoạn 3]",
+              "explanation": "What is NOT a product exported from Brazil to North America? (Đâu không phải là sản phẩm được xuất khẩu từ Brazil sang Bắc Mỹ?) There is enormous demand in North America and Asia for Brazilian and Peruvian products, including soybeans, beef, and gold. A number of companies in Cusco and Puerto Maldonado also sell wood to different corners of the world [Paragraph 3] Có nhu cầu rất lớn ở Bắc Mỹ và châu Á đối với các sản phẩm của Brazil và Peru, bao gồm đậu nành, thịt bò và vàng. Một số công ty ở Cuso và Puerto Malonao cũng bán gỗ đến các nơi khác nhau trên thế giới. [Đoạn 3] A. đậu nành B. kim cương C. gỗ D. thịt bò"
             },
             {
               "id": 14,
@@ -2381,7 +2964,18 @@ const VSTEP_TESTS_DATA = {
                 "eventually",
                 "optimistically"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Cum từ in the long run trong đoạn 3 có thể được thay thế bằng",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "mặt khác",
+                "như mong đợi",
+                "cuối cùng",
+                "lạc quan"
+              ],
+              "evidence": "ENGLISH",
+              "evidenceVi": "In the long run có nghĩa là về lâu dài",
+              "explanation": "The phrase 'in the long run' in paragraph 3 could be replaced by (Cum từ in the long run trong đoạn 3 có thể được thay thế bằng) In the long run có nghĩa là về lâu dài A. mặt khác B. như mong đợi C. cuối cùng D. lạc quan"
             },
             {
               "id": 15,
@@ -2392,7 +2986,18 @@ const VSTEP_TESTS_DATA = {
                 "It will increase the number of tourists in Peru.",
                 "Goods will reach customers faster."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Điều gì KHÔNG được đưa ra là lý do đường cao tốc sẽ tốt cho Peru?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Chi phí vận chuyển hàng hóa sẽ thấp hơn. → Được đề cập trong đoạn văn",
+                "Hàng hóa sẽ đến tay khách hàng trong tình trạng tốt hơn. → Được đề cập trong đoạn văn",
+                "Nó sẽ làm tăng số lượng khách du lịch ở Peru. → Không được đề cập trong đoạn văn",
+                "Hàng hóa sẽ đến tay khách hàng nhanh hơn. → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "Thanks to the highway, wood can now reach the Pacific in days; in the past, it could take a week or more. This lowers costs and allows the wood to reach a company's customers sooner, and also in better condition. [Paragraph 3]",
+              "evidenceVi": "Nhờ có đường cao tốc, gỗ hiện có thể đến Thái Bình Dương trong vài ngày; trong quá khú, có thể mất một tuần hoặc hơn thế. Điều này làm giảm chi phí và giúp gỗ tiếp cận khách hàng của công ty sóm hơn và cũng trong tình trạng tốt hơn. [Đoạn 3]",
+              "explanation": "15 What is NOT given as a reason the highway will be good for Peru? (Điều gì KHÔNG được đưa ra là lý do đường cao tốc sẽ tốt cho Peru?) Thanks to the highway, wood can now reach the Pacific in days; in the past, it could take a week or more. This lowers costs and allows the wood to reach a company's customers sooner, and also in better condition. [Paragraph 3] Nhờ có đường cao tốc, gỗ hiện có thể đến Thái Bình Dương trong vài ngày; trong quá khú, có thể mất một tuần hoặc hơn thế. Điều này làm giảm chi phí và giúp gỗ tiếp cận khách hàng của công ty sóm hơn và cũng trong tình trạng tốt hơn. [Đoạn 3] A. Chi phí vận chuyển hàng hóa sẽ thấp hơn. → Được đề cập trong đoạn văn B. Hàng hóa sẽ đến tay khách hàng trong tình trạng tốt hơn. → Được đề cập trong đoạn văn C. Nó sẽ làm tăng số lượng khách du lịch ở Peru. → Không được đề cập trong đoạn văn D. Hàng hóa sẽ đến tay khách hàng nhanh hơn. → Được đề cập trong đoạn văn"
             },
             {
               "id": 16,
@@ -2403,7 +3008,18 @@ const VSTEP_TESTS_DATA = {
                 "The highway will have an impact on plants and animals.",
                 "The cities along the highway will become overpopulated."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Bài đọc đề cập cụ thể đến mối quan tâm nào sau đây?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Tăng cường khai thác sẽ dẫn đến xói mòn đất.",
+                "Làm nông nghiệp sẽ dẫn đến gia tăng ô nhiễm nguồn nước.",
+                "Đường cao tốc sẽ có tác động đến thực vật và động vật.",
+                "Các thành phố dọc theo đường cao tốc sẽ trở nên quá đông đúc."
+              ],
+              "evidence": "As more people are moving into the region, environmentalists are worrying about the impact this will have on the Amazon's plants and animals, many of which are found nowhere else. [Paragraph 4]",
+              "evidenceVi": "Khi ngày càng có nhiều người di chuyển đến khu vực này, các nhà môi trường đang lo lắng về tác động mà điều này sẽ gây ra đối với các loài động thực vật ở Amazon, nhiều loài trong số đó không được tìm thấy ở nơi khác. [Đoạn 4]",
+              "explanation": "° 16 Which of the following concerns does the reading specifically mention? (Bài đọc đề cập cụ thể đến mối quan tâm nào sau đây?) As more people are moving into the region, environmentalists are worrying about the impact this will have on the Amazon's plants and animals, many of which are found nowhere else. [Paragraph 4] Khi ngày càng có nhiều người di chuyển đến khu vực này, các nhà môi trường đang lo lắng về tác động mà điều này sẽ gây ra đối với các loài động thực vật ở Amazon, nhiều loài trong số đó không được tìm thấy ở nơi khác. [Đoạn 4] A. Tăng cường khai thác sẽ dẫn đến xói mòn đất. B. Làm nông nghiệp sẽ dẫn đến gia tăng ô nhiễm nguồn nước. C. Đường cao tốc sẽ có tác động đến thực vật và động vật. 292 D. Các thành phố dọc theo đường cao tốc sẽ trở nên quá đông đúc."
             },
             {
               "id": 17,
@@ -2414,7 +3030,18 @@ const VSTEP_TESTS_DATA = {
                 "Killing animals in the forest.",
                 "Mining gold and farming."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Theo đoạn văn, hoạt động nào có tác động đến môi trường?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Chặt cây lấy gỗ.",
+                "Xây dựng khách sạn, nhà hàng dọc đường quốc lộ.",
+                "Giết động vật trong rừng.",
+                "Khai thác vàng và trồng trọt."
+              ],
+              "evidence": "There's a lot of money to be made in mining, as well as in farming, says environmental photographer Gabby Salazar... Studies show three-quarters of the deforestation of the Brazilian Amazon occurs within 50 kilometers (30 miles) of a highway, and environmentalists like Salazar are concerned that the same thing will happen in Peru. \"It's having an impact on the environment,\" she explains. [Paragraph 5]",
+              "evidenceVi": "Nhiếp ảnh gia môi trường Gabby Salazar cho biết có rất nhiều tiền kiếm được từ khai thác mỏ cũng nhu trồng trọt... Các nghiên cứu chi ra rằng 3/4 tình trạng phá rừng của rừng Amazon ở Brazil xảy ra trong vòng 50 kilomet đường cao tốc và các nhà môi trường học như Salazar lo ngại rằng điều tương tự sẽ xảy ra ở Peru. Cô ấy giái thích \"Nó có tác động đến môi trường\". [Đoạn 5]",
+              "explanation": "17 According to the passage, which activity has an impact on the environment? (Theo đoạn văn, hoạt động nào có tác động đến môi trường?) There's a lot of money to be made in mining, as well as in farming, says environmental photographer Gabby Salazar... Studies show three-quarters of the deforestation of the Brazilian Amazon occurs within 50 kilometers (30 miles) of a highway, and environmentalists like Salazar are concerned that the same thing will happen in Peru. \"It's having an impact on the environment,\" she explains. [Paragraph 5] Nhiếp ảnh gia môi trường Gabby Salazar cho biết có rất nhiều tiền kiếm được từ khai thác mỏ cũng nhu trồng trọt... Các nghiên cứu chi ra rằng 3/4 tình trạng phá rừng của rừng Amazon ở Brazil xảy ra trong vòng 50 kilomet đường cao tốc và các nhà môi trường học như Salazar lo ngại rằng điều tương tự sẽ xảy ra ở Peru. Cô ấy giái thích \"Nó có tác động đến môi trường\". [Đoạn 5] A. Chặt cây lấy gỗ. B. Xây dựng khách sạn, nhà hàng dọc đường quốc lộ. C. Giết động vật trong rừng. D. Khai thác vàng và trồng trọt."
             },
             {
               "id": 18,
@@ -2425,7 +3052,18 @@ const VSTEP_TESTS_DATA = {
                 "transportation risks",
                 "depopulation risks"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "'These risks' trong đoạn 6đề cập đến điều gì?",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "rủi ro môi trường",
+                "rủi ro tài chính",
+                "rủi ro vận chuyển",
+                "rủi ro suy giảm dân số"
+              ],
+              "evidence": "She explains: \"It's having an impact on the people as well.\" Faced with these risks, many Peruvians talk about the importance of being practical. \"In rural Peru, a lot of people are living in poverty, so it's very difficult to say don't build the highway.\" explains Roger Mustalish, president of the Amazon Center for Environmental Education and Research.",
+              "evidenceVi": "Cô ấy giải thích: \"Nó cũng có tác động đến mọi người.\" Đối mặt với những rủi ro này, nhiều người Peru nói về tầm quan trọng của tính Amazon giải thích: \"O vùng nông thôn Peru, rất nhiều người đang sống trong cảnh nghèođói, vì vậy rất khóđể nói rằng cùng xy dựng ờng cao tốc.\"",
+              "explanation": "What does 'these risks' in paragraph 6 refer to? ('These risks' trong đoạn 6đề cập đến điều gì?) She explains: \"It's having an impact on the people as well.\" Faced with these risks, many Peruvians talk about the importance of being practical. \"In rural Peru, a lot of people are living in poverty, so it's very difficult to say don't build the highway.\" explains Roger Mustalish, president of the Amazon Center for Environmental Education and Research. Cô ấy giải thích: \"Nó cũng có tác động đến mọi người.\" Đối mặt với những rủi ro này, nhiều người Peru nói về tầm quan trọng của tính Amazon giải thích: \"O vùng nông thôn Peru, rất nhiều người đang sống trong cảnh nghèođói, vì vậy rất khóđể nói rằng cùng xy dựng ờng cao tốc.\" A. rủi ro môi trường B. rủi ro tài chính 293 C. rủi ro vận chuyển D. rủi ro suy giảm dân số"
             },
             {
               "id": 19,
@@ -2436,7 +3074,18 @@ const VSTEP_TESTS_DATA = {
                 "An End to Poverty",
                 "Say No to Highways"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Tiêu đề phù hợp nhất cho đoạn cuối là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "Một tương lai tích cực",
+                "Tìm sự cân bằng phù hợp",
+                "Chấm dứt nghèo đói",
+                "Nói Không với Đường cao tốc"
+              ],
+              "evidence": "\"Right across the border in Brazil, you see soybean farms all over the place.\" Studies show three-quarters of the deforestation of the Brazilian Amazon occurs within 50 kilometers (30 miles) of a highway, and environmentalists like Salazar are concerned that the same thing will happen in Peru.",
+              "evidenceVi": "Đối chiếu nội dung toàn bài đọc với các phương án trên, phương án B (Tìm sự cân bằng phù hợp) là đáp án chính xác.",
+              "explanation": "19 What would be the best heading for the final paragraph? (Tiêu đề phù hợp nhất cho đoạn cuối là gì?) A. Một tương lai tích cực B. Tìm sự cân bằng phù hợp C. Chấm dứt nghèo đói D. Nói Không với Đường cao tốc"
             },
             {
               "id": 20,
@@ -2447,13 +3096,24 @@ const VSTEP_TESTS_DATA = {
                 "unsure",
                 "indifferent"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Thái độ của tác giả đối với tác động của đường cao tốc có thể được mô tá là",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "tích cực",
+                "tiêu cực",
+                "không chắc chắn",
+                "thờ ơ"
+              ],
+              "evidence": "Will these changes be mostly positive or negative? Many Peruvians are hopeful, but only time will tell. [Paragraph 6]",
+              "evidenceVi": "Những thay đổi này chủ yếu là tích cực hay tiêu cực? Nhiều người Peru đang hy vọng, nhưng chi có thời gian mới trả lời được. [Đoạn 6]",
+              "explanation": "C 20) The author's attitude toward the impact of the highway can be described as (Thái độ của tác giả đối với tác động của đường cao tốc có thể được mô tá là) Will these changes be mostly positive or negative? Many Peruvians are hopeful, but only time will tell. [Paragraph 6] Những thay đổi này chủ yếu là tích cực hay tiêu cực? Nhiều người Peru đang hy vọng, nhưng chi có thời gian mới trả lời được. [Đoạn 6] A. tích cực B. tiêu cực C. không chắc chắn D. thờ ơ"
             }
           ]
         },
         {
           "partId": 3,
-          "title": "Reading Passage 3",
+          "title": "Passage 3: The Cockayne Project of 1614",
           "passage": "<p>After 45 years of the queen's rule, James I <strong>succeeded</strong> Elizabeth I to the English throne in 1603, at which point the English economy was struggling. The population of England was swelling, food production was insufficient, and prices were high. Despite <strong>its</strong> instability, a few industries brought reliable income to the English economy. In particular, many merchants relied on the export of cloth to continental Europe. For the first decade of James I's reign, the cloth trade prospered and was an important source of revenue for the English. However, the king was to make a serious mistake that would eventually lead to the fall of the English cloth trade.</p><p>In 1614, William Cockayne, an English merchant and politician, proposed that James I make a dramatic change to the way the English exported cloth. At the time, the English produced primarily unfinished cloth. <strong>This</strong> meant that they sold cloth that had not been dyed, bleached, or otherwise processed. Most often, companies in the Netherlands bought the plain cloth from England and finished it themselves. The Dutch were experts in the complex procedures and technologies required to finish cloth, and these processes added significant value to the unfinished cloth they had purchased from England. As a result, Dutch cloth companies could sell their goods at much higher prices than the English could. Hoping to transfer these profits to English companies, Cockayne proposed that the English finish the cloth themselves to increase the value of their cloth exports. He also asked James I to establish a company, which was to function under Cockayne's leadership, that would control and monopolize the export of finished cloth to continental Europe. The king was in need of money, and the prospect of increased revenue appealed to him. Thus, he agreed to Cockayne's plan and, per Cockayne's request, founded the King's Merchant Adventurers, a company with a primary purpose of exporting finished cloth.</p><p>However, Cockayne's plan disrupted the previously steady English cloth trade and was ultimately ineffective for a number of reasons. First, James I's support of Cockayne's company created a rift between the king and many powerful English merchants, particularly the members of the unfinished cloth company called the Merchant Adventurers, which had been cast aside in favor of Cockayne's group. Furthermore, the Dutch, who had previously been Europe's main supplier of finished cloth, responded to English competition by refusing to purchase any English cloth products, and many other European nations did the same. In addition, merchants in other countries refused to ship English cloth or charged English businesspeople <strong>inflated</strong> fees for shipping. The resistance from abroad was particularly damaging to the King's Merchant Adventurers because it could not afford the ships that were necessary to transport <strong>its</strong> goods to European markets.</p><p>In addition to the difficulties caused by <strong>its</strong> widespread unpopularity, Cockayne's company was unable to produce quality goods. For one, Cockayne did not have the funds to acquire the machines needed to finish cloth. <strong>[A]</strong> Moreover, English cloth makers were not experts in the finishing process and could not match the high-quality finished cloth produced by their competitors in the Netherlands. <strong>[B]</strong> By 1617, just three years after the company was established, James I had dissolved the King's Merchant Adventurers. <strong>[C]</strong> The failure of the King's Merchant Adventurers did more than bankrupt those who had supported <strong>its</strong> efforts. <strong>[D]</strong> The damage Cockayne's plan inflicted on the cloth trade had disastrous economic effects on other industries as well.</p>",
           "questions": [
             {
@@ -2465,7 +3125,18 @@ const VSTEP_TESTS_DATA = {
                 "turned aside",
                 "kept back"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'succeeded\" trong đoạn 1 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "đã chấm dứt",
+                "đã kế nhiệm",
+                "đã từ chối",
+                "đã giữ lại"
+              ],
+              "evidence": "After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling.",
+              "evidenceVi": "Sau 45 năm trị vì của nữ hoàng, James / kế vị Elizabeth | lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn.",
+              "explanation": "PASSAGE 3 The word 'succeeded' in paragraph 1 is closest in meaning to (Từ 'succeeded\" trong đoạn 1 gần nghĩa nhất với từ) After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling. Sau 45 năm trị vì của nữ hoàng, James / kế vị Elizabeth | lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn. 294 A. đã chấm dứt B. đã kế nhiệm C. đã từ chối D. đã giữ lại"
             },
             {
               "id": 22,
@@ -2476,7 +3147,18 @@ const VSTEP_TESTS_DATA = {
                 "income",
                 "the English economy"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Từ 'its' trong đoạn 1 đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "dân số",
+                "sản lượng lương thực",
+                "thu nhập",
+                "nền kinh tế Anh"
+              ],
+              "evidence": "After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling ... Despite its instability, a few industries brought reliable income to the English economy.",
+              "evidenceVi": "Sau 45 năm trị vì của Nữ hoàng, James / kế vị Elizabeth | lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn ... Bất chấp sự bất ổn của nó, một số ngành công nghiệp đã mang lại thu nhập ổn định cho nền kinh tế Anh.",
+              "explanation": "The word 'its' in paragraph 1 refers to (Từ 'its' trong đoạn 1 đề cập đến) After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling ... Despite its instability, a few industries brought reliable income to the English economy. Sau 45 năm trị vì của Nữ hoàng, James / kế vị Elizabeth | lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn ... Bất chấp sự bất ổn của nó, một số ngành công nghiệp đã mang lại thu nhập ổn định cho nền kinh tế Anh. A. dân số B. sản lượng lương thực C. thu nhập D. nền kinh tế Anh"
             },
             {
               "id": 23,
@@ -2487,7 +3169,18 @@ const VSTEP_TESTS_DATA = {
                 "to show the poor state of the English economy in 1603.",
                 "to show the king's mismanagement of the country."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Tại sao tác giả đề cập đến sán lượng lương thực không đủ trong đoạn 1?",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "để cho thấy sự cần thiết của việc mở rộng ngành thương mại vải ở Anh.",
+                "để chỉ ra hậu quả của việc chú trọng nhiều vào ngành thương mại vải.",
+                "thể hiện tình trạng nghèo nàn của nền kinh tế Anh năm 1603.",
+                "để thể hiện sự quản lý đất nước yếu kém của nhà vua."
+              ],
+              "evidence": "After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling. The population of England was swelling, food production was insufficient, and prices were high.",
+              "evidenceVi": "Sau 45 năm trị vì của Nữ hoàng, James / kế vị Elizabeth I lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn. Dân số nước Anh tăng lên, sản lượng lương thực không đủ và giá cả cao.",
+              "explanation": "23 Why does the author mention insufficient food production in paragraph 1? (Tại sao tác giả đề cập đến sán lượng lương thực không đủ trong đoạn 1?) After 45 years of the queen's rule, James I succeeded Elizabeth I to the English throne in 1603, at which point the English economy was struggling. The population of England was swelling, food production was insufficient, and prices were high. Sau 45 năm trị vì của Nữ hoàng, James / kế vị Elizabeth I lên ngai vàng nước Anh vào năm 1603, vào thời điểm này nền kinh tế Anh đang gặp khó khăn. Dân số nước Anh tăng lên, sản lượng lương thực không đủ và giá cả cao. A. để cho thấy sự cần thiết của việc mở rộng ngành thương mại vải ở Anh. B. để chỉ ra hậu quả của việc chú trọng nhiều vào ngành thương mại vải. C. thể hiện tình trạng nghèo nàn của nền kinh tế Anh năm 1603. D. để thể hiện sự quản lý đất nước yếu kém của nhà vua."
             },
             {
               "id": 24,
@@ -2498,7 +3191,18 @@ const VSTEP_TESTS_DATA = {
                 "The interruption of cloth supply to merchants in the Netherlands",
                 "A shift in the primary activities of the English cloth industry"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Điều gì KHÔNG PHAI là một thay đổi mà William Cockayne đề xuất cho ngành thương mại vải ở Anh?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Việc thành lập một công ty chuyên kinh doanh vải → Được đề cập trong đoạn văn",
+                "Tập trung vào việc tăng giá trị vải được tạo ra ở Anh → Được đề cập trong đoạn văn",
+                "Việc cung cấp vải cho các thương gia ở Hà Lan bị gián đoạn → Không được đề cập trong đoạn văn",
+                "Một sự thay đổi trong các hoạt động chính của ngành công nghiệp vải ở Anh → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "In 1614, William Cockayne, an English merchant and politician, proposed that James I make a dramatic change to the way the English exported cloth... Hoping to transfer these profits to English companies, Cockayne proposed that the English finish the cloth themselves to increase the value of their cloth exports. He also asked James I to establish a company, which was to function under Cockayne's leadership, that would control and monopolize the export of finished cloth to continental Europe. [Paragraph 2]",
+              "evidenceVi": "Năm 1614, William Cockayne, một thương gia và chính trị gia người Anh, đề xuất rằng James I nên thực hiện một sự thay đổi đáng kể đối với cách thức xuất khẩu vải của Anh... Với hy vọng chuyển những khoán lợi nhuận này cho các công ty Anh, Cockayne đề xuất rằng người Anh tự hoàn thiện vải để tăng giá trị xuất khẩu vải của họ. Ông cũng đề nghị James / thành lập một công ty, hoạt động dưới sự lãnh đạo của Cockayne, sẽ kiếm soát và độc quyền xuất khẩu vải thành phẩm sang châu Âu lục địa. [Đoạn 2]",
+              "explanation": "What is NOT a change that William Cockayne proposed to the trade? (Điều gì KHÔNG PHAI là một thay đổi mà William Cockayne đề xuất cho ngành thương mại vải ở Anh?) In 1614, William Cockayne, an English merchant and politician, proposed that James I make a dramatic change to the way the English exported cloth... Hoping to transfer these profits to, Cockayne proposed that the English finish the cloth themselves to increase the value of their cloth exports. He also asked James I to establish a company, which was to function under Cockayne's leadership, that would control and monopolize the export of finished cloth to continental Europe. [Paragraph 2] Năm 1614, William Cockayne, một thương gia và chính trị gia người Anh, đề xuất rằng James I nên thực hiện một sự thay đổi đáng kể đối với cách thức xuất khẩu vải của Anh... Với hy vọng chuyển những khoán lợi nhuận này cho các công ty Anh, Cockayne đề xuất rằng người Anh tự hoàn thiện vải để tăng giá trị xuất khẩu vải của họ. Ông cũng đề nghị James / thành lập một công ty, hoạt động dưới sự lãnh đạo của Cockayne, sẽ kiếm soát và độc quyền xuất khẩu vải thành phẩm sang châu Âu lục địa. [Đoạn 2] A. Việc thành lập một công ty chuyên kinh doanh vải → Được đề cập trong đoạn văn B. Tập trung vào việc tăng giá trị vải được tạo ra ở Anh → Được đề cập trong đoạn văn C. Việc cung cấp vải cho các thương gia ở Hà Lan bị gián đoạn → Không được đề cập trong đoạn văn D. Một sự thay đổi trong các hoạt động chính của ngành công nghiệp vải ở Anh → Được đề cập trong đoạn văn"
             },
             {
               "id": 25,
@@ -2509,7 +3213,18 @@ const VSTEP_TESTS_DATA = {
                 "Finished cloth from England was often more valuable than Dutch cloth due to the complicated processes used to treat the cloth.",
                 "Unfinished cloth from England lost its value because the Dutch were able to create finished cloth by using expert techniques."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 23",
+              "questionType": "DẠNG 05: CÂU HỎI DIỄN GIẢI CÂU (Paraphrasing)",
+              "optionsVi": [
+                "Các quy trình và công nghệ được sử dụng để tạo ra vải thành phẩm, thường rất phức tạp, chủ yếu được sử dụng bởi công nhân Hà Lan.",
+                "Vải chưa hoàn thiện từ Anh thường được hoàn thiện bởi người Hà Lan, họ là những chuyên gia trong các quy trình phức tạp khiến vải có giá trị cao hơn.",
+                "Vải thành phẩm của Anh thường có giá trị cao hơn vải của Hà Lan do các quy trình xử lý vải phức tạp.",
+                "Vải chưa hoàn thiện của Anh mất giá vì người Hà Lan có thể tạo ra vải thành phẩm bằng cách sử dụng các kỹ thuật của chuyên gia."
+              ],
+              "evidence": "The Dutch were experts in the complex procedures and fechnologies required to finish cloth, and these processes added significant value to the unfinished cloth they had purchased from England.",
+              "evidenceVi": "Người Hà Lan là những chuyên gia trong các quy trình phức tạp và công nghệ cần thiết để hoàn thiện vải, và những quy trình này đã làm tăng giá trị đáng kể cho tấm vải chưa hoàn thiện mà họ đã mua từ Anh.",
+              "explanation": "25 What best paraphrases the following sentence in paragraph 2? (Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 23) The Dutch were experts in the complex procedures and fechnologies required to finish cloth, and these processes added significant value to the unfinished cloth they had purchased from England. Người Hà Lan là những chuyên gia trong các quy trình phức tạp và công nghệ cần thiết để hoàn thiện vải, và những quy trình này đã làm tăng giá trị đáng kể cho tấm vải chưa hoàn thiện mà họ đã mua từ Anh. 296 A. Các quy trình và công nghệ được sử dụng để tạo ra vải thành phẩm, thường rất phức tạp, chủ yếu được sử dụng bởi công nhân Hà Lan. B. Vải chưa hoàn thiện từ Anh thường được hoàn thiện bởi người Hà Lan, họ là những chuyên gia trong các quy trình phức tạp khiến vải có giá trị cao hơn. C. Vải thành phẩm của Anh thường có giá trị cao hơn vải của Hà Lan do các quy trình xử lý vải phức tạp. D. Vải chưa hoàn thiện của Anh mất giá vì người Hà Lan có thể tạo ra vải thành phẩm bằng cách sử dụng các kỹ thuật của chuyên gia."
             },
             {
               "id": 26,
@@ -2520,7 +3235,18 @@ const VSTEP_TESTS_DATA = {
                 "He worried about England's overreliance on trade partnerships with the Netherlands.",
                 "He wanted to encourage technological advancement in English industries."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tại sao nhà vua đồng ý với những đề nghị của Cockayne?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Ông ấy muốn cải thiện nền kinh tế Anh một cách nhanh chóng.",
+                "Ông tin rằng những thay đổi này sẽ giúp nước Anh mở rộng ngành công nghiệp vải.",
+                "Ông ấy lo lắng về việc Anh quá coi trọng quan hệ đối tác thương mại với Hà Lan.",
+                "Ông ấy muốn khuyến khích tiến bộ công nghệ trong các ngành công nghiệp tiếng Anh."
+              ],
+              "evidence": "The king was in need of money, and the prospect of increased revenue appealed to him. Thus, he agreed to Cockayne's plan and, per Cockayne's request, founded the King's Merchant Adventurers, a company with a primary purpose of exporting finished cloth. [Paragraph 2]",
+              "evidenceVi": "Nhà vua đang cần tiền, và triển vọng tăng doanh thu đã hấp dẫn ông. Do đó, ông đồng ý với kế hoạch của Cockayne và theo yêu cầu của Cockayne, thành lập công ty King's Merchant Adventurers, một công ty với mục đích chính là xuất khẩu vải thành phẩm. [Đoạn 2]",
+              "explanation": "Why did the king agree to Cockayne's proposals? (Tại sao nhà vua đồng ý với những đề nghị của Cockayne?) The king was in need of money, and the prospect of increased revenue appealed to him. Thus, he agreed to Cockayne's plan and, per Cockayne's request, founded the King's Merchant Adventurers, a company with a primary purpose of exporting finished cloth. [Paragraph 2] Nhà vua đang cần tiền, và triển vọng tăng doanh thu đã hấp dẫn ông. Do đó, ông đồng ý với kế hoạch của Cockayne và theo yêu cầu của Cockayne, thành lập công ty King's Merchant Adventurers, một công ty với mục đích chính là xuất khẩu vải thành phẩm. [Đoạn 2] Ông ấy muốn cải thiện nền kinh tế Anh một cách nhanh chóng. Ông tin rằng những thay đổi này sẽ giúp nước Anh mở rộng ngành công nghiệp vải. C. Ông ấy lo lắng về việc Anh quá coi trọng quan hệ đối tác thương mại với Hà Lan. D. Ông ấy muốn khuyến khích tiến bộ công nghệ trong các ngành công nghiệp tiếng Anh."
             },
             {
               "id": 27,
@@ -2531,7 +3257,18 @@ const VSTEP_TESTS_DATA = {
                 "It was forced to focus primarily on shipping instead of the cloth trade.",
                 "It became the top English trader due to the unpopularity of Cockayne's plan."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Điều gì là đúng về Merchant Adventurers?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó tiếp tục bán vải cho người Hà Lan sau khi thực hiện kế hoạch của Cockayne.",
+                "Các thành viên của nó phản đối những thay đổi do Cockayne đề xuất.",
+                "Nó buộc phải tập trung chủ yếu vào vận chuyển thay vì buôn bán vải.",
+                "Nó trở thành thương nhân hàng đầu của Anh do kế hoạch của Cockayne không được ưa chuộng."
+              ],
+              "evidence": "First, James I's support of Cockayne's company created a rift between the king and many powerful English merchants, particularly the members of the unfinished cloth company called the Merchant Adventurers, which had been cast aside in favor of Cockayne's group. [Paragraph 3]",
+              "evidenceVi": "Đầu tiên, sự ứng hộ của James / đối với công ty của Cockayne đã tạo ra sự rạn nứt giữa nhà vua và nhiều thương gia quyền lực của Anh, đặc biệt là các thành viên của công ty vải chưa hoàn thiện có tên là Merchant Adventurers, nhà vua đã gạt họ sang một bên để úng hộ nhóm của Cockayne. [Đoạn 3]",
+              "explanation": "27 What is true about the Merchant Adventurers? (Điều gì là đúng về Merchant Adventurers?) First, James I's support of Cockayne's company created a rift between the king and many powerful English merchants, particularly the members of the unfinished cloth company called the Merchant Adventurers, which had been cast aside in favor of Cockayne's group. [Paragraph 3] 297 Đầu tiên, sự ứng hộ của James / đối với công ty của Cockayne đã tạo ra sự rạn nứt giữa nhà vua và nhiều thương gia quyền lực của Anh, đặc biệt là các thành viên của công ty vải chưa hoàn thiện có tên là Merchant Adventurers, nhà vua đã gạt họ sang một bên để úng hộ nhóm của Cockayne. [Đoạn 3] A. Nó tiếp tục bán vải cho người Hà Lan sau khi thực hiện kế hoạch của Cockayne. B. Các thành viên của nó phản đối những thay đổi do Cockayne đề xuất. C. Nó buộc phải tập trung chủ yếu vào vận chuyển thay vì buôn bán vải. D. Nó trở thành thương nhân hàng đầu của Anh do kế hoạch của Cockayne không được ưa chuộng."
             },
             {
               "id": 28,
@@ -2542,7 +3279,18 @@ const VSTEP_TESTS_DATA = {
                 "secret",
                 "increased"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Từ 'inflated' trong đoạn 3 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "không công bằng",
+                "đặc biệt",
+                "bí mật",
+                "tăng lên"
+              ],
+              "evidence": "In addition, merchants in other countries refused to ship English cloth or charged English businesspeople inflated fees for shipping.",
+              "evidenceVi": "Inflate có nghĩa là tăng cao",
+              "explanation": "28 The word 'inflated' in paragraph 3 is closest in meaning to (Từ 'inflated' trong đoạn 3 gần nghĩa nhất với từ) Inflate có nghĩa là tăng cao A. không công bằng B. đặc biệt C. bí mật D. tăng lên"
             },
             {
               "id": 29,
@@ -2553,7 +3301,18 @@ const VSTEP_TESTS_DATA = {
                 "Its employees didn't have the necessary knowledge about finishing cloth.",
                 "It had an inadequate supply of unfinished cloth."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Yếu tố nào sau đây là nguyên nhân khiến Merchant Adventurers của nhà vua không thể tạo ra hàng hóa có chất lượng?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó không có sự hỗ trợ tài chính từ nhà vua.",
+                "Nó không đủ khả năng trả cho các chuyên gia hoàn thiện vải.",
+                "Nhân viên của nó không có kiến thức cần thiết về hoàn thiện vải.",
+                "Nó không có đủ nguồn cung cấp vải chưa hoàn thiện."
+              ],
+              "evidence": "Moreover, English cloth makers were not experts in the finishing process and could not match the high-quality finished cloth produced by their competitors in the Netherlands. [Paragraph 4]",
+              "evidenceVi": "Hơn nữa, các nhà sản xuất vải ở Anh không phải là chuyên gia trong quá trình hoàn thiện và không thể so sánh được với vải thành phẩm chất lượng cao được sản xuất bởi các đối thú cạnh tranh của họ ở Hà Lan. [Đoạn 4]",
+              "explanation": "Which of the following was a factor in the King's Merchant Adventurers inability to create quality goods? (Yếu tố nào sau đây là nguyên nhân khiến Merchant Adventurers của nhà vua không thể tạo ra hàng hóa có chất lượng?) Moreover, makers were not experts in the finishing process and could not match the high-quality finished cloth produced by their competitors in the Netherlands. [Paragraph 4] Hơn nữa, các nhà sản xuất vải ở Anh không phải là chuyên gia trong quá trình hoàn thiện và không thể so sánh được với vải thành phẩm chất lượng cao được sản xuất bởi các đối thú cạnh tranh của họ ở Hà Lan. [Đoạn 4] A. Nó không có sự hỗ trợ tài chính từ nhà vua. B. Nó không đủ khả năng trả cho các chuyên gia hoàn thiện vải. C. Nhân viên của nó không có kiến thức cần thiết về hoàn thiện vải. D. Nó không có đủ nguồn cung cấp vải chưa hoàn thiện."
             },
             {
               "id": 30,
@@ -2564,13 +3323,24 @@ const VSTEP_TESTS_DATA = {
                 "[C]",
                 "[D]"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Câu dưới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?",
+              "questionType": "DẠNG 04: CÂU HỎI CHÈN CÂU (Sentence Insertion)",
+              "optionsVi": [
+                "Vị trí [A] trong đoạn văn",
+                "Vị trí [B] trong đoạn văn",
+                "Vị trí [C] trong đoạn văn",
+                "Vị trí [D] trong đoạn văn"
+              ],
+              "evidence": "He also reinstated the previous cloth export company, the Merchant Adventurers.",
+              "evidenceVi": "Ông cũng khôi phục lại công ty xuất khẩu vải trước đây, Merchant Adventurers. Ở trước vị trí [C] là câu: \"By 1617, just three years after the company was established, James I had dissolved the King's Merchant Adventurers.\" (Đến năm 1617, chi ba năm sau khi công ty được thành lập, James / đã giải thể Merchant Adventurers của nhà vua) → phù hợp với câu nêu ra ở đề bài vì 2 câu nói đến việc khôi phục công ty cũ sau khi giải thể một công ty.",
+              "explanation": "298 In which space (marked A, B, C and D in the passage) will the following sentence fit? (Câu dưới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?) He also reinstated the previous cloth export company, the Merchant Adventurers. Ông cũng khôi phục lại công ty xuất khẩu vải trước đây, Merchant Adventurers. Ở trước vị trí [C] là câu: \"By 1617, just three years after the company was established, James I had dissolved the King's Merchant Adventurers.\" (Đến năm 1617, chi ba năm sau khi công ty được thành lập, James / đã giải thể Merchant Adventurers của nhà vua) → phù hợp với câu nêu ra ở đề bài vì 2 câu nói đến việc khôi phục công ty cũ sau khi giải thể một công ty."
             }
           ]
         },
         {
           "partId": 4,
-          "title": "Reading Passage 4",
+          "title": "Passage 4: Sustainable Fishing & Marine Conservation",
           "passage": "<p>In 1997, multinational corporate giant Unilever joined with the World Wildlife Fund (WWF) to create the Marine Stewardship Council (MSC), an organization created to set standards for sustainable, environmentally sound practices for the fishing industry. These standards were voluntary for fisheries and fish suppliers, but full compliance with the standards earned any supplier MSC certification, which assured buyers that the seafood was caught and handled responsibly. Seafood with MSC certification earns higher prices on the wholesale and retail markets, so achieving MSC certification is worth it for producers. The cost of making the changes required to become MSC certified ranges from $50,000 to $500,000 for each fishing boat operator or processor, and can take up to two years to complete the <strong>rigorous</strong> process. Despite this, becoming MSC certified makes sense for operators and processors because of the higher prices their products command.</p><p>There are two standards managed by the MSC: the environmental standard for sustainable fishing and the chain of custody standard for seafood traceability. The environmental standard contains three practices: 1) sustainable fish stocks, 2) minimizing environmental impact, and 3) effective management. Each of these 3 practices is supported by approximately 10 more detailed criteria.</p><p>Sustainable fish stocks are important so that the seafood population continues to thrive. <em>Overfishing of certain species threatens their existence, so to prevent extinction, the MSC requires boat operators and fisheries to prove that they are fishing numbers of each species that allow for repopulation.</em> The standard states that \"The fishing activity must be at a level which is sustainable for the fish population. Any certified fishery must operate so that fishing can continue <strong>indefinitely</strong> and is not overexploiting the resources.\"</p><p>Minimizing environmental impact means that fisheries commit to leave the ecosystems and neighborhoods in which they operate undamaged by their operations. The standard states, \"Fishing operations should be managed to maintain the structure, productivity, function and diversity of the ecosystem on which the fishery depends.\"</p><p>The effective management requirement is designed to prevent fisheries from receiving MSC certification once and then not responding to changes in the environment, local laws and policies, or fish populations. This requires fisheries to think about possible changes that can occur and how they will respond to those changes in a way that keeps <strong>them</strong> in compliance with MSC certification standards.</p><p>The chain of custody standard is designed to ensure that fish that is labeled with the MSC certification was caught at a certified fishery, and that noncertified fish does not enter the MSC-certified system. <strong>This standard</strong> establishes processes to check origin and chain of custody at all steps in the chain.</p><p>The actual MSC certification process relies on independent agencies, certified by the MSC, that audit fishing boat, fishery, and processing plant practices and chains of custody to guarantee that seafood is managed according to procedure from the time it is caught to the time it is sold to consumers. Because of the structure of the fishing industry, with many small, independent boat owners fishing and selling to various processors and suppliers, this chain of command can be complex and confusing. In addition, there is room for abuse of the system, with unscrupulous dealers selling frozen and thawed seafood as fresh, or lying about the location of origin or fishing practices they participate in.</p>",
           "questions": [
             {
@@ -2582,7 +3352,18 @@ const VSTEP_TESTS_DATA = {
                 "It is obligatory.",
                 "It is worth because of the economic benefits."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'rigorous' trong đoạn 1 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "chết",
+                "khó khăn",
+                "cổ đại",
+                "có thể tái tạo"
+              ],
+              "evidence": "The cost of making the changes required to become MSC certified ranges from $50,000 to $500,000 for each fishing boat operator or processor, and can take up to two years to complete the rigorous process.",
+              "evidenceVi": "Rigorous có nghĩa là nghiêm ngặt/chặt ch",
+              "explanation": "PASSAGE 4 31 The word 'rigorous' in paragraph 1 is closest in meaning to (Từ 'rigorous' trong đoạn 1 gần nghĩa nhất với từ) Rigorous có nghĩa là nghiêm ngặt/chặt ch A. chết B. khó khăn C. cổ đại D. có thể tái tạo"
             },
             {
               "id": 32,
@@ -2593,7 +3374,18 @@ const VSTEP_TESTS_DATA = {
                 "If too many of one type of fish are caught, none of them can be certified by the MSC because no one can be certain that the fish that repopulate are caught in a responsible way.",
                 "If too many of one type of fish are caught, boat operators and fisheries may end up putting themselves out of business because they won't have any fish left to catch."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Điều gì KHÔNG ĐÚNG về quy trình đạt chứng chi MSC?",
+              "questionType": "DẠNG 05: CÂU HỎI DIỄN GIẢI CÂU (Paraphrasing)",
+              "optionsVi": [
+                "Nó có thể tốn kém. → Được đề cập trong đoạn văn",
+                "Nó có thể dài dòng. → Được đề cập trong đoạn văn",
+                "Nó là bắt buộc. → Không được đề cập trong đoạn văn",
+                "Nó có giá trị vì lợi ích kinh tế. → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "Seafood with MSC certification earns higher prices on the wholesale and retail markets, so achieving MSC certification is worth it for producers. The cost of making the changes required to become MSC certified ranges from $50,000 to $500,000 for each fishing boat operator or processor, and can take up to two years to complete the rigorous process. [Paragraph 1]",
+              "evidenceVi": "Hải sản có chứng nhận MSC có giá cao hơn trên thị trường bán buôn và bán lẻ, vì vậy việc đạt được chứng chi MSC rất có giá trị đối với người sản xuất. Chi phí thực hiện các thay đổi cần thiết để được chứng nhận MSC dao động từ 50.000 đô la đến 500.000 đô la cho mỗi chủ tàu tàu đánh cá và có thể mất đến hai năm để hoàn thành quy trình nghiêm ngặt này. [Đoạn 1]",
+              "explanation": "• 32 What is NOT true about the process of obtaining MSC certification? (Điều gì KHÔNG ĐÚNG về quy trình đạt chứng chi MSC?) Seafood with MSC certification earns higher prices on the wholesale and retail markets, so achieving MSC certification is worth it for producers. The cost of making the changes required to become MSC certified ranges from $50,000 to $500,000 for each fishing boat operator or processor, and can take up to two years to complete the rigorous process. [Paragraph 1] Hải sản có chứng nhận MSC có giá cao hơn trên thị trường bán buôn và bán lẻ, vì vậy việc đạt được chứng chi MSC rất có giá trị đối với người sản xuất. Chi phí thực hiện các thay đổi cần thiết để được chứng nhận MSC dao động từ 50.000 đô la đến 299 500.000 đô la cho mỗi chủ tàu tàu đánh cá và có thể mất đến hai năm để hoàn thành quy trình nghiêm ngặt này. [Đoạn 1] A. Nó có thể tốn kém. → Được đề cập trong đoạn văn B. Nó có thể dài dòng. → Được đề cập trong đoạn văn C. Nó là bắt buộc. → Không được đề cập trong đoạn văn D. Nó có giá trị vì lợi ích kinh tế. → Được đề cập trong đoạn văn"
             },
             {
               "id": 33,
@@ -2604,7 +3396,18 @@ const VSTEP_TESTS_DATA = {
                 "at no specific time",
                 "without authorization"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 3?",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "Đánh bắt quá nhiều một loại cá có thể dẫn đến tuyệt chúng, vì vậy MSC yêu cầu các ngư trường đảm bảo rằng họ không đánh bắt quá nhiều một loại để chúng có thể sinh sản.",
+                "Nếu đánh bắt quá nhiều một loại cá, MSC không thể chứng nhận những người đánh bắt loại cá đó vì sẽ không còn đủ cá để sinh sản.",
+                "Nếu đánh bắt quá nhiều một loại cá, thì không ai trong số họ có thể được chứng nhận bởi MSC vì không ai có thể chắc chắn rằng những con cá tái sinh sản được đánh bắt một cách có trách nhiệm.",
+                "Nếu đánh bắt quá nhiều một loại cá, các chủ tàu và ngư trường có thể phải ngừng kinh doanh vì họ không còn cá để đánh bắt."
+              ],
+              "evidence": "Overfishing of certain species threatens their existence, so to prevent extinction, the MSC requires boat operators and fisheries to prove that they are fishing numbers of each species that allow for repopulation.",
+              "evidenceVi": "Đánh bắt quá mức một số loài đe dọa sự tồn tại của chúng, vì vậy để ngăn chặn sự tuyệt chúng, MSC yêu cầu các chủ tàu và các ngu trường phải chứng minh rằng số lượng đánh bắt của từng loài cho phép chúng phục hồi số lượng cá thể.",
+              "explanation": "What best paraphrases the following sentence in paragraph 3? (Cách diễn đạt nào phù hợp nhất với câu sau đây trong đoạn 3?) Overfishing of certain species threatens their existence, so to prevent extinction, the MSC requires boat operators and fisheries to prove that they are fishing numbers of each species that allow for repopulation. Đánh bắt quá mức một số loài đe dọa sự tồn tại của chúng, vì vậy để ngăn chặn sự tuyệt chúng, MSC yêu cầu các chủ tàu và các ngu trường phải chứng minh rằng số lượng đánh bắt của từng loài cho phép chúng phục hồi số lượng cá thể. A. Đánh bắt quá nhiều một loại cá có thể dẫn đến tuyệt chúng, vì vậy MSC yêu cầu các ngư trường đảm bảo rằng họ không đánh bắt quá nhiều một loại để chúng có thể sinh sản. B. Nếu đánh bắt quá nhiều một loại cá, MSC không thể chứng nhận những người đánh bắt loại cá đó vì sẽ không còn đủ cá để sinh sản. C. Nếu đánh bắt quá nhiều một loại cá, thì không ai trong số họ có thể được chứng nhận bởi MSC vì không ai có thể chắc chắn rằng những con cá tái sinh sản được đánh bắt một cách có trách nhiệm. D. Nếu đánh bắt quá nhiều một loại cá, các chủ tàu và ngư trường có thể phải ngừng kinh doanh vì họ không còn cá để đánh bắt."
             },
             {
               "id": 34,
@@ -2615,7 +3418,18 @@ const VSTEP_TESTS_DATA = {
                 "guarantee delivery of species ordered by retailers",
                 "preserve fish species from extinction"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ 'indefinitely trong đoạn 3 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "sớm hơn dự kiến",
+                "sau một ngày nhất định",
+                "không có thời gian cụ thể",
+                "không có sự cho phép"
+              ],
+              "evidence": "The environmental standard contains three practices: 1) sustainable fish stocks, 2) minimizing environmental impact, and 3) effective management.",
+              "evidenceVi": "Indefinitely có nghĩa là không xác định",
+              "explanation": "The word 'indefinitely' in paragraph 3 is closest in meaning to (Từ 'indefinitely trong đoạn 3 gần nghĩa nhất với từ) Indefinitely có nghĩa là không xác định A. sớm hơn dự kiến B. sau một ngày nhất định C. không có thời gian cụ thể 300 D. không có sự cho phép"
             },
             {
               "id": 35,
@@ -2626,7 +3440,18 @@ const VSTEP_TESTS_DATA = {
                 "changes",
                 "MSC"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "MSC quan tâm đến nguồn cá bền vững bới vì nó muốn",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "lập hóa đơn cho các ngư trường nhiều hơn đối với các loài bị đánh bắt quá mức",
+                "lai tạo các loài cá mới",
+                "đảm bảo cung cấp các loài cá do người bán lẻ đặt hàng",
+                "bảo tồn các loài cá khỏi nguy cơ tuyệt chủng"
+              ],
+              "evidence": "Sustainable fish stocks are important so that the seafood population continues to thrive. Overfishing of certain species threatens their existence, so to prevent extinction, the MSC requires boat operators and fisheries to prove that they are fishing numbers of each species that allow for repopulation. [Paragraph 3]",
+              "evidenceVi": "Nguồn cá bền vững là rất quan trọng để nguồn hải sản tiếp tục phát triển mạnh. Đánh bắt quá mức một số loài đe dọa sự tồn tại của chúng, vì vậy ể ngăn chặn sự tuyệt chủng, MSC yêu cầu các chủ tàu và ngư trường phải chứng minh rằng số lượng đánh bắt của từng loài cho phép chúng phục hồi số lượng cá thể. [Đoạn 3]",
+              "explanation": "35 The MSC is concerned with sustainable fish stocks because it wants to (MSC quan tâm đến nguồn cá bền vững bới vì nó muốn) Sustainable fish stocks are important so that the seafood population continues to thrive. Overfishing of certain species threatens their existence, so to prevent extinction, the MSC requires boat operators and fisheries to prove that they are fishing numbers of each species that allow for repopulation. [Paragraph 3] Nguồn cá bền vững là rất quan trọng để nguồn hải sản tiếp tục phát triển mạnh. Đánh bắt quá mức một số loài đe dọa sự tồn tại của chúng, vì vậy ể ngăn chặn sự tuyệt chủng, MSC yêu cầu các chủ tàu và ngư trường phải chứng minh rằng số lượng đánh bắt của từng loài cho phép chúng phục hồi số lượng cá thể. [Đoạn 3] A. lập hóa đơn cho các ngư trường nhiều hơn đối với các loài bị đánh bắt quá mức B. lai tạo các loài cá mới C. đảm bảo cung cấp các loài cá do người bán lẻ đặt hàng D. bảo tồn các loài cá khỏi nguy cơ tuyệt chủng"
             },
             {
               "id": 36,
@@ -2637,7 +3462,18 @@ const VSTEP_TESTS_DATA = {
                 "the environmental standard",
                 "the sustainable standard"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Từ 'them' trong đoạn 5 đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "các ngư trường",
+                "cá",
+                "những thay đổi",
+                "MSC"
+              ],
+              "evidence": "This requires fisheries to think about possible changes that can occur and how they will respond to those changes in a way that keeps them in compliance with MSC certification standards.",
+              "evidenceVi": "Điều này đòi hỏi các ngư trường phải suy nghĩ về những thay đổi có thể xảy ra và cách họ sẽ phản ứng với những thay đổi đó theo cách giúp họ tuân thủ các tiêu chuẩn chứng nhận MSC.",
+              "explanation": "The word 'them' in paragraph 5 refers to (Từ 'them' trong đoạn 5 đề cập đến) This requires fisheries to think about possible changes that can occur and how they will respond to those changes in a way that keeps them in compliance with MSC certification standards. Điều này đòi hỏi các ngư trường phải suy nghĩ về những thay đổi có thể xảy ra và cách họ sẽ phản ứng với những thay đổi đó theo cách giúp họ tuân thủ các tiêu chuẩn chứng nhận MSC. A. các ngư trường B. cá C. những thay đổi D. MSC"
             },
             {
               "id": 37,
@@ -2648,7 +3484,18 @@ const VSTEP_TESTS_DATA = {
                 "no single agency can be responsible for standards as stringent as the MSC's standards",
                 "the chain of suppliers is too complex for one agency alone to monitor"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Cum từ This standard trong đoạn 6đề cập đến",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "tiêu chuẩn chuỗi hành trình sản phẩm",
+                "tiêu chuẩn ngư trường",
+                "tiêu chuẩn môi trường",
+                "tiêu chuẩn bền vững"
+              ],
+              "evidence": "The chain of custody standard is designed to ensure that fish that is labeled with the MSC certification was caught at a certified fishery, and that noncertified fish does not enter the MSC-certified system. This standard establishes processes to check origin and chain of custody at all steps in the chain.",
+              "evidenceVi": "Tiêu chuẩn chuỗi hành trình sản phẩm được thiết kế để đảm bảo rằng cá được dán nhãn chứng nhận MSC được đánh bắt tại một ngư trường được chứng nhận và cá không được chứng nhận không được vào hệ thống được MSC chứng nhận. Tiêu chuẩn này thiết lập các quy trình để kiểm tra xuất x và chuỗi hành trình sản phẩm ở tất cả các bước trong chuỗi.",
+              "explanation": "The phrase 'This standard' in paragraph 6 refers to (Cum từ This standard trong đoạn 6đề cập đến) The chain of custody standard is designed to ensure that fish that is labeled with the MSC certification was caught at a certified fishery, and that noncertified fish does not enter the MSC-certified system. This standard establishes processes to check origin and chain of custody at all steps in the chain. Tiêu chuẩn chuỗi hành trình sản phẩm được thiết kế để đảm bảo rằng cá được dán nhãn chứng nhận MSC được đánh bắt tại một ngư trường được chứng nhận và cá không được chứng nhận không được vào hệ thống được MSC chứng nhận. Tiêu chuẩn này thiết lập các quy trình để kiểm tra xuất x và chuỗi hành trình sản phẩm ở tất cả các bước trong chuỗi. A. tiêu chuẩn chuỗi hành trình sản phẩm B. tiêu chuẩn ngư trường C. tiêu chuẩn môi trường D. tiêu chuẩn bền vững"
             },
             {
               "id": 38,
@@ -2659,7 +3506,18 @@ const VSTEP_TESTS_DATA = {
                 "skeptical",
                 "indifferent"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Tại sao MSC sử dụng mạng lưới các cơ quan độc lập trong quá trình chứng nhận?",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "nó không thể tài trợ cho các quy trình chứng nhận độc lập",
+                "chứng chỉ quá khó để MSC đạt được nếu không có sự trợ giúp",
+                "không cơ quan duy nhất nào có thể chịu trách nhiệm về các tiêu chuẩn nghiêm ngặt như tiêu chuẩn của MSC",
+                "chuỗi các nhà cung cấp quá phức tạp để chỉ một cơ quan giám sát"
+              ],
+              "evidence": "Because of the structure of the fishing industry, with many small, independent boat owners fishing and selling to various processors and suppliers, this chain of command can be complex and confusing. [Paragraph 7]",
+              "evidenceVi": "Do cấu trúc của ngành khai thác thủy sản, với nhiều chủ thuyền nhỏ, độc lập đánh bắt cá và bán cho các nhà chế biến và nhà cung cấp khác nhau, chuỗi lệnh này có thể phức tạp và khó hiểu. [Đoạn 7]",
+              "explanation": "Why does the MSC uses a network of independent agencies in the certification process? (Tại sao MSC sử dụng mạng lưới các cơ quan độc lập trong quá trình chứng nhận?) Because of the structure of the fishing industry, with many small, independent boat owners fishing and selling to various processors and suppliers, this chain of command can be complex and confusing. [Paragraph 7] Do cấu trúc của ngành khai thác thủy sản, với nhiều chủ thuyền nhỏ, độc lập đánh bắt cá và bán cho các nhà chế biến và nhà cung cấp khác nhau, chuỗi lệnh này có thể phức tạp và khó hiểu. [Đoạn 7] A. nó không thể tài trợ cho các quy trình chứng nhận độc lập B. chứng chỉ quá khó để MSC đạt được nếu không có sự trợ giúp C. không cơ quan duy nhất nào có thể chịu trách nhiệm về các tiêu chuẩn nghiêm ngặt như tiêu chuẩn của MSC D. chuỗi các nhà cung cấp quá phức tạp để chỉ một cơ quan giám sát"
             },
             {
               "id": 39,
@@ -2670,7 +3528,18 @@ const VSTEP_TESTS_DATA = {
                 "to explain how fisheries can meet the standards set by the MSC",
                 "to question the usefulness of MSC certification entirely"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Từ nào miêu tả thái độ của tác giả đối với chứng chi MSC",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "ủng hộ",
+                "phản đối",
+                "hoài nghi",
+                "thờ ơ"
+              ],
+              "evidence": "These standards were voluntary for fisheries and fish suppliers, but full compliance with the standards earned any supplier MSC certification, which assured buyers that the seafood was caught and handled responsibly. [Paragaraph 1] ... This standard establishes processes to check origin and chain of custody at all steps in the chain. [Paragraph 6]",
+              "evidenceVi": "Các tiêu chuẩn này là tự nguyện đối với các ngu trường và các nhà cung cấp cá, nhưng tuân thủ đày đủ các tiêu chuẩn của chứng nhận MSC, điều này đảm bảo cho người mua răng hải sản được đánh bắt và xử lý có trách nhiệm. [Đoạn 1] Tiêu chuẩn này thiết lập các quy trình để kiểm tra xuất xứ và chuỗi hành trình sản phẩm ở tất cả các bước trong chuỗi. [Đoạn 6]",
+              "explanation": "39 What can describe the author's attitude toward MSC certification? (Từ nào miêu tả thái độ của tác giả đối với chứng chi MSC) These standards were voluntary for fisheries and fish suppliers, but full compliance with the standards earned any supplier MSC certification, which assured buyers that the seafood was caught and handled responsibly. [Paragaraph 1] 302 Các tiêu chuẩn này là tự nguyện đối với các ngu trường và các nhà cung cấp cá, nhưng tuân thủ đày đủ các tiêu chuẩn của chứng nhận MSC, điều này đảm bảo cho người mua răng hải sản được đánh bắt và xử lý có trách nhiệm. [Đoạn 1] This standard establishes processes to check origin and chain of custody at all steps in the chain. [Paragraph 6] Tiêu chuẩn này thiết lập các quy trình để kiểm tra xuất xứ và chuỗi hành trình sản phẩm ở tất cả các bước trong chuỗi. [Đoạn 6] A. ủng hộ B. phản đối C. hoài nghi D. thờ ơ"
             },
             {
               "id": 40,
@@ -2681,7 +3550,18 @@ const VSTEP_TESTS_DATA = {
                 "[C]",
                 "[D]"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tại sao tác giả đề cập đến các hoạt động bất hợp pháp trong chuỗi cung ứng trong đoạn 72",
+              "questionType": "DẠNG 04: CÂU HỎI CHÈN CÂU (Sentence Insertion)",
+              "optionsVi": [
+                "để đưa ra lý do cho việc MSC sử dụng nhiều cơ quan để giúp việc chứng nhận",
+                "để đưa ra các ví dụ về tội phạm gây ra các ngư trường được MSC chứng nhận",
+                "để giải thích cách các ngư trường có thể đáp ứng các tiêu chuẩn do MSC đặt ra",
+                "hoàn toàn đặt câu hỏi về tính hữu ích của chứng chỉ MSC"
+              ],
+              "evidence": "The actual MSC certification process relies on independent agencies, certified by the MSC, that audit fishing boat, fishery, and processing plant practices and chains of custody to guarantee that seafood is managed according to procedure from the time it is caught to the time it is sold to consumers ....",
+              "evidenceVi": "Quy trình chứng nhận MSC thực tế dựa vào các cơ quan độc lập, được chứng nhận bởi MSC, đánh giá các hoạt động của tàu đánh cá, ngư trường và nhà máy chế biến và chuỗi hành trình sản phẩm để đảm bảo rằng hải sản được quản lý theo quy trình từ khi đánh bắt đến khi được bán cho người tiêu dùng ....",
+              "explanation": "40 Why does the author mention illegal activities in the supply chain in the seventh paragraph? (Tại sao tác giả đề cập đến các hoạt động bất hợp pháp trong chuỗi cung ứng trong đoạn 72) The actual MSC certification process relies on independent agencies, certified by the MSC, that audit fishing boat, fishery, and processing plant practices and chains of custody to guarantee that seafood is managed according to procedure from the time it is caught to the time it is sold to consumers .... Quy trình chứng nhận MSC thực tế dựa vào các cơ quan độc lập, được chứng nhận bởi MSC, đánh giá các hoạt động của tàu đánh cá, ngư trường và nhà máy chế biến và chuỗi hành trình sản phẩm để đảm bảo rằng hải sản được quản lý theo quy trình từ khi đánh bắt đến khi được bán cho người tiêu dùng .... A. để đưa ra lý do cho việc MSC sử dụng nhiều cơ quan để giúp việc chứng nhận B. để đưa ra các ví dụ về tội phạm gây ra các ngư trường được MSC chứng nhận C. để giải thích cách các ngư trường có thể đáp ứng các tiêu chuẩn do MSC đặt ra D. hoàn toàn đặt câu hỏi về tính hữu ích của chứng chỉ MSC"
             }
           ]
         }
@@ -3444,7 +4324,7 @@ const VSTEP_TESTS_DATA = {
       "parts": [
         {
           "partId": 1,
-          "title": "Reading Passage 1",
+          "title": "Passage 1: Pigments & Cultural Meaning of Colors",
           "passage": "<p>Early humans watched their fires blacken the ceilings of the caves where they lived. They saw blue and red in the sky and brown and green on the ground. In time, people began to understand that color not only made the world more beautiful, it was also able to convey emotion and symbolize power. In the 19th century, a young chemistry student became the first to manufacture a synthetic dye, and suddenly the world became a much more colorful place. By the 20th century, as scientists discovered the psychological effects of colors, everyone from advertisers to educators found ways to make use of color to influence our feelings and behavior. <strong>[A]</strong></p><p>Red, the color of human blood, has traditionally symbolized intensity, fire, love, and anger. In Eastern cultures, it also represents luck, wealth, and success. In humans, the color red can send different messages. Some people redden, for example, when they are angry or embarrassed. British anthropologists Russell Hill and Robert Barton of the University of Durham found that when opponents in a game are equally matched, the team dressed in red is more likely to win. Why? According to Barton, red seems to be the color, across species, that signals dominance - giving those dressed in red an advantage in sporting events. In many animal species, contact with this bold color causes the heart rate to accelerate. However, one of red's lighter shades, pink, can have the opposite effect on people. Men in prisons are reported to be more passive when the walls are painted a specific shade of pink. Humans have also used the color red in everything from politics to advertising. Many food products in the U.S, for example, are packaged in red containers. Why? <strong>[B]</strong></p><p>Yellow, the color we most often associate with sunshine, is found throughout nature and the man-made world as a color that commands attention; indeed, it is one of the easiest colors to see. This highly visible shade is found on everything from school buses to traffic signs and pens used to highlight important information in a text. The color is also used to caution people. <strong>[C]</strong> Soccer players, for example, are shown yellow as a reminder to behave. It can be used as a stimulant as well: In a number of studies, yellow has been found to help children focus on their work and do better in school.</p><p>Blue has long been associated in many cultures with water, holy or religious objects, and protection against evil. Over the years, darker shades of the color have also come to represent calm, stability, and power. Dark blue, for example, is the color of the business suit or police uniform. In other cultures, blue has been associated with sadness. It's common in English, for example, when feeling sad or depressed, to talk about \"feeling blue,\" while in Iran, blue is the color of mourning, worn when a person dies. Like pink, blue has a neutral, calming effect on people. Rooms painted blue help people relax or sleep. (Sleeping pills are often colored blue to suggest exactly <strong>this idea</strong>.) <strong>[D]</strong></p>",
           "questions": [
             {
@@ -3456,7 +4336,18 @@ const VSTEP_TESTS_DATA = {
                 "how views about color have changed",
                 "how certain colors can have a calming effect"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "màu sắc ảnh hưởng như thế nào đến cuộc sống của chúng ta",
+                "các nguồn khác nhau để chiết xuất màu",
+                "quan điểm về màu sắc đã thay đổi như thế nào",
+                "làm thế nào một số màu nhất định mang lại cảm giác nhẹ nhàng và yên bình."
+              ],
+              "evidence": "By the 20th century, as scientists discovered the psychological effects of colors, everyone from advertisers to educators found ways to make use of color to influence our feelings and behavior. [Paragraph 1]",
+              "evidenceVi": "Vào thế kỷ 20, khi các nhà khoa học phát hiện ra tác động tâm lý của màu sắc, tất cả mọi người từ các nhà quảng cáo đến các nhà giáo dục đã tìm ra cách sử dụng màu sắc để tác động đến cảm giác và hành vi của chúng ta. [Đoạn 1]",
+              "explanation": "GIẢI THÍCH ĐÁP ẢN PASSAGE 1 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) By the 20th century, as scientists discovered the psychological effects of colors, everyone from advertisers to educators found ways to make use of color to influence our feelings and behavior. [Paragraph 1] Vào thế kỷ 20, khi các nhà khoa học phát hiện ra tác động tâm lý của màu sắc, tất cả mọi người từ các nhà quảng cáo đến các nhà giáo dục đã tìm ra cách sử dụng màu sắc để tác động đến cảm giác và hành vi của chúng ta. [Đoạn 1] A. màu sắc ảnh hưởng như thế nào đến cuộc sống của chúng ta B. các nguồn khác nhau để chiết xuất màu C. quan điểm về màu sắc đã thay đổi như thế nào D. làm thế nào một số màu nhất định mang lại cảm giác nhẹ nhàng và yên bình."
             },
             {
               "id": 2,
@@ -3467,7 +4358,18 @@ const VSTEP_TESTS_DATA = {
                 "in the 20th century",
                 "only recently"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Màu sắc không tự nhiên đầu tiên được sản xuất",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "nhiều thế kỷ trước",
+                "vào thế kỷ 19",
+                "trong thế kỷ 20",
+                "chỉ gần đây"
+              ],
+              "evidence": "In the 19th century, a young chemistry student became the first to manufacture a synthetic dye, and suddenly the world became a much more colorful place. [Paragraph 1]",
+              "evidenceVi": "Vào thế kỷ 19, một sinh viên hóa học trẻ tuổi trở thành người đầu tiên sản xuất thuốc nhuộm tổng hợp, và đột nhiên thế giới trở thành một nơi nhiều màu sắc hơn. [Đoạn 1]",
+              "explanation": "The first non-natural colors were produced (Màu sắc không tự nhiên đầu tiên được sản xuất) In the 19th century, a young chemistry student became the first to manufacture a synthetic dye, and suddenly the world became a much more colorful place. [Paragraph 1] Vào thế kỷ 19, một sinh viên hóa học trẻ tuổi trở thành người đầu tiên sản xuất thuốc nhuộm tổng hợp, và đột nhiên thế giới trở thành một nơi nhiều màu sắc hơn. [Đoạn 1] A. nhiều thế kỷ trước B. vào thế kỷ 19 C. trong thế kỷ 20 D. chỉ gần đây"
             },
             {
               "id": 3,
@@ -3478,7 +4380,18 @@ const VSTEP_TESTS_DATA = {
                 "attention",
                 "success"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Màu đó KHÔNG tượng trưng cho điều gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "sự thống trị → Được đề cập trong đoạn văn",
+                "sự giận dữ → Được đề cập trong đoạn văn",
+                "sự chú ý → Không được đề cập trong đoạn văn",
+                "sự thành công → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "Red, the color of human blood, has traditionally symbolized intensity, fire, love, and anger. In Eastern cultures, it also represents luck, wealth, and success. [Pargraph 2]",
+              "evidenceVi": "Màu đỏ, màu máu của con người, theo truyền thống tượng trưng cho quyền lực, lửa, tình yêu và sự giận dữ. Trong các nền văn hóa phương Đông, nó còn tượng trưng cho sự may mắn, giàu có và thành công. [Đoạn 2]",
+              "explanation": "320 What does the red color NOT symbolize for? (Màu đó KHÔNG tượng trưng cho điều gì?) Red, the color of human blood, has traditionally symbolized intensity, fire, love, and anger. In Eastern cultures, it also represents luck, wealth, and success. [Pargraph 2] Màu đỏ, màu máu của con người, theo truyền thống tượng trưng cho quyền lực, lửa, tình yêu và sự giận dữ. Trong các nền văn hóa phương Đông, nó còn tượng trưng cho sự may mắn, giàu có và thành công. [Đoạn 2] A. sự thống trị → Được đề cập trong đoạn văn B. sự giận dữ → Được đề cập trong đoạn văn C. sự chú ý → Không được đề cập trong đoạn văn D. sự thành công → Được đề cập trong đoạn văn"
             },
             {
               "id": 4,
@@ -3489,7 +4402,18 @@ const VSTEP_TESTS_DATA = {
                 "blue",
                 "red"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Theo đoạn văn, màu nào có thể mang lại lợi thế cạnh tranh cho một đội thể thao?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "màu đen",
+                "màu vàng",
+                "màu xanh lam",
+                "màu đỏ"
+              ],
+              "evidence": "According to Barton, \"red seems to be the color, across species, that signals dominance\" - giving those dressed in red an advantage in sporting events. [Pargraph 2]",
+              "evidenceVi": "Theo Barton, \"màu đỏ dường như là màu thể hiện sự thống trị giữa các loài\" - mang lại lợi thế cho những người mặc đồ đỏ trong các sự kiện thể thao. [Đoạn 2]",
+              "explanation": "According to the passage, which color can give a sports team a competitive advantage? (Theo đoạn văn, màu nào có thể mang lại lợi thế cạnh tranh cho một đội thể thao?) According to Barton, \"red seems to be the color, across species, that signals dominance\" - giving those dressed in red an advantage in sporting events. [Pargraph 2] Theo Barton, \"màu đỏ dường như là màu thể hiện sự thống trị giữa các loài\" - mang lại lợi thế cho những người mặc đồ đỏ trong các sự kiện thể thao. [Đoạn 2] A. màu đen B. màu vàng C. màu xanh lam D. màu đỏ"
             },
             {
               "id": 5,
@@ -3500,7 +4424,18 @@ const VSTEP_TESTS_DATA = {
                 "become uneven",
                 "become louder"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Trong đoạn 2, từ 'acceleraté\" có nghĩa là gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "đi chậm hơn",
+                "đi nhanh hơn",
+                "trở nên không đồng đều",
+                "trở nên to hơn"
+              ],
+              "evidence": "In many animal species, contact with this bold color causes the heart rate to accelerate.",
+              "evidenceVi": "Accelarate có nghĩa tăng tốc/nhanh hơn",
+              "explanation": "5 In paragraph 2, what does the word 'accelerate' mean? (Trong đoạn 2, từ 'acceleraté\" có nghĩa là gì?) Accelarate có nghĩa tăng tốc/nhanh hơn A. đi chậm hơn B. đi nhanh hơn . trở nên không đồng đều D. trở nên to hơn"
             },
             {
               "id": 6,
@@ -3511,7 +4446,18 @@ const VSTEP_TESTS_DATA = {
                 "to express the feeling of sadness.",
                 "to reduce one's hunger"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Người ta dùng màu vàng để làm gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "để cảnh báo mọi người về điều gì đó",
+                "để trang trí các thứ",
+                "để bộc lộ cảm giác buồn bã",
+                "để giảm cơn đói của một người"
+              ],
+              "evidence": "The color is also used to caution people. [Pargraph 3]",
+              "evidenceVi": "Màu này cũng được sử dụng để cánh báo mọi người. [Đoạn 3]",
+              "explanation": "What do people use the yellow color for? (Người ta dùng màu vàng để làm gì?) The color is also used to caution people. [Pargraph 3] Màu này cũng được sử dụng để cánh báo mọi người. [Đoạn 3] A. để cảnh báo mọi người về điều gì đó B. để trang trí các thứ C. để bộc lộ cảm giác buồn bã D. để giảm cơn đói của một người"
             },
             {
               "id": 7,
@@ -3522,7 +4468,18 @@ const VSTEP_TESTS_DATA = {
                 "blue",
                 "pink"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Màu nào đã được sử dụng để giúp trẻ em học tập tốt hơn?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "màu đỏ",
+                "màu vàng",
+                "màu xanh lam",
+                "màu hồng"
+              ],
+              "evidence": "It can be used as a stimulant as well: In a number of studies, yellow has been found to help children focus on their work and do better in school. [Pargraph 3]",
+              "evidenceVi": "Nó cũng có thể được sử dụng như một chất kích thích: Trong một số nghiên cứu, màu vàng đã cho thấy giúp trẻ em tập trung vào công việc và học tốt hơn ở trường. [Đoạn 3]",
+              "explanation": "Which color has been used to help children study better? (Màu nào đã được sử dụng để giúp trẻ em học tập tốt hơn?) It can be used as a stimulant as well: In a number of studies, yellow has been found to help children focus on their work and do better in school. [Pargraph 3] Nó cũng có thể được sử dụng như một chất kích thích: Trong một số nghiên cứu, màu vàng đã cho thấy giúp trẻ em tập trung vào công việc và học tốt hơn ở trường. [Đoạn 3] A. màu đỏ B. màu vàng C. màu xanh lam D. màu hồng"
             },
             {
               "id": 8,
@@ -3533,7 +4490,18 @@ const VSTEP_TESTS_DATA = {
                 "relaxation",
                 "painting rooms"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Trong đoạn 4, cụm từ 'this idea' đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "ức chế cơn đói",
+                "thức ăn màu xanh",
+                "sự thư giãn",
+                "sơn phòng"
+              ],
+              "evidence": "Like pink, blue has a neutral, calming effect on people. Rooms painted blue help people relax or sleep. (Sleeping pills are often colored blue to suggest exactly this idea.)",
+              "evidenceVi": "Giống như màu hồng, màu xanh lam có tác dụng làm cho con người cảm thấy nhẹ nhàng và yên bình. Phòng sơn màu xanh dương giúp mọi người thư giãn hoặc dễ ngủ. (Thuốc ngủ thường có màu xanh lam để thể hiện chính xác ý tưởng này.)",
+              "explanation": "8 In paragraph 4, the phrase 'this idea' refers to (Trong đoạn 4, cụm từ 'this idea' đề cập đến) Like pink, blue has a neutral, calming effect on people. Rooms painted blue help people relax or sleep. (Sleeping pills are often colored blue to suggest exactly this idea.) Giống như màu hồng, màu xanh lam có tác dụng làm cho con người cảm thấy nhẹ nhàng và yên bình. Phòng sơn màu xanh dương giúp mọi người thư giãn hoặc dễ 322 ngủ. (Thuốc ngủ thường có màu xanh lam để thể hiện chính xác ý tưởng này.) A. ức chế cơn đói B. thức ăn màu xanh C. sự thư giãn D. sơn phòng"
             },
             {
               "id": 9,
@@ -3544,7 +4512,18 @@ const VSTEP_TESTS_DATA = {
                 "They both express sadness.",
                 "They both represent power."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Theo đoạn văn, màu hồng và màu xanh có điểm gì giống nhau?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Cả hai đều mang lại cảm giác nhẹ nhàng và yên bình.",
+                "Cả hai đều làm cho mọi người bớt đói.",
+                "Cả hai đều thể hiện nối buồn.",
+                "Cả hai đều thể hiện quyền lực."
+              ],
+              "evidence": "Like pink, blue has a neutral, calming effect on people. [Paragraph 4]",
+              "evidenceVi": "Giống như màu hồng, màu xanh lam có tác dụng làm cho con người cảm thấy nhẹ nhàng và yên bình. [Đoạn 4]",
+              "explanation": "9 According to the passage, what do the colors pink and blue have in common? (Theo đoạn văn, màu hồng và màu xanh có điểm gì giống nhau?) Like pink, blue has a neutral, calming effect on people. [Paragraph 4] Giống như màu hồng, màu xanh lam có tác dụng làm cho con người cảm thấy nhẹ nhàng và yên bình. [Đoạn 4] A. Cả hai đều mang lại cảm giác nhẹ nhàng và yên bình. B. Cả hai đều làm cho mọi người bớt đói. C. Cả hai đều thể hiện nối buồn. D. Cả hai đều thể hiện quyền lực."
             },
             {
               "id": 10,
@@ -3555,13 +4534,24 @@ const VSTEP_TESTS_DATA = {
                 "[C]",
                 "[D]"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Câu duới đây phù hợp với chỗ trống (A, B, C, D) nào trong đoạn văn?",
+              "questionType": "DẠNG 04: CÂU HỎI CHÈN CÂU (Sentence Insertion)",
+              "optionsVi": [
+                "Vị trí [A] trong đoạn văn",
+                "Vị trí [B] trong đoạn văn",
+                "Vị trí [C] trong đoạn văn",
+                "Vị trí [D] trong đoạn văn"
+              ],
+              "evidence": "The color makes the product look as if it is advancing toward a shopper.",
+              "evidenceVi": "Màu này làm cho sản phẩm trông nhu thể nó đang tiếp cận người mua sắm. Trước vị trí [B] là câu \"Many food products in the U.S, for example, are packaged in red containers. Why?\" (Vi dụ, nhiều sản phẩm ở Hoa Kỳ được đóng gói trong các hộp đựng màu đó. Tại sao lại như vậy?) → phù hợp với câu nêu ra ở đề bài vì câu ở đề bài giải thích tại sao sản phẩm được đóng gói trong các hộp màu đỏ.",
+              "explanation": ". 10 In which space (marked A, B, C and D in the passage) will the following sentence fit? (Câu duới đây phù hợp với chỗ trống (A, B, C, D) nào trong đoạn văn?) The color makes the product look as if it is advancing toward a shopper. Màu này làm cho sản phẩm trông nhu thể nó đang tiếp cận người mua sắm. Trước vị trí [B] là câu \"Many food products in the U.S, for example, are packaged in red containers. Why?\" (Vi dụ, nhiều sản phẩm ở Hoa Kỳ được đóng gói trong các hộp đựng màu đó. Tại sao lại như vậy?) → phù hợp với câu nêu ra ở đề bài vì câu ở đề bài giải thích tại sao sản phẩm được đóng gói trong các hộp màu đỏ."
             }
           ]
         },
         {
           "partId": 2,
-          "title": "Reading Passage 2",
+          "title": "Passage 2: The 1908 Olympic Marathon & Dorando Pietri",
           "passage": "<p>In what is probably the first memorable sporting action photo, we see a tiny man with a moustache, bent backwards, eyes closing in exhaustion, a handkerchief slipping off his head, surrounded by officials as he finishes the marathon at the London Olympics of 1908. <strong>[A]</strong> The man was Dorando Pietri, an Italian baker. In many ways, this was the beginning of global media coverage for big sporting events, and Pietri became the first global sporting celebrity. <strong>[B]</strong></p><p>Early last century, when Pietri began running in his home town of Carpi in northern Italy, the ancient Greek idea of the marathon race was just being rediscovered. The course for the London Games was set by Britain's Queen Alexandra, who decided that for her grandchildren's convenience, the race should start beneath the nursery window at their home, Windsor Castle. The finish line in London's White City stadium was 26 miles and 385 yards away - which remains the marathon's official distance today.</p><p>Back then, the best preparation for running a marathon was believed to be steak for breakfast. Pietri had also taken a chemical called strychnine - today typically used in rat poison - in the mistaken belief that it would improve his performance. By the time he approached White City he understandably felt a little unwell. He later recalled seeing 'a grey mass in front', which proved to be the stadium. He added, 'After that, I remember little.'</p><p>It soon became obvious that Pietri was struggling. He began running the wrong way around the track. When officials pointed <strong>this</strong> out to him, he fell over. He got up, then collapsed again. Arthur Conan Doyle, creator of Sherlock Holmes, was watching from a few metres away, reporting for the Daily Mail. He wrote: 'It is horrible, and yet fascinating, this struggle between a set purpose and an utterly exhausted frame.'</p><p>The crowd - including Queen Alexandra - began urging the officials to help Pietri. Pietri kept collapsing, but eventually they practically pushed him across the finish line. Conan Doyle was impressed: 'No ancient Roman had known how to accept the laurels of victory better than Pietri.' Seconds after Pietri, the American runner Johnny Hayes, a sales clerk at Bloomingdale's department store in New York, trotted over the line. Quite naturally, Hayes pointed out that Pietri had been helped, which was against the rules. After much debate, Hayes was declared the winner. Pietri fell unconscious, and several newspapers <strong>prematurely</strong> reported his death.</p><p>There is no celebrity without mass media. If you could choose anyone on earth to write up your drama in 1908, it would be Conan Doyle in the Daily Mail, which in 1902 had become the bestselling newspaper on earth, with circulation topping one million. Newspapers around the world reprinted Conan Doyle's article. He also started a collection to help Pietri set up his own bakery. Throw in the startling action picture by an unknown photographer, and Pietri's story went global.</p><p><strong>[C]</strong> Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat. <strong>[D]</strong> To my mind, that distinguishes Pietri from the Olympic heroes of today. Most of them have lived since childhood in a higher realm of top-performance sport. They are better prepared than Pietri in every way, but it is much easier to see ourselves in him.</p>",
           "questions": [
             {
@@ -3573,7 +4563,18 @@ const VSTEP_TESTS_DATA = {
                 "the history of Olympic Games.",
                 "preparation for Olympic marathon"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tiêu đề nào có thể là tiêu đề phù hợp nhất cho đoạn văn?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "anh hùng Olympic đầu tiên",
+                "độ dài của cuộc đua marathon Olympic cổ đại",
+                "lịch sử của Thế vận hội Olympic.",
+                "sự chuẩn bị cho cuộc đua marathon Olympic"
+              ],
+              "evidence": "The man was Dorando Pietri, an Italian baker. In many ways, this was the beginning of global media coverage for big sporting events, and Pietri became the first global sporting celebrity. [Paragraph 1]",
+              "evidenceVi": "Người đàn ông đó là Dorando Pietri, một thợ làm bánh người Ý. Theo nhiều cách, đây là sự khới đầu của truyền thông toàn cầu về các sự kiện thể thao lớn, và Pietri tr thành người nổi tiếng toàn cầu đầu tiên trong lĩnh vực thể thao. [Đoạn 1]",
+              "explanation": "PASSAGE 2 What can be the best title for the passage? (Tiêu đề nào có thể là tiêu đề phù hợp nhất cho đoạn văn?) The man was Dorando Pietri, an Italian baker. In many ways, this was the beginning of global media coverage for big sporting events, and Pietri became the first global sporting celebrity. [Paragraph 1] Người đàn ông đó là Dorando Pietri, một thợ làm bánh người Ý. Theo nhiều cách, đây là sự khới đầu của truyền thông toàn cầu về các sự kiện thể thao lớn, và Pietri tr thành người nổi tiếng toàn cầu đầu tiên trong lĩnh vực thể thao. [Đoạn 1] A. anh hùng Olympic đầu tiên B. độ dài của cuộc đua marathon Olympic cổ đại C. lịch sử của Thế vận hội Olympic. D. sự chuẩn bị cho cuộc đua marathon Olympic"
             },
             {
               "id": 12,
@@ -3584,7 +4585,18 @@ const VSTEP_TESTS_DATA = {
                 "it used to be much longer than it is in the current Games.",
                 "it was originally fixed at the 1908 London Olympic Games."
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều gì là đúng về độ dài của chặng đua marathon hiện đại?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "nó được dựa trên các phép đo được sử dụng trong các thế vận hội cổ đại.",
+                "nó từng được thay đổi khá thường xuyên tại Thế vận hội Olympic.",
+                "nó đã từng dài hơn nhiều so với nó trong các thế vận hội ngày nay.",
+                "nó được giữ nguyên như ban đầu tại Thế vận hội Olympic London 1908."
+              ],
+              "evidence": "The finish line in London's White City stadium was 26 miles and 385 yards away - which remains the marathon's official distance today. [Paragraph 2]",
+              "evidenceVi": "Vạch đích trong sân vận động White City của London là 26 dặm và 385 yard - nó vẫn là của độ dài chính thức của các chặng ua marathon ngày nay. [Đoạn 2]",
+              "explanation": "• 12 What is true about the length of the modern marathon race? (Điều gì là đúng về độ dài của chặng đua marathon hiện đại?) The finish line in London's White City stadium was 26 miles and 385 yards away - which remains the marathon's official distance today. [Paragraph 2] Vạch đích trong sân vận động White City của London là 26 dặm và 385 yard - nó vẫn là của độ dài chính thức của các chặng ua marathon ngày nay. [Đoạn 2] A. nó được dựa trên các phép đo được sử dụng trong các thế vận hội cổ đại. B. nó từng được thay đổi khá thường xuyên tại Thế vận hội Olympic. C. nó đã từng dài hơn nhiều so với nó trong các thế vận hội ngày nay. D. nó được giữ nguyên như ban đầu tại Thế vận hội Olympic London 1908."
             },
             {
               "id": 13,
@@ -3595,7 +4607,18 @@ const VSTEP_TESTS_DATA = {
                 "it had been irupted by illness.",
                 "it had not involved running the course itself."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Điều gì được đề cập về sự chuẩn bị của Pietri cho cuộc đua?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "nó đã phót lờ lời khuyên của chuyên gia.",
+                "nó không thực sự thích hợp.",
+                "nó đã bị gián đoạn bởi bệnh tật.",
+                "nó không liên quan đến việc tiến hành khóa học."
+              ],
+              "evidence": "Back then, the best preparation for running a marathon was believed to be steak for breakfast. Pietri had also taken a chemical called strychnine - today typically used in rat poison - in the mistaken belief that it would improve his performance. [Paragraph 3]",
+              "evidenceVi": "Hồi đó, cách chuẩn bị tốt nhất để chạy marathon được cho là món bít tết cho bữa sáng. Pietri cũng đã sử dụng một chất hóa học gọi là strychnine - ngày nay thường được sử dụng trong thuốc diệt chuột - với niềm tin sai lầm rằng nó sẽ cải thiện hiệu suất của anh ấy. [Đoạn 3]",
+              "explanation": "What is mentioned about Pietri's preparation for the race? (Điều gì được đề cập về sự chuẩn bị của Pietri cho cuộc đua?) Back then, the best preparation for running a marathon was believed to be steak for breakfast. Pietri had also taken a chemical called strychnine - today typically 324 used in rat poison - in the mistaken belief that it would improve his performance. [Paragraph 3] Hồi đó, cách chuẩn bị tốt nhất để chạy marathon được cho là món bít tết cho bữa sáng. Pietri cũng đã sử dụng một chất hóa học gọi là strychnine - ngày nay thường được sử dụng trong thuốc diệt chuột - với niềm tin sai lầm rằng nó sẽ cải thiện hiệu suất của anh ấy. [Đoạn 3] A. nó đã phót lờ lời khuyên của chuyên gia. B. nó không thực sự thích hợp. C. nó đã bị gián đoạn bởi bệnh tật. D. nó không liên quan đến việc tiến hành khóa học."
             },
             {
               "id": 14,
@@ -3606,7 +4629,18 @@ const VSTEP_TESTS_DATA = {
                 "Italy",
                 "the US"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Pietri đến từ đâu?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Anh",
+                "Hy Lạp",
+                "Ý",
+                "Hoa Ky"
+              ],
+              "evidence": "Early last century, when Pietri began running in his home town of Carpi in northern Italy, the ancient Greek idea of the marathon race was just being rediscovered. [Paragraph 2]",
+              "evidenceVi": "Vào đầu thế ký trước, khi Pietri bắt đầu chạy tại quê nhà Carpi ở miền bắc nước Y, ý tướng của Hy Lạp cố đại về cuộc đua marathon mới được khám phá lại. [Đoạn 2]",
+              "explanation": "o 14 Where did Pietri come from? (Pietri đến từ đâu?) Early last century, when Pietri began running in his home town of Carpi in northern Italy, the ancient Greek idea of the marathon race was just being rediscovered. [Paragraph 2] Vào đầu thế ký trước, khi Pietri bắt đầu chạy tại quê nhà Carpi ở miền bắc nước Y, ý tướng của Hy Lạp cố đại về cuộc đua marathon mới được khám phá lại. [Đoạn 2] A. Anh B. Hy Lạp C. Ý D. Hoa Ky"
             },
             {
               "id": 15,
@@ -3617,7 +4651,18 @@ const VSTEP_TESTS_DATA = {
                 "an attempt to give Pietri first aid.",
                 "the correct direction in which Pietri should run."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'this' trong đoạn 4đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "tình trạng sức khỏe của Pietri.",
+                "một lỗi mà Pietri đã mắc phải.",
+                "nỗ lực sơ cứu cho Pietri.",
+                "hướng chính xác mà Pietri nên chạy."
+              ],
+              "evidence": "It soon became obvious that Pietri was struggling. He began running the wrong way around the track. When officials pointed this out to him, he fell over. [Paragraph 4]",
+              "evidenceVi": "Rõ ràng là Pietri đã gặp khó khăn. Anh ấy bắt đầu chạy sai đường quanh đường đua. Khi các quan chức chỉ ra điều này cho anh ta, anh ấy đã ngã. [Đoạn 4]",
+              "explanation": "15 The word 'this' in paragraph 4 refers to (Từ 'this' trong đoạn 4đề cập đến) It soon became obvious that Pietri was struggling. He began running the wrong way around the track. When officials pointed this out to him, he fell over. [Paragraph 4] Rõ ràng là Pietri đã gặp khó khăn. Anh ấy bắt đầu chạy sai đường quanh đường đua. Khi các quan chức chỉ ra điều này cho anh ta, anh ấy đã ngã. [Đoạn 4] A. tình trạng sức khỏe của Pietri. B. một lỗi mà Pietri đã mắc phải. C. nỗ lực sơ cứu cho Pietri. 325 D. hướng chính xác mà Pietri nên chạy."
             },
             {
               "id": 16,
@@ -3628,7 +4673,18 @@ const VSTEP_TESTS_DATA = {
                 "The way Pietri was helped to complete it.",
                 "The respect which Pietri showed for the rules."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Điều gì khiến Sir Arthur Conan Doyle ấn tượng về sự kết thúc của cuộc đua",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Pietri quyết tâm hoàn thành nó.",
+                "Pietri sẵn sàng chấp nhận thất bại.",
+                "Cách Pietri đã được giúp đỡ để hoàn thành nó.",
+                "Sự tôn trọng mà Pietri thể hiện đối với các quy tắc"
+              ],
+              "evidence": "Arthur Conan Doyle, creator of Sherlock Holmes, was watching from a few metres away, reporting for the Daily Mail. He wrote: 'It is horrible, and yet fascinating, this struggle between a set purpose and an utterly exhausted frame. [Paragraph 4]",
+              "evidenceVi": "Arthur Conan Doyle, người sáng tạo ra Sherlock Holmes, đang quan sát từ cách đó vài mét để báo cáo cho \"Daily Mail\". Ong ấy viết: Thật là kinh khung, nhưng vẫn hấp dẫn, đó là cuộc đấu tranh giữa một mục đích đã định và trạng thái hoàn toàn kiệt quệ.' [Đoạn 4]",
+              "explanation": "16 What impressed Sir Arthur Conan Doyle about the end of the race? (Điều gì khiến Sir Arthur Conan Doyle ấn tượng về sự kết thúc của cuộc đua) Arthur Conan Doyle, creator of Sherlock Holmes, was watching from a few metres away, reporting for the Daily Mail. He wrote: 'It is horrible, and yet fascinating, this struggle between a set purpose and an utterly exhausted frame. [Paragraph 4] Arthur Conan Doyle, người sáng tạo ra Sherlock Holmes, đang quan sát từ cách đó vài mét để báo cáo cho \"Daily Mail\". Ong ấy viết: Thật là kinh khung, nhưng vẫn hấp dẫn, đó là cuộc đấu tranh giữa một mục đích đã định và trạng thái hoàn toàn kiệt quệ.' [Đoạn 4] A. Pietri quyết tâm hoàn thành nó. B. Pietri sẵn sàng chấp nhận thất bại. C. Cách Pietri đã được giúp đỡ để hoàn thành nó. D. Sự tôn trọng mà Pietri thể hiện đối với các quy tắc"
             },
             {
               "id": 17,
@@ -3639,7 +4695,18 @@ const VSTEP_TESTS_DATA = {
                 "immediately",
                 "finally"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'prematurely' trong đoạn 5 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "đáng ngạc nhiên",
+                "quá sóm",
+                "ngay lập tức",
+                "cuối cùng"
+              ],
+              "evidence": "Pietri fell unconscious, and several newspapers prematurely reported his death.",
+              "evidenceVi": "Prematurely có nghĩa là quá sớm",
+              "explanation": "° 17 The word 'prematurely' in paragraph 5 is closest in meaning to (Từ 'prematurely' trong đoạn 5 gần nghĩa nhất với từ) Prematurely có nghĩa là quá sớm A. đáng ngạc nhiên B. quá sóm C. ngay lập tức D. cuối cùng"
             },
             {
               "id": 18,
@@ -3650,7 +4717,18 @@ const VSTEP_TESTS_DATA = {
                 "Pietri benefitted from the fact that Conan Doyle was famous.",
                 "The photograph of Pietri was more important than the newspaper article."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Tác giá gọi ý điều gì trong đoạn 6?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Conan Doyle cảm thấy rằng ông đã đối xử tệ với Pietri.",
+                "Pietri không tán thành những gì được viết về anh ấy.",
+                "Pietri được hưởng lợi từ việc Conan Doyle nổi tiếng.",
+                "Bức ảnh của Pietri quan trọng hơn bài báo."
+              ],
+              "evidence": "If you could choose anyone on earth to write up your drama in 1908, it would be Conan Doyle in the Daily Mail, which in 1902 had become the bestselling newspaper on earth, with circulation topping one million. Newspapers around the world reprinted Conan Doyle's article. He also started a collection to help Pietri set up his own bakery. Throw in the startling action picture by an unknown photographer, and Pietri's story went global.",
+              "evidenceVi": "Nếu bạn chọn một ai đó trên thế giới này để viết nên câu chuyện của bạn vào năm 1908 thì người đó sẽ là Conan Doyle ở \"Daily Mail\" - tờ báo bán chạy nhất năm 1902 với 1 triệu bản. Các tờ báo trên khắp thế giới đã in lại bài báo của Conan Doyle. Ông ấy cũng bắt đầu quyên góp để giúp Pietri mở tiệm bánh của riêng mình. Thêm vào đó bức ảnh hành động đáng kinh ngạc bởi một nhiếp ảnh gia vô danh và câu chuyện của Pietri đã lan rộng ra toàn cầu.",
+              "explanation": "What does the author suggest in paragraph 6? (Tác giá gọi ý điều gì trong đoạn 6?) If you could choose anyone on earth to write up your drama in 1908, it would be Conan Doyle in the Daily Mail, which in 1902 had become the bestselling newspaper on earth, with circulation topping one million. Newspapers around the world reprinted Conan Doyle's article. He also started a collection to help 326 Pietri set up his own bakery. Throw in the startling action picture by an unknown photographer, and Pietri's story went global. Nếu bạn chọn một ai đó trên thế giới này để viết nên câu chuyện của bạn vào năm 1908 thì người đó sẽ là Conan Doyle ở \"Daily Mail\" - tờ báo bán chạy nhất năm 1902 với 1 triệu bản. Các tờ báo trên khắp thế giới đã in lại bài báo của Conan Doyle. Ông ấy cũng bắt đầu quyên góp để giúp Pietri mở tiệm bánh của riêng mình. Thêm vào đó bức ảnh hành động đáng kinh ngạc bởi một nhiếp ảnh gia vô danh và câu chuyện của Pietri đã lan rộng ra toàn cầu. A. Conan Doyle cảm thấy rằng ông đã đối xử tệ với Pietri. B. Pietri không tán thành những gì được viết về anh ấy. C. Pietri được hưởng lợi từ việc Conan Doyle nổi tiếng. D. Bức ảnh của Pietri quan trọng hơn bài báo."
             },
             {
               "id": 19,
@@ -3661,7 +4739,18 @@ const VSTEP_TESTS_DATA = {
                 "doubts about the commitment of some modern athletes.",
                 "disappointment with the way modern marathons are organised."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tác giả muốn thể hiện điều gì trong đoạn 7?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "sự ngưỡng mộ đối với nỗ lực của Pietri trong cuộc thi marathon.",
+                "sự ngạc nhiên rằng Pietri thu hút nhiều sự chú ý của giới truyền thông.",
+                "sự nghi ngờ về sự cam kết của một số vận động viên hiện đại.",
+                "sự thất vọng với cách tổ chức các cuộc thi marathon hiện đại."
+              ],
+              "evidence": "Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat. To my mind, that distinguishes Pietri from the Olympic heroes of today.",
+              "evidenceVi": "Ngày nay, những người mặc trang phục Vịt Donald chạy marathon đôi để làm từ thiện, thế nhưng vào năm 1908, việc hoàn thành một cuộc chạy marathon được coi là một kỳ tích gần như siêu phàm. Theo suy nghĩ của tôi, điều đó phân biệt Pietri với những người hùng Olympic ngày nay.",
+              "explanation": "x19 What does the author want to express in paragraph 7? (Tác giả muốn thể hiện điều gì trong đoạn 7?) Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat. To my mind, that distinguishes Pietri from the Olympic heroes of today. Ngày nay, những người mặc trang phục Vịt Donald chạy marathon đôi để làm từ thiện, thế nhưng vào năm 1908, việc hoàn thành một cuộc chạy marathon được coi là một kỳ tích gần như siêu phàm. Theo suy nghĩ của tôi, điều đó phân biệt Pietri với những người hùng Olympic ngày nay. A. sự ngưỡng mộ đối với nỗ lực của Pietri trong cuộc thi marathon. B. sự ngạc nhiên rằng Pietri thu hút nhiều sự chú ý của giới truyền thông. C. sự nghi ngờ về sự cam kết của một số vận động viên hiện đại. D. sự thất vọng với cách tổ chức các cuộc thi marathon hiện đại."
             },
             {
               "id": 20,
@@ -3672,13 +4761,24 @@ const VSTEP_TESTS_DATA = {
                 "[C]",
                 "[D]"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Câu dưới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?",
+              "questionType": "DẠNG 04: CÂU HỎI CHÈN CÂU (Sentence Insertion)",
+              "optionsVi": [
+                "Vị trí [A] trong đoạn văn",
+                "Vị trí [B] trong đoạn văn",
+                "Vị trí [C] trong đoạn văn",
+                "Vị trí [D] trong đoạn văn"
+              ],
+              "evidence": "What moved the world in 1908 was the sight of an ordinary man attempting something extraordinary.",
+              "evidenceVi": "Điều khiến thế giới xúc động vào năm 1908 là cảnh một người đàn ông bình thường đang cố gắng làm một điều gì đó phi thường. Ở sau vị trí [C] là câu: Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat.\" (Ngày nay, những người mặc trang phục Vịt Donald chạy marathon đôi để làm từ thiện, thế nhưng vào năm 1908, việc hoàn thành một cuộc chạy marathon được coi là một kỳ tích gần như siêu phàm.) → phù hợp với câu ở đề bài vì 2 câu đều nhấn mạnh điều phi thường mà Pietri đã làm được.",
+              "explanation": "20 In which space (marked A, B, C and D in the passage) will the following sentence fit? (Câu dưới đây phù hợp với chỗ trống (A, B, C và D) nào trong đoạn văn?) What moved the world in 1908 was the sight of an ordinary man attempting something extraordinary. Điều khiến thế giới xúc động vào năm 1908 là cảnh một người đàn ông bình thường đang cố gắng làm một điều gì đó phi thường. Ở sau vị trí [C] là câu: Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat.\" (Ngày nay, những người mặc trang phục Vịt Donald chạy marathon đôi để làm từ thiện, thế nhưng vào năm 1908, việc hoàn thành một cuộc chạy marathon được coi là một kỳ tích gần như siêu phàm.) → phù hợp với câu ở đề bài vì 2 câu đều nhấn mạnh điều phi thường mà Pietri đã làm được."
             }
           ]
         },
         {
           "partId": 3,
-          "title": "Reading Passage 3",
+          "title": "Passage 3: Kübler-Ross & The Five Stages of Grief",
           "passage": "<p>In 1969, in her book <em>On Death and Dying</em>, psychologist Elisabeth Kübler-Ross introduced the idea that there are several distinct stages of <strong>grief</strong>. The book, which was based on her work with terminally ill and dying patients, posited that people who were going through the grieving process went through unique and separate stages. These stages are as follows: denial, anger, bargaining, depression, and acceptance.</p><p>While there are five commonly accepted stages in the Kübler-Ross model, other interpretations of her model use seven stages of grief, which are shock and denial, pain and guilt, anger and bargaining, depression and loneliness, beginning to heal, reconstruction, and acceptance and hope. The main differences are that the five stages model considers anger and bargaining to be two separate stages, does not include guilt, and considers the final three stages of the seven stages model to be one stage.</p><p>The five stages of the Kübler-Ross model can be summarized and applied to a wide variety of grief situations. The first <strong>stage</strong>, denial, consists of a phase in which the victim can't believe that something bad is happening. It takes time for the victim to process that the bad event is actually happening, and this stage may be lengthened by the unfolding of the news of the situation.</p><p>The second stage, anger, consists of a phase in which the victim becomes upset and filled with rage and jealousy of those outside of the bad situation. While the victim may feel justified in having these feelings, this stage can isolate the victim from people who would care for him or her by pushing them away.</p><p>In bargaining, the third stage, the victim feels a temporary hope that something they can do, give, or sacrifice will stop the bad situation from occurring or make the bad situation that has already happened (such as the death of a loved one or a divorce) go away. While this is rarely true, the hope provides the victim with a brief respite from the negative feelings of the anger stage, and can cause a temporary positive outlook. While this makes the victim easier to be around, those around the victim who know that the bad situation will continue also know that the victim's negative feelings will return as soon as it is discovered that no bargain can be struck that will end the bad situation.</p><p>The fourth stage of grief, depression, consists of the victim's realization that the bad situation is not going to end, and that he or she will not be able to escape <strong>it</strong>. Some victims become so mired in the sadness and other negative feelings of this stage that they lose interest in maintaining their lives and relationships. Ironically, the sadness and other negative feelings of the depression stage show that the victim is finally realizing that the bad situation is real and beginning to process that reality.</p><p>The fifth stage, acceptance, is when the victim begins to find peace with the bad situation and his or her place in it. While acceptance contains sadness, it is not the paralyzing sadness of the depression stage that makes the victim lose interest in others or in maintaining daily activities. Acceptance is the stage referred to as \"coming out the other side.\"</p>",
           "questions": [
             {
@@ -3690,7 +4790,18 @@ const VSTEP_TESTS_DATA = {
                 "to detail the differences in the five stages versus the seven stages of grief",
                 "to question the importance of the stages of grief theory"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "để mô tả các giai đoạn của sự đau buồn",
+                "để giải thích Elisabeth Kübler-Ross là ai",
+                "để nêu chi tiết sự khác biệt trong năm giai đoạn so với bảy giai đoạn đau buồn",
+                "để đặt câu hỏi về tầm quan trọng của các giai đoạn của lý thuyết của sự đau buồn"
+              ],
+              "evidence": "In 1969, in her book On Death and Dying, psychologist Elisabeth Kübler-Ross introduced the idea that there are several distinct stages of grief. [Paragraph 1]",
+              "evidenceVi": "Năm 1969, trong cuốn sách 'On Death and Dying' của mình, nhà tâm lý học Elisabeth Kübler-Ross đã đưa ra ý kiến rằng có một số giai đoạn khác nhau của sự đau buồn. [Đoạn 1]",
+              "explanation": "PASSAGE 3 What is the main idea of the passage? (Nội dung chính của đoạn văn là gì?) In 1969, in her book On Death and Dying, psychologist Elisabeth Kübler-Ross introduced the idea that there are several distinct stages of grief. [Paragraph 1] Năm 1969, trong cuốn sách 'On Death and Dying' của mình, nhà tâm lý học Elisabeth Kübler-Ross đã đưa ra ý kiến rằng có một số giai đoạn khác nhau của sự đau buồn. [Đoạn 1] A. để mô tả các giai đoạn của sự đau buồn B. để giải thích Elisabeth Kübler-Ross là ai C. để nêu chi tiết sự khác biệt trong năm giai đoạn so với bảy giai đoạn đau buồn D. để đặt câu hỏi về tầm quan trọng của các giai đoạn của lý thuyết của sự đau buồn"
             },
             {
               "id": 22,
@@ -3701,7 +4812,18 @@ const VSTEP_TESTS_DATA = {
                 "theory",
                 "death"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Từ 'grief trong đoạn 1 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "nỗi buồn",
+                "sự tang thương",
+                "lý thuyết",
+                "cái chết"
+              ],
+              "evidence": "In 1969, in her book On Death and Dying , psychologist Elisabeth Kübler-Ross introduced the idea that there are several distinct stages of grief .",
+              "evidenceVi": "Grief có nghĩa là sự đau buồn/sự đau khổ",
+              "explanation": "o 22 The word 'grief' in paragraph 1 is closest in meaning to (Từ 'grief trong đoạn 1 gần nghĩa nhất với từ) Grief có nghĩa là sự đau buồn/sự đau khổ A. nỗi buồn B. sự tang thương C. lý thuyết 328 D. cái chết"
             },
             {
               "id": 23,
@@ -3712,7 +4834,18 @@ const VSTEP_TESTS_DATA = {
                 "working with researchers who had a theory of seven stages of grief",
                 "working with the author of the book On Death and Dying"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Kübler-Ross đặt ra lý thuyết của bà ấy dựa trên kinh nghiệm của bà ấy khi",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "làm việc với những đứa trẻ có bố mẹ ly hôn",
+                "làm việc với những người sắp chết",
+                "làm việc với các nhà nghiên cứu có lý thuyết về bảy giai đoạn của sự đau buồn",
+                "làm việc với tác giả của cuốn sách On Death and Dying"
+              ],
+              "evidence": "The book, which was based on her work with terminally ill and dying patients, posited that people who were going through the grieving process went through unique and separate stages. [Paragraph 1]",
+              "evidenceVi": "Cuốn sách được viết dựa trên công việc của bà với những bệnh nhân bị bệnh nan y và sắp chết cho rằng những người đang trải qua quá trình đau buồn phải trái qua những giai đoạn riêng biệt. [Đoạn 1]",
+              "explanation": "23 Kübler-Ross based her theory on her experience (Kübler-Ross đặt ra lý thuyết của bà ấy dựa trên kinh nghiệm của bà ấy khi) The book, which was based on her work with terminally ill and dying patients, posited that people who were going through the grieving process went through unique and separate stages. [Paragraph 1] Cuốn sách được viết dựa trên công việc của bà với những bệnh nhân bị bệnh nan y và sắp chết cho rằng những người đang trải qua quá trình đau buồn phải trái qua những giai đoạn riêng biệt. [Đoạn 1] A. làm việc với những đứa trẻ có bố mẹ ly hôn B. làm việc với những người sắp chết C. làm việc với các nhà nghiên cứu có lý thuyết về bảy giai đoạn của sự đau buồn D. làm việc với tác giả của cuốn sách On Death and Dying"
             },
             {
               "id": 24,
@@ -3723,7 +4856,18 @@ const VSTEP_TESTS_DATA = {
                 "reconstruction",
                 "acceptance"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Theo Kübler-Ross, điều gì KHÔNG PHÁI là một giai đoạn của sự đau buồn?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "trầm cảm → Được đề cập trong đoạn văn",
+                "thương lượng → Được đề cập trong đoạn văn",
+                "sự tái tạo → Không được đề cập trong đoạn văn",
+                "chấp nhận → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "These stages are as follows: denial, anger, bargaining, depression, and acceptance. [Paragraph 1]",
+              "evidenceVi": "Các giai đoạn này như sau: phủ nhận, tức giận, thương lượng, trầm cảm và chấp nhận. [Đoạn 1]",
+              "explanation": "What is NOT a stage of grief by Kübler-Ross? (Theo Kübler-Ross, điều gì KHÔNG PHÁI là một giai đoạn của sự đau buồn?) These stages are as follows: denial, anger, bargaining, depression, and acceptance. [Paragraph 1] Các giai đoạn này như sau: phủ nhận, tức giận, thương lượng, trầm cảm và chấp nhận. [Đoạn 1] A. trầm cảm → Được đề cập trong đoạn văn B. thương lượng → Được đề cập trong đoạn văn C. sự tái tạo → Không được đề cập trong đoạn văn D. chấp nhận → Được đề cập trong đoạn văn"
             },
             {
               "id": 25,
@@ -3734,7 +4878,18 @@ const VSTEP_TESTS_DATA = {
                 "phase",
                 "denial"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ' stagé trong đoạn 3 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "lý thuyết",
+                "rạp hát",
+                "giai đoạn",
+                "từ chối"
+              ],
+              "evidence": "The five stages of the Kübler-Ross model can be summarized and applied to a wide variety of grief situations.",
+              "evidenceVi": "Stage có nghĩa là giai đoạn",
+              "explanation": "25 The word 'stage' in paragraph 3 is closest in meaning to (Từ' stagé trong đoạn 3 gần nghĩa nhất với từ) Stage có nghĩa là giai đoạn A. lý thuyết B. rạp hát 329 C. giai đoạn D. từ chối"
             },
             {
               "id": 26,
@@ -3745,7 +4900,18 @@ const VSTEP_TESTS_DATA = {
                 "It always lasts from a few days to a week.",
                 "It is combined with guilt."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Điều gì là đúng về giai đoạn từ chối?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Nó là kết quả của thông tin mà nạn nhân nhận được.",
+                "Là giai đoạn ngắn nhất.",
+                "Nó luôn kéo dài từ vài ngày đến một tuần.",
+                "Nó được kết hợp với cảm giác tội lồi."
+              ],
+              "evidence": "The first stage, denial, consists of a phase in which the victim can't believe that something bad is happening. It takes time for the victim to process that the bad event is actually happening, and this stage may be lengthened by the unfolding of the news of the situation. [Paragraph 2]",
+              "evidenceVi": "Giai đoạn đầu tiên, từ chối, bao gồm giai đoạn mà nạn nhân không thể tin rằng điều gì đó tồi tệ đang xảy ra. Phải mất thời gian để nạn nhân nhận ra rằng sự việc tồi tệ đang thực sự xảy ra và giai đoạn này có thể kéo dài hơn khi tin tức về fình hình được công bố. [Đoạn 2]",
+              "explanation": "What is true about the denial stage? (Điều gì là đúng về giai đoạn từ chối?) The first stage, denial, consists of a phase in which the victim can't believe that something bad is happening. It takes time for the victim to process that the bad event is actually happening, and this stage may be lengthened by the unfolding of the news of the situation. [Paragraph 2] Giai đoạn đầu tiên, từ chối, bao gồm giai đoạn mà nạn nhân không thể tin rằng điều gì đó tồi tệ đang xảy ra. Phải mất thời gian để nạn nhân nhận ra rằng sự việc tồi tệ đang thực sự xảy ra và giai đoạn này có thể kéo dài hơn khi tin tức về fình hình được công bố. [Đoạn 2] A. Nó là kết quả của thông tin mà nạn nhân nhận được. B. Là giai đoạn ngắn nhất. C. Nó luôn kéo dài từ vài ngày đến một tuần. D. Nó được kết hợp với cảm giác tội lồi."
             },
             {
               "id": 27,
@@ -3756,7 +4922,18 @@ const VSTEP_TESTS_DATA = {
                 "The victim may become very happy to think that something he or she does can change the outcome of the situation.",
                 "Nothing the victim does can change the outcome of the situation positively or negatively."
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Câu nào diễn đạt ý phù hợp nhất với câu sau trong đoạn 53",
+              "questionType": "DẠNG 05: CÂU HỎI DIỄN GIẢI CÂU (Paraphrasing)",
+              "optionsVi": [
+                "Mặc dù không điều gì nạn nhân làm có thể ảnh hưởng đến kết quả của tình huống thế nhưng họ có thể tạm thời hy vọng rằng điều gì đó có thể trở nên tốt đẹp.",
+                "Nạn nhân có thể trở nên rất vui vì điều gì đó mà họ làm có thể thay đổi kết quả của fình huống.",
+                "Nạn nhân có thể trở nên rất vui khi nghĩ rằng điều gì đó mà họ làm có thể thay đổi kết quả của tình huống.",
+                "Không điều gì nạn nhân làm có thể thay đổi kết quả của tình huống theo hướng tích cực hoặc tiêu cực."
+              ],
+              "evidence": "While this is rarely true, the hope provides the victim with a brief respite from the negative feelings of the anger stage, and can cause a temporary positive outlook.",
+              "evidenceVi": "Mặc dù điều này hiếm khi đúng, nhưng hy vọng sẽ mang lại cho nạn nhân khoáng thời gian nghỉ ngơi ngắn ngúi để thoát khói những cảm xúc tiêu cực của giai đoạn tức giận và có thể tạo ra một cái nhìn tích cực tạm thời.",
+              "explanation": "What best paraphrases the following sentence in paragraph 5? (Câu nào diễn đạt ý phù hợp nhất với câu sau trong đoạn 53) While this is rarely true, the hope provides the victim with a brief respite from the negative feelings of the anger stage, and can cause a temporary positive outlook. Mặc dù điều này hiếm khi đúng, nhưng hy vọng sẽ mang lại cho nạn nhân khoáng thời gian nghỉ ngơi ngắn ngúi để thoát khói những cảm xúc tiêu cực của giai đoạn tức giận và có thể tạo ra một cái nhìn tích cực tạm thời. A. Mặc dù không điều gì nạn nhân làm có thể ảnh hưởng đến kết quả của tình huống thế nhưng họ có thể tạm thời hy vọng rằng điều gì đó có thể trở nên tốt đẹp. B. Nạn nhân có thể trở nên rất vui vì điều gì đó mà họ làm có thể thay đổi kết quả của fình huống. C. Nạn nhân có thể trở nên rất vui khi nghĩ rằng điều gì đó mà họ làm có thể thay đổi kết quả của tình huống. 330 D. Không điều gì nạn nhân làm có thể thay đổi kết quả của tình huống theo hướng tích cực hoặc tiêu cực."
             },
             {
               "id": 28,
@@ -3767,7 +4944,18 @@ const VSTEP_TESTS_DATA = {
                 "the victim",
                 "the bad situation"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Từ 'it trong đoạn ó đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "lý thuyết",
+                "Kübler-Ross",
+                "nạn nhân",
+                "tình huống tồi tệ"
+              ],
+              "evidence": "The fourth stage of grief, depression, consists of the victim's realization that the bad situation is not going to end, and that he or she will not be able to escape it.",
+              "evidenceVi": "Giai đoạn thứ tư của sự đau buồn, trầm cảm, bao gồm việc nạn nhân nhận ra rằng tình huống tồi tệ sẽ không kết thúc và họ sẽ không thể thoát khỏi nó.",
+              "explanation": "28 The word 'it' in paragraph ó refers to (Từ 'it trong đoạn ó đề cập đến) The fourth stage of grief, depression, consists of the victim's realization that the bad situation is not going to end, and that he or she will not be able to escape it. Giai đoạn thứ tư của sự đau buồn, trầm cảm, bao gồm việc nạn nhân nhận ra rằng tình huống tồi tệ sẽ không kết thúc và họ sẽ không thể thoát khỏi nó. A. lý thuyết B. Kübler-Ross C. nạn nhân D. tình huống tồi tệ"
             },
             {
               "id": 29,
@@ -3778,7 +4966,18 @@ const VSTEP_TESTS_DATA = {
                 "feeling peaceful",
                 "feeling angry"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Đặc điểm của giai đoạn chấp nhận là gì?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "cảm thấy ghen tị",
+                "cảm thấy tội lỗi",
+                "cảm thấy bình yên",
+                "cảm thấy tức giận"
+              ],
+              "evidence": "The fifth stage, acceptance, is when the victim begins to find peace with the bad situation and his or her place in it. [Paragraph 7]",
+              "evidenceVi": "Giai đoạn thứ năm, sự chấp nhận, là khi nạn nhân bắt đầu tìm thấy sự bình yên với hoàn cảnh tồi tệ và vị thế của họ trong đó. [Đoạn 7]",
+              "explanation": "29 What is characteristic of the acceptance stage? (Đặc điểm của giai đoạn chấp nhận là gì?) The fifth stage, acceptance, is when the victim begins to find peace with the bad situation and his or her place in it. [Paragraph 7] Giai đoạn thứ năm, sự chấp nhận, là khi nạn nhân bắt đầu tìm thấy sự bình yên với hoàn cảnh tồi tệ và vị thế của họ trong đó. [Đoạn 7] A. cảm thấy ghen tị B. cảm thấy tội lỗi C. cảm thấy bình yên D. cảm thấy tức giận"
             },
             {
               "id": 30,
@@ -3789,13 +4988,24 @@ const VSTEP_TESTS_DATA = {
                 "Kübler-Ross's critics have more experience with grief than she did",
                 "the grieving person is not always dying"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Có thể suy ra từ đoạn văn rằng",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "những người sắp chết sẽ không sống sót để đi đến giai đoạn chấp nhận q Không suy ra được từ đoạn văn",
+                "mô hình bảy giai đoạn mạnh mẽ hơn mô hình năm giai đoạn → Không suy ra được từ đoạn văn",
+                "các nhà phê bình của Kübler-Ross có nhiều kinh nghiệm về sự đau buồn hơn bà ấy → Không suy ra được từ đoạn văn",
+                "người đau buồn không phải lúc nào cũng chết → Suy ra được từ đoạn văn"
+              ],
+              "evidence": "While acceptance contains sadness, it is not the paralyzing sadness of the depression stage that makes the victim lose interest in others or in maintaining daily activities. Acceptance is the stage referred to as \"coming out the other side.\" [Paragraph 7]",
+              "evidenceVi": "Mặc dù sự chấp nhận chứa dụng nỗi buồn thế nhưng nó không phải là nỗi buồn tê tái của giai đoạn trầm cảm khiến nạn nhân không thiết tha giao tiếp với người khác hay trong việc duy trì các hoạt động hàng ngày. Chấp nhận là giai đoạn được coi là một sự thành công trong việc điều trị. [Đoạn 7]",
+              "explanation": "¢ 30 It can be inferred from the passage that (Có thể suy ra từ đoạn văn rằng) While acceptance contains sadness, it is not the paralyzing sadness of the depression stage that makes the victim lose interest in others or in maintaining daily activities. Acceptance is the stage referred to as \"coming out the other side.\" [Paragraph 7] Mặc dù sự chấp nhận chứa dụng nỗi buồn thế nhưng nó không phải là nỗi buồn tê tái của giai đoạn trầm cảm khiến nạn nhân không thiết tha giao tiếp với người khác 331 hay trong việc duy trì các hoạt động hàng ngày. Chấp nhận là giai đoạn được coi là một sự thành công trong việc điều trị. [Đoạn 7] A. những người sắp chết sẽ không sống sót để đi đến giai đoạn chấp nhận q Không suy ra được từ đoạn văn B. mô hình bảy giai đoạn mạnh mẽ hơn mô hình năm giai đoạn → Không suy ra được từ đoạn văn C. các nhà phê bình của Kübler-Ross có nhiều kinh nghiệm về sự đau buồn hơn bà ấy → Không suy ra được từ đoạn văn D. người đau buồn không phải lúc nào cũng chết → Suy ra được từ đoạn văn"
             }
           ]
         },
         {
           "partId": 4,
-          "title": "Reading Passage 4",
+          "title": "Passage 4: Compressed Natural Gas (CNG) Vehicles",
           "passage": "<p>A new trend in vehicle technology is to design systems that run on natural gas instead of gasoline or diesel. Compressed natural gas (CNG) is far better for the environment than either gasoline or diesel because it burns cleaner, vehicles that run on natural gas instead of gasoline or diesel are more fuel efficient, and CNG is less expensive than more traditional options. Auto and truck manufacturers are rushing to bring new engines to market that run on natural gas and to <strong>modify</strong> existing engines to run on natural gas. There is a growing market for fuel-efficient vehicles in the United States and around the world, and vehicles that run on natural gas are at the forefront of meeting <b>this</b> demand. Most of the market for fuel-efficient vehicles that run on natural gas are companies with large fleets of trucks, specifically energy companies, field service companies, telecom companies, and government fleets. They are making the decision to switch to CNG vehicles primarily because of the fuel savings, but also for the environmental benefits and the push toward supporting a domestic fuel source that creates economic growth in the United States. Compressed natural gas is produced in the United States as well as around the world, so using CNG gives American companies a way to use a local fuel source that is not subject to fluctuations in the inational market or external <strong>factors</strong> affecting the price of gasoline, such as conflicts in oil-producing regions, OPEC, or other political maneuverings. Increasing CNG use and production in the United States also contributes to the country's gross domestic product (GDP), a number that indicates the health and strength of the country's economy overall. Using CNG is good for the economy. In addition, because of the political visibility of the vast benefits of CNG, many states are implementing tax incentives that further reduce the cost of converting current vehicles</p><p>from using gasoline to using CNG. At the same time, vehicles are being designed to use either CNG alone or to have duel-combustion systems that can run on either gasoline or compressed natural gas. Because of rapid industry growth and the increased availability of CNG technology, companies producing CNG or developing CNG conversion technology are investing in the development of infrastructure (CNG fueling stations) needed to support the rising number of CNG vehicles on the road. Converting a vehicle that currently runs on gasoline or diesel to run on CNG is a simple process consisting of installing a converter unit to the existing engine. <strong>These units</strong> are produced by companies that have obtained certification from environmental agencies that have determined the parameters for considering a CNG engine conversion \"clean\" enough to be environmentally friendly. The companies that produce these conversion units install <b>them</b> into existing vehicles owned by the companies that request <b>them</b>, or to new vehicles delivered straight from the vehicle manufacturer to the CNG conversion company. Technicians install the CNG converter units, test the installation, and deliver <b>them</b> to the customer company, which can begin using the vehicles immediately. Because of the simplicity and relatively low cost of converting engines to using CNG, it makes solid financial sense for companies running large fleets of trucks to convert <b>them</b>. Once the tax savings and incentives to these companies are figured in, the conversion process is a negligible expense that pays for itself almost immediately. As more and more companies running fleets of trucks discover the financial benefits of running their trucks on CNG instead of gasoline, the market for CNG conversions and CNG-native engines will continue to increase.</p>",
           "questions": [
             {
@@ -3807,7 +5017,18 @@ const VSTEP_TESTS_DATA = {
                 "compressed natural gas as a fuel source that is good for the environment and for companies that convert to it.",
                 "how CNG conversion is performed on a truck that runs on gasoline."
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Nội dung chính của đoạn văn là gì?",
+              "questionType": "DẠNG 01: CÂU HỎI Ý CHÍNH / TIÊU ĐỀ (Main Idea)",
+              "optionsVi": [
+                "khí nén tự nhiên là gì.",
+                "tại sao các công ty ngày càng trở nên thân thiện hơn với môi trường.",
+                "khí nén tự nhiên như một nguồn nhiên liệu tốt cho môi trường và cho các công ty chuyển sang sử dụng nó.",
+                "cách chuyển đổi khí nén tự nhiên được thực hiện trên xe tải chạy bằng xăng."
+              ],
+              "evidence": "Compressed natural gas (CNG) is far better for the environment than either gasoline or diesel because it burns cleaner, vehicles that run on natural gas instead of gasoline or diesel are more fuel efficient, and CNG is less expensive than more traditional options. [Paragraph 1]",
+              "evidenceVi": "Khí nén tự nhiên (CNG) tốt hơn nhiều cho môi trường so với xăng hoặc dầu diesel vì nó đốt cháy sạch hơn, xe chạy bằng khí đốt tự nhiên thay vì xăng hoặc dầu diesel tiết kiệm nhiên liệu hơn và khí nén tự nhiên ít tốn kém hơn so với các lựa chọn truyền thống. [Đoạn 1]",
+              "explanation": "PASSAGE 4 What is the passage mainly about? (Nội dung chính của đoạn văn là gì?) Compressed natural gas (CNG) is far better for the environment than either gasoline or diesel because it burns cleaner, vehicles that run on natural gas instead of gasoline or diesel are more fuel efficient, and CNG is less expensive than more traditional options. [Paragraph 1] Khí nén tự nhiên (CNG) tốt hơn nhiều cho môi trường so với xăng hoặc dầu diesel vì nó đốt cháy sạch hơn, xe chạy bằng khí đốt tự nhiên thay vì xăng hoặc dầu diesel tiết kiệm nhiên liệu hơn và khí nén tự nhiên ít tốn kém hơn so với các lựa chọn truyền thống. [Đoạn 1] A. khí nén tự nhiên là gì. B. tại sao các công ty ngày càng trở nên thân thiện hơn với môi trường. C. khí nén tự nhiên như một nguồn nhiên liệu tốt cho môi trường và cho các công ty chuyển sang sử dụng nó. D. cách chuyển đổi khí nén tự nhiên được thực hiện trên xe tải chạy bằng xăng."
             },
             {
               "id": 32,
@@ -3818,7 +5039,18 @@ const VSTEP_TESTS_DATA = {
                 "change",
                 "reduce"
               ],
-              "correctAnswer": "C"
+              "correctAnswer": "C",
+              "questionVi": "Từ 'modify' trong đoạn 1 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "thay thế",
+                "làm cho yếu đi",
+                "thay đổi",
+                "giảm"
+              ],
+              "evidence": "Auto and truck manufacturers are rushing to bring new engines to market that run on natural gas and to modify existing engines to run on natural gas.",
+              "evidenceVi": "Modify có nghĩa là thay đổi",
+              "explanation": "The word 'modify' in paragraph 1 is closest in meaning to (Từ 'modify' trong đoạn 1 gần nghĩa nhất với từ) 332 Modify có nghĩa là thay đổi A. thay thế B. làm cho yếu đi C. thay đổi D. giảm"
             },
             {
               "id": 33,
@@ -3829,7 +5061,18 @@ const VSTEP_TESTS_DATA = {
                 "to examine the motivations for these companies to make such a radical choice for fuel",
                 "to describe the process of converting a gasoline engine to a CNG engine"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Tại sao tác giá đề cập đến các công ty năng lượng trong đoạn 22",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "để đưa ra vi dụ về các công ty sử dụng đội xe tải và có thể sử dụng xe chạy bằng khí nén tự nhiên",
+                "đặt câu hỏi liệu thị trường quá hẹp đến mức công nghệ không áng để theo đuổi",
+                "để xem xét động cơ thúc đẩy các công ty này đưa ra một lựa chọn quyết liệt về nhiên liệu",
+                "để mô tả quá trình chuyển đổi động cơ xăng sang động cơ dùng khí nén tự nhiên"
+              ],
+              "evidence": "Most of the market for fuel-efficient vehicles that run on natural gas are companies with large fleets of trucks, specifically energy companies, field service companies, telecom companies, and government fleets. They are making the decision to switch to CNG vehicles primarily because of the fuel savings, but also for the environmental benefits and the push toward supporting a domestic fuel source that creates economic growth in the United States.",
+              "evidenceVi": "Hầu hết thị trường cho các phương tiện tiết kiệm nhiên liệu chạy bằng khi thiên nhiên là các công ty có đội xe tải lón, đặc biệt là các công ty năng lượng, công ty dịch vụ thực địa, công ty viễn thông và đội xe của chính phủ. Họ đang đưa ra quyết định chuyển sang sử dụng phương tiện sử dụng khí nén tự nhiên chú yếu không chi vì tiết kiệm nhiên liệu mà còn vì lợi ích môi trường và thúc đấy hỗ trợ nguồn nhiên liệu trong nước tạo ra tăng trướng kinh tế ở Hoa Kỳ.",
+              "explanation": "33 Why does the author mention energy companies in paragraph 2? (Tại sao tác giá đề cập đến các công ty năng lượng trong đoạn 22) Most of the market for fuel-efficient vehicles that run on natural gas are companies with large fleets of trucks, specifically energy companies, field service companies, telecom companies, and government fleets. They are making the decision to switch to CNG vehicles primarily because of the fuel savings, but also for the environmental benefits and the push toward supporting a domestic fuel source that creates economic growth in the United States. Hầu hết thị trường cho các phương tiện tiết kiệm nhiên liệu chạy bằng khi thiên nhiên là các công ty có đội xe tải lón, đặc biệt là các công ty năng lượng, công ty dịch vụ thực địa, công ty viễn thông và đội xe của chính phủ. Họ đang đưa ra quyết định chuyển sang sử dụng phương tiện sử dụng khí nén tự nhiên chú yếu không chi vì tiết kiệm nhiên liệu mà còn vì lợi ích môi trường và thúc đấy hỗ trợ nguồn nhiên liệu trong nước tạo ra tăng trướng kinh tế ở Hoa Kỳ. A. để đưa ra vi dụ về các công ty sử dụng đội xe tải và có thể sử dụng xe chạy bằng khí nén tự nhiên B. đặt câu hỏi liệu thị trường quá hẹp đến mức công nghệ không áng để theo đuổi C. để xem xét động cơ thúc đẩy các công ty này đưa ra một lựa chọn quyết liệt về nhiên liệu D. để mô tả quá trình chuyển đổi động cơ xăng sang động cơ dùng khí nén tự nhiên"
             },
             {
               "id": 34,
@@ -3840,7 +5083,18 @@ const VSTEP_TESTS_DATA = {
                 "to promote use of local fuel source",
                 "to be forced by the government"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Điều gì KHÔNG PHẢI là lý do khiến các công ty sử dụng phương tiện dùng khí nén tự nhiên?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "để bảo vệ môi trường → Được đề cập trong đoạn văn",
+                "để tiết kiệm nhiên liệu → Được đề cập trong đoạn văn",
+                "để thúc đẩy việc sử dụng nguồn nhiên liệu địa phương → Được đề cập trong đoạn văn",
+                "bị chính phủ ép buộc → Không được đề cập trong đoạn văn"
+              ],
+              "evidence": "They are making the decision to switch to CNG vehicles primarily because of the fuel savings, but also for the environmental benefits and the push toward IVIAN supporting a domestic fuel source that creates economic growth in the United States. [Paragraph 2]",
+              "evidenceVi": "Họ đang đưa ra quyết định chuyển sang sử dụng phương tiện dùng khí nén tự nhiên chủ yếu không chỉ vì tiết kiệm nhiên liệu mà còn vì lợi ích môi trường và thúc đẩy hỗ trợ nguồn nhiên liệu trong nước tạo ra tăng trưởng kinh tế ở Hoa Kỳ. [Đoạn 2]",
+              "explanation": "What is NOT a reason for companies using CNG vehicles? (Điều gì KHÔNG PHẢI là lý do khiến các công ty sử dụng phương tiện dùng khí nén tự nhiên?) They are making the decision to switch to CNG vehicles primarily because of the fuel savings, but also for the environmental benefits and the push toward supporting a domestic fuel source that creates economic growth in the United States. [Paragraph 2] Họ đang đưa ra quyết định chuyển sang sử dụng phương tiện dùng khí nén tự nhiên chủ yếu không chỉ vì tiết kiệm nhiên liệu mà còn vì lợi ích môi trường và thúc đẩy hỗ trợ nguồn nhiên liệu trong nước tạo ra tăng trưởng kinh tế ở Hoa Kỳ. [Đoạn 2] A. để bảo vệ môi trường → Được đề cập trong đoạn văn B. để tiết kiệm nhiên liệu → Được đề cập trong đoạn văn C. để thúc đẩy việc sử dụng nguồn nhiên liệu địa phương → Được đề cập trong đoạn văn D. bị chính phủ ép buộc → Không được đề cập trong đoạn văn"
             },
             {
               "id": 35,
@@ -3851,7 +5105,18 @@ const VSTEP_TESTS_DATA = {
                 "products",
                 "benetits"
               ],
-              "correctAnswer": "A"
+              "correctAnswer": "A",
+              "questionVi": "Từ 'factors' từ trong đoạn 3 gần nghĩa nhất với từ",
+              "questionType": "DẠNG 02: CÂU HỎI TỪ VỰNG (Vocabulary in Context)",
+              "optionsVi": [
+                "vấn đề",
+                "thiên tai",
+                "sản phẩm",
+                "lợi ích"
+              ],
+              "evidence": "Compressed natural gas is produced in the United States as well as around the world, so using CNG gives American companies a way to use a local fuel source that is not subject to fluctuations in the international market or external factors affecting the price of gasoline, such as conflicts in oil-producing regions, OPEC, or other political maneuverings.",
+              "evidenceVi": "Factor có nghĩa là yếu tố/nhấn tố",
+              "explanation": "35 The word 'factors' in paragraph 3 is closest in meaning to (Từ 'factors' từ trong đoạn 3 gần nghĩa nhất với từ) Factor có nghĩa là yếu tố/nhấn tố A. vấn đề B. thiên tai C. sản phẩm D. lợi ích"
             },
             {
               "id": 36,
@@ -3862,7 +5127,18 @@ const VSTEP_TESTS_DATA = {
                 "CNG producers are investing in CNG fueling stations to support the companies that perform CNG conversions on trucks.",
                 "CNG producers and companies that sell truck conversions are investing in building"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Câu nào diễn đạt ý phù hợp nhất với câu sau đây trong đoạn 43",
+              "questionType": "DẠNG 05: CÂU HỎI DIỄN GIẢI CÂU (Paraphrasing)",
+              "optionsVi": [
+                "Các nhà sản xuất khí nén tự nhiên muốn có thêm các trạm tiếp nhiên liệu khí nén tự nhiên dành cho người sử dụng khí nén tự nhiên và các công ty có xe tải chuyển sang sử dụng khí nén tự nhiên.",
+                "Các công ty lắp đặt bộ chuyển đổi khí nén tự nhiên không biết phải tiếp nhiên liệu khí nén tự nhiên ở đâu vì còn rất ít trạm tiếp nhiên liệu khí nén tự nhiên.",
+                "Các nhà sản xuất khí nén tự nhiên đang đầu tư vào các trạm tiếp nhiên liệu khí nén tự nhiên để hỗ trợ các công ty thực hiện chuyển đổi khí nén tự nhiên trên xe tải.",
+                "Các nhà sản xuất khí nén tự nhiên và các công ty bán các bộ chuyển đổi cho xe tải đang đầu tư xây dựng các trạm nhiên liệu khí nén tự nhiên để hỗ trợ tăng việc sử dụng khí nén tự nhiên."
+              ],
+              "evidence": "Because of rapid industry growth and the increased availability of CNG technology, companies producing CNG or developing CNG conversion technology are investing in the development of infrastructure (CNG fueling stations) needed to support the rising number of CNG vehicles on the road.",
+              "evidenceVi": "Do sự tăng trướng nhanh chóng của ngành công nghiệp và sự sẵn có ngày càng tăng của công nghệ khí nén tự nhiên, các công ty sản xuất khí nén tự nhiên hoặc phát triển công nghệ chuyển đổi khí nén tự nhiên đang đầu tu vào việc phát triển cơ sở hạ tầng (các trạm tiếp nhiên liệu khí nén tự nhiên)- thứ cần thiết để hỗ trợ số lượng phương tiện dùng khí nén tự nhiên ngày càng tăng trên đường.",
+              "explanation": "36 What best paraphrases the following sentence in paragraph 4? (Câu nào diễn đạt ý phù hợp nhất với câu sau đây trong đoạn 43) Because of rapid industry growth and the increased availability of CNG technology, companies producing CNG or developing CNG conversion technology are investing in the development of infrastructure (CNG fueling stations) needed to support the rising number of CNG vehicles on the road. Do sự tăng trướng nhanh chóng của ngành công nghiệp và sự sẵn có ngày càng tăng của công nghệ khí nén tự nhiên, các công ty sản xuất khí nén tự nhiên hoặc phát triển công nghệ chuyển đổi khí nén tự nhiên đang đầu tu vào việc phát triển cơ sở hạ tầng (các trạm tiếp nhiên liệu khí nén tự nhiên)- thứ cần thiết để hỗ trợ số lượng phương tiện dùng khí nén tự nhiên ngày càng tăng trên đường. 334 A. Các nhà sản xuất khí nén tự nhiên muốn có thêm các trạm tiếp nhiên liệu khí nén tự nhiên dành cho người sử dụng khí nén tự nhiên và các công ty có xe tải chuyển sang sử dụng khí nén tự nhiên. B. Các công ty lắp đặt bộ chuyển đổi khí nén tự nhiên không biết phải tiếp nhiên liệu khí nén tự nhiên ở đâu vì còn rất ít trạm tiếp nhiên liệu khí nén tự nhiên. C. Các nhà sản xuất khí nén tự nhiên đang đầu tư vào các trạm tiếp nhiên liệu khí nén tự nhiên để hỗ trợ các công ty thực hiện chuyển đổi khí nén tự nhiên trên xe tải. D. Các nhà sản xuất khí nén tự nhiên và các công ty bán các bộ chuyển đổi cho xe tải đang đầu tư xây dựng các trạm nhiên liệu khí nén tự nhiên để hỗ trợ tăng việc sử dụng khí nén tự nhiên."
             },
             {
               "id": 37,
@@ -3873,7 +5149,18 @@ const VSTEP_TESTS_DATA = {
                 "CNG engines",
                 "CNG engine conversion units"
               ],
-              "correctAnswer": "D"
+              "correctAnswer": "D",
+              "questionVi": "Cum từ 'these units' trong đoạn 5 đề cập đến",
+              "questionType": "DẠNG 03: CÂU HỎI THAM CHIẾU (Reference)",
+              "optionsVi": [
+                "Trạm tiếp nhiên liệu khí nén tự nhiên",
+                "Động cơ xăng",
+                "Động cơ khí nén tự nhiên",
+                "Bộ chuyển đổi động cơ dùng khí nén tự nhiên"
+              ],
+              "evidence": "Converting a vehicle that currently runs on gasoline or diesel to run on CNG is a simple process consisting of installing a converter unit to the existing engine. These units are produced by companies...",
+              "evidenceVi": "Chuyển đổi một chiếc xe hiện đang chạy bằng xăng hoặc dầu diesel sang chạy bằng khí nén tự nhiên là một quá trình đơn giản bao gồm việc lắp đặt một bộ chuyển đổi sang động cơ hiện có. Các bộ chuyển đổi này được sản xuất bởi các công ty ...",
+              "explanation": "37 The phrase 'these units' in paragraph 5 refers to (Cum từ 'these units' trong đoạn 5 đề cập đến) Converting a vehicle that currently runs on gasoline or diesel to run on CNG is a simple process consisting of installing a converter unit to the existing engine. These units are produced by companies... Chuyển đổi một chiếc xe hiện đang chạy bằng xăng hoặc dầu diesel sang chạy bằng khí nén tự nhiên là một quá trình đơn giản bao gồm việc lắp đặt một bộ chuyển đổi sang động cơ hiện có. Các bộ chuyển đổi này được sản xuất bởi các công ty ... A. Trạm tiếp nhiên liệu khí nén tự nhiên B. Động cơ xăng C. Động cơ khí nén tự nhiên D. Bộ chuyển đổi động cơ dùng khí nén tự nhiên"
             },
             {
               "id": 38,
@@ -3884,7 +5171,18 @@ const VSTEP_TESTS_DATA = {
                 "the conversion can be done by the driver of the truck",
                 "the conversion is done when the truck is manufactured in the factory"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Tại sao việc chuyển đổi động cơ xe tải sử dụng xăng sang khí nén tự nhiên lại dễ dàng?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "việc chuyển đổi được tài trợ bởi các nhóm môi trường",
+                "quá trình chuyển đổi chỉ yêu cầu cài đặt một bộ phận sẵn có vào động cơ",
+                "việc chuyển đổi có thể được thực hiện bởi người lái xe tải",
+                "quá trình chuyển đổi được thực hiện khi xe tải được sản xuất trong nhà máy"
+              ],
+              "evidence": "The companies that produce these conversion units install them into existing vehicles owned by the companies that request them, or to new vehicles delivered straight from the vehicle manufacturer to the CNG conversion company. [Paragraph 5] ... WIVIAN",
+              "evidenceVi": "Các công ty sản xuất các bộ chuyển đổi này lắp đặt chúng vào các phương tiện hiện có thuộc sở hữu của các công ty yêu cầu chúng hoặc vào các phương tiện mới được chuyển thắng từ nhà sản xuất xe đến công ty chuyến đổi khí nén tự nhiên. [Đoạn 5]",
+              "explanation": "38 Why converting truck engines using gasoline to CNG is easy? (Tại sao việc chuyển đổi động cơ xe tải sử dụng xăng sang khí nén tự nhiên lại dễ dàng?) The companies that produce these conversion units install them into existing vehicles owned by the companies that request them, or to new vehicles delivered straight from the vehicle manufacturer to the CNG conversion company. [Paragraph 5] Các công ty sản xuất các bộ chuyển đổi này lắp đặt chúng vào các phương tiện hiện có thuộc sở hữu của các công ty yêu cầu chúng hoặc vào các phương tiện mới được chuyển thắng từ nhà sản xuất xe đến công ty chuyến đổi khí nén tự nhiên. [Đoạn 5] A. việc chuyển đổi được tài trợ bởi các nhóm môi trường B. quá trình chuyển đổi chỉ yêu cầu cài đặt một bộ phận sẵn có vào động cơ C. việc chuyển đổi có thể được thực hiện bởi người lái xe tải D. quá trình chuyển đổi được thực hiện khi xe tải được sản xuất trong nhà máy"
             },
             {
               "id": 39,
@@ -3895,7 +5193,18 @@ const VSTEP_TESTS_DATA = {
                 "They have a smaller environmental impact than trucks that run on gasoline.",
                 "Companies can have them converted to run CNG before delivery."
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Điều nào KHÔNG đúng về xe tải chạy bằng khí nén tự nhiên?",
+              "questionType": "DẠNG 07: CÂU HỎI THÔNG TIN CHI TIẾT (Factual Detail)",
+              "optionsVi": [
+                "Chúng chạy với chi phí rẻ hơn so với xe tải chạy bằng xăng. → Được đề cập trong đoạn văn",
+                "Quá trình chuyển đổi khiến chúng khó lái hơn so với xe tải chạy bằng xăng. → Không được đề cập trong đoạn văn",
+                "Chúng có tác động đến môi trường nhỏ hơn so với xe tải chạy bằng xăng. → Được đề cập trong đoạn văn",
+                "Các công ty có thể yêu cầu chúng chuyển đổi để chạy bằng khí nén tự nhiên trước khi giao xe. → Được đề cập trong đoạn văn"
+              ],
+              "evidence": "Compressed natural gas (CNG) is far better for the environment than either gasoline or diesel. [Paragraph 1] ... The companies that produce these conversion units install them into existing vehicles owned by the companies that request them, or to new vehicles delivered straight from the vehicle manufacturer to the CNG conversion company. [Paragraph 5] ... As more and more companies running fleets of trucks discover the financial benefits of running their trucks on CNG instead of gasoline .... [Paragraph 6]",
+              "evidenceVi": "Khí nén tự nhiên (CNG) tốt hơn nhiều cho môi trường so với xăng hoặc dầu diesel. [Đoạn 1] Các công ty sản xuất các thiết bị chuyển đổi này lắp đặt chúng vào các phương tiện hiện có thuộc sở hữu của các công ty yêu cầu chúng hoặc vào các phương tiện mới được chuyển từ nhà sản xuất phương tiện đến công ty chuyển đổi khí nén tự nhiên. [Đoạn 5] Khi ngày càng nhiều công ty vận hành đội xe tải khám phá ra những lợi ích tài chính của việc chạy xe bằng khí nén tự nhiên thay vì xăng.... [Đoạn 6]",
+              "explanation": "Which is NOT true about trucks that run on CNG? (Điều nào KHÔNG đúng về xe tải chạy bằng khí nén tự nhiên?) Compressed natural gas (CNG) is far better for the environment than either gasoline or diesel. [Paragraph 1] Khí nén tự nhiên (CNG) tốt hơn nhiều cho môi trường so với xăng hoặc dầu diesel. [Đoạn 1] The companies that produce these conversion units install them into existing vehicles owned by the companies that request them, or to new vehicles delivered straight from the vehicle manufacturer to the CNG conversion company. [Paragraph 5] Các công ty sản xuất các thiết bị chuyển đổi này lắp đặt chúng vào các phương tiện hiện có thuộc sở hữu của các công ty yêu cầu chúng hoặc vào các phương tiện mới được chuyển từ nhà sản xuất phương tiện đến công ty chuyển đổi khí nén tự nhiên. [Đoạn 5] As more and more companies running fleets of trucks discover the financial benefits of running their trucks on CNG instead of gasoline .... [Paragraph 6] Khi ngày càng nhiều công ty vận hành đội xe tải khám phá ra những lợi ích tài chính của việc chạy xe bằng khí nén tự nhiên thay vì xăng.... [Đoạn 6] A. Chúng chạy với chi phí rẻ hơn so với xe tải chạy bằng xăng. → Được đề cập trong đoạn văn B. Quá trình chuyển đổi khiến chúng khó lái hơn so với xe tải chạy bằng xăng. → Không được đề cập trong đoạn văn C. Chúng có tác động đến môi trường nhỏ hơn so với xe tải chạy bằng xăng. → Được đề cập trong đoạn văn D. Các công ty có thể yêu cầu chúng chuyển đổi để chạy bằng khí nén tự nhiên trước khi giao xe. → Được đề cập trong đoạn văn"
             },
             {
               "id": 40,
@@ -3906,7 +5215,18 @@ const VSTEP_TESTS_DATA = {
                 "CNG fueling stations will be subsidized by CNG producers",
                 "the long-term environmental benefits of running a truck on CNG do not outweigh"
               ],
-              "correctAnswer": "B"
+              "correctAnswer": "B",
+              "questionVi": "Đoạn văn ngụ ý rằng",
+              "questionType": "DẠNG 06: CÂU HỎI SUY LUẬN / MỤC ĐÍCH (Inference & Purpose)",
+              "optionsVi": [
+                "xe tải chạy bằng khí khí nén tự nhiên có nhiều chỗ chứa hàng hơn xe tải chạy bằng xăng",
+                "có nhiều xe tải hơn sẽ chạy bằng khí nén tự nhiên trong tương lai",
+                "các trạm tiếp nhiên liệu khí nén tự nhiên sẽ được tài trợ bởi các nhà sản xuất khí nén tự nhiên",
+                "lợi ích môi trường lâu dài của việc chạy xe tải bằng khí nén tự nhiên không lớn hơn chi phí đáng kể của việc chuyển đổi xe tải"
+              ],
+              "evidence": "As more and more companies running fleets of trucks discover the financial benefits of running their trucks on CNG instead of gasoline, the market for CNG conversions and CNG-native engines will continue to increase. [Paragraph 6]",
+              "evidenceVi": "Khi ngày càng có nhiều công ty vận hành các đội xe tái khám phá ra những lợi ích tài chính của việc chạy xe bằng khí nén tự nhiên thay vì xăng, thị trường chuyển đổi khí nén tự nhiên và động cơ nguyên bản chạy bằng khí nén tự nhiên sẽ tiếp tục phát triển. [Đoạn 6]",
+              "explanation": "336 40 The passage implies that (Đoạn văn ngụ ý rằng) As more and more companies running fleets of trucks discover the financial benefits of running their trucks on CNG instead of gasoline, the market for CNG conversions and CNG-native engines will continue to increase. [Paragraph 6] Khi ngày càng có nhiều công ty vận hành các đội xe tái khám phá ra những lợi ích tài chính của việc chạy xe bằng khí nén tự nhiên thay vì xăng, thị trường chuyển đổi khí nén tự nhiên và động cơ nguyên bản chạy bằng khí nén tự nhiên sẽ tiếp tục phát triển. [Đoạn 6] A. xe tải chạy bằng khí khí nén tự nhiên có nhiều chỗ chứa hàng hơn xe tải chạy bằng xăng B. có nhiều xe tải hơn sẽ chạy bằng khí nén tự nhiên trong tương lai C. các trạm tiếp nhiên liệu khí nén tự nhiên sẽ được tài trợ bởi các nhà sản xuất khí nén tự nhiên D. lợi ích môi trường lâu dài của việc chạy xe tải bằng khí nén tự nhiên không lớn hơn chi phí đáng kể của việc chuyển đổi xe tải"
             }
           ]
         }

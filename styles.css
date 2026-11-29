@@ -5214,3 +5214,237 @@ body.dark-theme .skill-sol-tab.active {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   READING INLINE EXPLANATION, EVIDENCE & PASSAGE HIGHLIGHTING
+   ========================================================================== */
+.rd-passage-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    color: #713f12;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+.rd-legend-tip {
+    font-weight: 800;
+    color: #b45309;
+    font-size: 12px;
+}
+
+/* Highlighted evidence span directly inside the Reading Passage */
+.cbt-ev-hl {
+    background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+    color: #7c2d12;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border-bottom: 2px solid #eab308;
+    cursor: pointer;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: all 0.22s ease;
+}
+.cbt-ev-hl:hover {
+    background: linear-gradient(120deg, #fde047 0%, #facc15 100%);
+}
+.cbt-ev-hl.active-ev {
+    background: linear-gradient(120deg, #fed7aa 0%, #fb923c 100%);
+    color: #431407;
+    font-weight: 800;
+    border-bottom-color: #ea580c;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35);
+}
+.ev-badge {
+    display: inline-block;
+    background: #b45309;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 0 6px;
+    border-radius: 999px;
+    margin-right: 3px;
+    vertical-align: 1px;
+}
+.cbt-ev-hl.active-ev .ev-badge {
+    background: #9a3412;
+}
+
+/* Detailed explanation box right below each Reading question */
+.rd-review-detail-wrap {
+    margin-top: 14px;
+}
+.rd-review-detail-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.rd-qtype-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #4338ca;
+    font-size: 11px;
+    font-weight: 800;
+}
+.rd-q-vi {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #0f172a;
+    background: #eff6ff;
+    border-left: 3.5px solid #3b82f6;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+.rd-q-vi strong {
+    color: #1d4ed8;
+}
+
+/* Clickable Reading Evidence Quote Card */
+.rd-ev-quote-card {
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    border-left: 4px solid #eab308;
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.rd-ev-quote-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(234, 179, 8, 0.22);
+    border-color: #eab308;
+}
+.rd-ev-quote-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.rd-ev-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #a16207;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.rd-ev-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #b45309;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+.rd-ev-quote-text {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #7c2d12;
+    font-weight: 700;
+    font-style: italic;
+    text-align: justify;
+}
+
+/* Vietnamese Options Translation Card */
+.rd-opts-vi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 13px;
+}
+.rd-opts-vi-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #7e22ce;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.rd-opt-vi-row {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    margin-bottom: 3px;
+}
+.rd-opt-vi-row.is-correct-vi {
+    color: #15803d;
+    font-weight: 800;
+}
+
+/* Detailed Explanation & Evidence Analysis */
+.rd-exp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 11px 13px;
+}
+.rd-exp-row {
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: #1e293b;
+    text-align: justify;
+}
+.rd-exp-row strong {
+    margin-right: 4px;
+}
+.rd-para-pill {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin: 0 2px;
+}
+
+/* Pulse highlight when jumping from Passage badge -> Question */
+@keyframes rdJumpPulse {
+    0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.75); }
+    60% { box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+}
+.rd-q-jump-pulse {
+    animation: rdJumpPulse 0.9s ease-out;
+}
+
+body.dark-theme .rd-review-detail-box,
+body.dark-theme .rd-opts-vi-card,
+body.dark-theme .rd-exp-section {
+    background: #0f172a;
+    border-color: #334155;
+}
+body.dark-theme .rd-exp-row,
+body.dark-theme .rd-opt-vi-row {
+    color: #e2e8f0;
+}
+body.dark-theme .rd-opt-vi-row.is-correct-vi {
+    color: #4ade80;
+}

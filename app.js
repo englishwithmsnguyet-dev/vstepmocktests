@@ -1485,8 +1485,18 @@ function renderReadingPart(partId) {
         }
     }
     
-    // Render passage
-    DOM.readingPassageContent.innerHTML = partData.passage;
+    // Render passage (with clickable highlighted evidence spans in Review Mode!)
+    if (state.isReviewMode) {
+        const legendBar = `
+            <div class="rd-passage-legend">
+                <span><i class="fa-solid fa-highlighter"></i> <strong>Đang bật chế độ đối chiếu:</strong> Các câu tô vàng kèm số <span class="ev-badge">(1)</span>…<span class="ev-badge">(10)</span> là dẫn chứng đáp án.</span>
+                <span class="rd-legend-tip">Bấm vào số để nhảy tới câu hỏi tương ứng!</span>
+            </div>
+        `;
+        DOM.readingPassageContent.innerHTML = legendBar + highlightReadingPassageWithEvidence(partData.passage, partData);
+    } else {
+        DOM.readingPassageContent.innerHTML = partData.passage;
+    }
     
     // Render questions
     DOM.readingQuestions.innerHTML = "";
@@ -1563,9 +1573,223 @@ function renderReadingPart(partId) {
         });
         
         qBox.appendChild(optionsList);
+
+        // In Review Mode: attach detailed Reading Explanation + Clickable Evidence Quote + Translation
+        if (state.isReviewMode) {
+            const reviewDetail = document.createElement("div");
+            reviewDetail.className = "rd-review-detail-wrap";
+            reviewDetail.innerHTML = buildReadingQuestionReviewHTML(q);
+            qBox.appendChild(reviewDetail);
+        }
+
         DOM.readingQuestions.appendChild(qBox);
     });
 }
+
+// Highlight all 10 Reading question evidence spans directly inside the Passage HTML
+function highlightReadingPassageWithEvidence(rawHtml, partData) {
+    let pHtml = String(rawHtml || "");
+    const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const htmlKeywords = new Set(["span", "class", "strong", "style", "mark", "font", "passage", "subheading", "target", "word", "cbt", "badge"]);
+
+    const safeReplaceFirst = (html, regex, qNum) => {
+        let didReplace = false;
+        const out = html.replace(regex, (match, g1, offset, fullStr) => {
+            if (didReplace) return match;
+            const before = fullStr.slice(0, offset);
+            if (before.lastIndexOf("<") > before.lastIndexOf(">")) return match;
+            didReplace = true;
+            return `<span class="cbt-ev-hl" id="passage-ev-${qNum}" onclick="jumpToReadingQuestion(${qNum})" title="Dẫn chứng Câu ${qNum} — Bấm để nhảy tới Câu ${qNum}"><span class="ev-badge">(${qNum})</span> ${g1}</span>`;
+        });
+        return { html: out, replaced: didReplace };
+    };
+
+    (partData.questions || []).forEach(q => {
+        const qNum = q.id;
+        const ql = (q.question || "").toLowerCase();
+        let replaced = false;
+
+        // 1. Sentence insertion marker [A], [B], [C], [D]
+        if (ql.includes("in which space") || ql.includes("which space") || ql.includes("where in the passage") || ql.includes("square")) {
+            const markerRegex = new RegExp(`(<strong>\\[${escapeRegExp(q.correctAnswer)}\\]<\\/strong>|\\[${escapeRegExp(q.correctAnswer)}\\])`, "i");
+            const res = safeReplaceFirst(pHtml, markerRegex, qNum);
+            if (res.replaced) { pHtml = res.html; replaced = true; }
+        }
+
+        // 2. Vocabulary or Reference target word
+        if (!replaced) {
+            const mWord = (q.question || "").match(/(?:word|phrase)\s*['"“‘]([^'"”’]+)['"”’]/i)
+                || (q.question || "").match(/word\s+['"“‘]?([A-Za-z\-]+)['"”’]?\s+(?:in\s+paragraph|is\s+closest|could\s+be|refers|mean)/i);
+            if (mWord && mWord[1]) {
+                const target = mWord[1].trim();
+                if (target.length >= 2 && !htmlKeywords.has(target.toLowerCase())) {
+                    const mPara = (q.question || "").match(/paragraph\s+(\d+)/i);
+                    const wordPattern = new RegExp(`((?:<strong>|<b>)?\\b${escapeRegExp(target)}(?:s|es|ed|ing)?\\b(?:<\\/strong>|<\\/b>)?)`, "i");
+                    if (mPara) {
+                        const targetParaNum = parseInt(mPara[1], 10);
+                        let realParaCounter = 0;
+                        pHtml = pHtml.replace(/<p(\s+[^>]*)?>([\s\S]*?)<\/p>/gi, (fullMatch, attrs, inner) => {
+                            realParaCounter++;
+                            if (!replaced && realParaCounter === targetParaNum) {
+                                const res = safeReplaceFirst(inner, wordPattern, qNum);
+                                if (res.replaced) {
+                                    replaced = true;
+                                    return `<p${attrs || ""}>${res.html}</p>`;
+                                }
+                            }
+                            return fullMatch;
+                        });
+                    }
+                    if (!replaced) {
+                        const res = safeReplaceFirst(pHtml, wordPattern, qNum);
+                        if (res.replaced) { pHtml = res.html; replaced = true; }
+                    }
+                }
+            }
+        }
+
+        // 3. Evidence sentence / clause from q.evidence (multi-length flexible matcher)
+        if (!replaced && q.evidence) {
+            const evClean = q.evidence.replace(/\[(?:Paragraph|Đoạn)\s*\d+\]/gi, "").replace(/^["“”']+|["“”']+$/g, "").trim();
+            const segs = evClean.split(/\s*\.\.\.\s*/).map(s => s.trim()).filter(s => s.length >= 12);
+            for (const seg of segs) {
+                if (replaced) break;
+                const words = seg.match(/[A-Za-z0-9]+/g) || [];
+                const tryWindows = [
+                    words.slice(0, Math.min(words.length, 14)),
+                    words.slice(0, Math.min(words.length, 8)),
+                    words.slice(0, Math.min(words.length, 5)),
+                    words.length > 7 ? words.slice(3, Math.min(words.length, 9)) : []
+                ];
+                for (const sliceWords of tryWindows) {
+                    if (replaced || sliceWords.length < 4) continue;
+                    const flexPatternStr = sliceWords.map(w => escapeRegExp(w)).join("(?:\\s|<[^>]+>|&nbsp;|[^A-Za-z0-9<]){1,24}");
+                    try {
+                        const flexRegex = new RegExp(`(${flexPatternStr}[^.<]*\\.?)`, "i");
+                        const res = safeReplaceFirst(pHtml, flexRegex, qNum);
+                        if (res.replaced) { pHtml = res.html; replaced = true; }
+                    } catch (e) {}
+                }
+            }
+        }
+    });
+
+    return pHtml;
+}
+
+// Build complete Reading explanation + clickable evidence + options translation card under each question
+function buildReadingQuestionReviewHTML(q) {
+    const qNum = q.id;
+    const cleanEvEn = (q.evidence || "").replace(/\[(?:Paragraph|Đoạn)\s*\d+\]/gi, "").trim();
+    const paraTagMatch = (q.evidence || "").match(/\[(?:Paragraph|Đoạn)\s*(\d+)\]/i);
+    const paraLabel = paraTagMatch ? `Đoạn ${paraTagMatch[1]} • Vị trí (${qNum})` : `Vị trí (${qNum})`;
+
+    const qTypeHtml = q.questionType
+        ? `<div class="rd-qtype-badge"><i class="fa-solid fa-tag"></i> ${escapeHtmlSafe(q.questionType)}</div>`
+        : "";
+
+    const qViHtml = q.questionVi
+        ? `<div class="rd-q-vi"><strong><i class="fa-solid fa-language"></i> Dịch câu hỏi:</strong> ${escapeHtmlSafe(q.questionVi)}</div>`
+        : "";
+
+    const evBoxHtml = cleanEvEn ? `
+        <div class="rd-ev-quote-card" onclick="scrollToReadingEvidence(${qNum})" title="Bấm để cuộn và làm nổi bật dẫn chứng Câu ${qNum} trong bài đọc bên trái">
+            <div class="rd-ev-quote-head">
+                <span class="rd-ev-title"><i class="fa-solid fa-highlighter"></i> DẪN CHỨNG TRONG BÀI ĐỌC</span>
+                <span class="rd-ev-jump-pill"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${paraLabel}</span>
+            </div>
+            <div class="rd-ev-quote-text">“${escapeHtmlSafe(cleanEvEn)}”</div>
+        </div>
+    ` : "";
+
+    let optsViHtml = "";
+    if (Array.isArray(q.optionsVi) && q.optionsVi.some(v => v && v.trim())) {
+        const rows = q.optionsVi.map((v, i) => {
+            if (!v || !v.trim()) return "";
+            const letter = String.fromCharCode(65 + i);
+            const isAns = letter === q.correctAnswer;
+            const cleanOpt = v.replace(/^[A-D][\.\)]\s*/, "");
+            return `<div class="rd-opt-vi-row ${isAns ? "is-correct-vi" : ""}"><strong>${letter}.</strong> ${escapeHtmlSafe(cleanOpt)}</div>`;
+        }).filter(Boolean).join("");
+        if (rows) {
+            optsViHtml = `
+                <div class="rd-opts-vi-card">
+                    <div class="rd-opts-vi-head"><i class="fa-solid fa-list-check"></i> Dịch các phương án &amp; Đối chiếu:</div>
+                    ${rows}
+                </div>
+            `;
+        }
+    }
+
+    const formatParaPills = (txt) => escapeHtmlSafe(txt).replace(/\[(?:Đoạn|Paragraph)\s*(\d+)\]/gi, '<span class="rd-para-pill">Đoạn $1</span>');
+    const rawExp = (q.explanation || "").trim();
+    const rawEvVi = (q.evidenceVi || "").trim();
+
+    let expBlockHtml = "";
+    if (rawExp && rawEvVi && rawExp !== rawEvVi) {
+        expBlockHtml = `
+            <div class="rd-exp-section">
+                <div class="rd-exp-row">
+                    <strong><i class="fa-solid fa-circle-info text-blue"></i> Giải thích đáp án:</strong>
+                    <span>${formatParaPills(rawExp)}</span>
+                </div>
+                <div class="rd-exp-row">
+                    <strong><i class="fa-solid fa-lightbulb text-amber"></i> Dịch &amp; phân tích dẫn chứng:</strong>
+                    <span>${formatParaPills(rawEvVi)}</span>
+                </div>
+            </div>
+        `;
+    } else if (rawExp || rawEvVi) {
+        expBlockHtml = `
+            <div class="rd-exp-section">
+                <div class="rd-exp-row">
+                    <strong><i class="fa-solid fa-lightbulb text-amber"></i> Giải thích &amp; dẫn chứng:</strong>
+                    <span>${formatParaPills(rawExp || rawEvVi)}</span>
+                </div>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="rd-review-detail-box">
+            ${qTypeHtml}
+            ${qViHtml}
+            ${evBoxHtml}
+            ${optsViHtml}
+            ${expBlockHtml}
+        </div>
+    `;
+}
+
+// Smoothly scroll left Reading passage to highlighted evidence (qId) and pulse active glow
+window.scrollToReadingEvidence = function(qId) {
+    const passageContainer = document.getElementById("reading-passage-content");
+    const evEl = document.getElementById(`passage-ev-${qId}`);
+    document.querySelectorAll("#reading-passage-content .cbt-ev-hl").forEach(el => el.classList.remove("active-ev"));
+    if (passageContainer && evEl) {
+        evEl.classList.add("active-ev");
+        const cRect = passageContainer.getBoundingClientRect();
+        const eRect = evEl.getBoundingClientRect();
+        const targetTop = passageContainer.scrollTop + (eRect.top - cRect.top) - (cRect.height * 0.3);
+        passageContainer.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+    } else {
+        showToast(`Đã đối chiếu Câu ${qId} với đoạn văn bên trái.`, "info");
+    }
+};
+
+// Smoothly scroll right Questions pane to Question (qId) when clicking badge (X) inside the passage
+window.jumpToReadingQuestion = function(qId) {
+    document.querySelectorAll("#reading-passage-content .cbt-ev-hl").forEach(el => {
+        el.classList.toggle("active-ev", el.id === `passage-ev-${qId}`);
+    });
+    const qEl = document.getElementById(fLabel(`reading_q_${qId}`));
+    if (qEl) {
+        qEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        qEl.classList.remove("rd-q-jump-pulse");
+        void qEl.offsetWidth;
+        qEl.classList.add("rd-q-jump-pulse");
+    }
+};
 
 // Highlighter text support
 DOM.btnHighlightText.addEventListener("click", () => {
