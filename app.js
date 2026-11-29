@@ -4563,9 +4563,10 @@ function attachLockGateListeners() {
             return;
         }
 
+        let cleanClass = studentClass.replace(/^(LỚP|LOP|CLASS)\s*/i, "").replace(/\s+/g, "").toUpperCase();
         const normNoTone = studentName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d");
         const normClassNoTone = studentClass.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-        if (normNoTone.includes("gia tue") || normNoTone.replace(/\s+/g, "").includes("giatue") || normClassNoTone.trim() === "b2") {
+        if (normNoTone.includes("gia tue") || normNoTone.replace(/\s+/g, "").includes("giatue") || normClassNoTone.trim() === "b2" || cleanClass === "B2") {
             DOM.lockErrorMsg.style.display = "flex";
             DOM.lockErrorText.textContent = 'Tài khoản học viên "Gia Tuệ" hiện đã bị KHÓA! Vui lòng liên hệ Giáo viên (Cô Nguyệt).';
             shakeLockCard();
@@ -4573,12 +4574,11 @@ function attachLockGateListeners() {
             return;
         }
         
-        const upperName = studentName.toUpperCase();
-        const upperClass = studentClass.toUpperCase();
-        const isTeacher = isTeacherAccount(studentName, studentClass);
+        const isTeacher = isTeacherAccount(studentName, cleanClass) || isTeacherAccount(studentName, studentClass);
+        const ALLOWED_CLASSES = ['CB210', 'CB211', 'CB213', 'ONB103', 'B212', 'GV'];
+        const bannedClasses = ['CB196', 'CB201', 'CB202', 'CB206', 'CB219', 'CB220', 'B209'];
         
-        const bannedClasses = ['CB201', 'CB202', 'B220'];
-        if (!isTeacher && bannedClasses.includes(upperClass)) {
+        if (!isTeacher && bannedClasses.includes(cleanClass)) {
             DOM.lockErrorMsg.style.display = "flex";
             DOM.lockErrorText.textContent = `Lớp ${studentClass} đã kết thúc khóa học và không được phép đăng nhập!`;
             shakeLockCard();
@@ -4586,14 +4586,27 @@ function attachLockGateListeners() {
             return;
         }
 
-        const isCorrectPassword = (
-            isTeacher ||
-            (TEST_PASSWORDS[accountId] && TEST_PASSWORDS[accountId].toLowerCase() === password.toLowerCase()) ||
-            ['STUDYHARD', 'VSTEPSEPTEMBER', 'PTMN2896', 'PTMN2412', 'PTMN2805'].includes(password.toUpperCase())
-        );
-        
+        if (!isTeacher && !ALLOWED_CLASSES.includes(cleanClass)) {
+            DOM.lockErrorMsg.style.display = "flex";
+            DOM.lockErrorText.textContent = `Lớp "${studentClass}" không hợp lệ hoặc đã kết thúc! Hệ thống hiện chỉ cấp quyền cho các lớp: CB210, CB211, CB213, ONB103!`;
+            shakeLockCard();
+            DOM.lockStudentClass.focus();
+            return;
+        }
+
+        if (cleanClass === "GV" && !isTeacher) {
+            DOM.lockErrorMsg.style.display = "flex";
+            DOM.lockErrorText.textContent = "Mã lớp GV chỉ dành riêng cho tài khoản Giáo viên (PTMN)!";
+            shakeLockCard();
+            DOM.lockStudentClass.focus();
+            return;
+        }
+
+        let finalStudentName = studentName;
+        let finalStudentClass = isTeacher ? (cleanClass === "GV" ? "GV" : cleanClass) : cleanClass;
+
         if (!isTeacher) {
-            const roster = VALID_STUDENTS[upperClass] || [];
+            const roster = VALID_STUDENTS[cleanClass] || [];
             if (roster.length === 0) {
                 DOM.lockErrorMsg.style.display = "flex";
                 DOM.lockErrorText.textContent = `Lớp "${studentClass}" không hợp lệ. Vui lòng kiểm tra lại mã lớp!`;
@@ -4605,12 +4618,28 @@ function attachLockGateListeners() {
             const matchedStudent = roster.find(st => normalizeVietnameseName(st) === normInp);
             if (!matchedStudent) {
                 DOM.lockErrorMsg.style.display = "flex";
-                DOM.lockErrorText.textContent = `Họ và tên "${studentName}" không có trong danh sách lớp ${studentClass}! Vui lòng kiểm tra lại họ và tên có dấu.`;
+                DOM.lockErrorText.textContent = `Họ và tên "${studentName}" không có trong danh sách lớp ${cleanClass}! Vui lòng kiểm tra lại họ và tên có dấu.`;
                 shakeLockCard();
                 DOM.lockStudentName.focus();
                 return;
             }
+            finalStudentName = matchedStudent;
         }
+
+        if (!isTeacher && !password) {
+            DOM.lockErrorMsg.style.display = "flex";
+            DOM.lockErrorText.textContent = "Vui lòng nhập mật khẩu truy cập đề thi!";
+            shakeLockCard();
+            DOM.lockPassword.focus();
+            return;
+        }
+
+        const isCorrectPassword = (
+            isTeacher ||
+            (TEST_PASSWORDS[accountId] && TEST_PASSWORDS[accountId].toLowerCase() === password.toLowerCase()) ||
+            ['STUDYHARD', 'VSTEPSEPTEMBER', 'PTMN2896', 'PTMN2412', 'PTMN2805'].includes(password.toUpperCase()) ||
+            password.toUpperCase() === cleanClass
+        );
 
         if (isCorrectPassword) {
             // Correct password
@@ -4618,22 +4647,22 @@ function attachLockGateListeners() {
             
             sessionStorage.setItem("unlocked_test_" + testId, "true");
             sessionStorage.setItem("unlocked_active_test", testId);
-            sessionStorage.setItem("unlocked_student_name", studentName);
-            sessionStorage.setItem("unlocked_student_class", studentClass);
+            sessionStorage.setItem("unlocked_student_name", finalStudentName);
+            sessionStorage.setItem("unlocked_student_class", finalStudentClass);
             sessionStorage.setItem("unlocked_candidate_account", accountId);
-            localStorage.setItem("vstep_student_name", studentName);
-            localStorage.setItem("vstep_student_class", studentClass);
+            localStorage.setItem("vstep_student_name", finalStudentName);
+            localStorage.setItem("vstep_student_class", finalStudentClass);
             
             state.testId = testId;
             state.candidateCode = testId;
-            state.candidateName = studentName;
-            state.candidateClass = studentClass;
+            state.candidateName = finalStudentName;
+            state.candidateClass = finalStudentClass;
             state.candidateAccount = accountId;
             state.isTeacher = isTeacher;
             
             // Send login record to Google Form (skip for Teacher accounts to keep student sheet clean)
             if (!isTeacher) {
-                sendLoginToGoogleForm(studentName, studentClass, accountId);
+                sendLoginToGoogleForm(finalStudentName, finalStudentClass, accountId);
             }
             
             // Clear password field
@@ -4656,6 +4685,7 @@ function attachLockGateListeners() {
             DOM.lockPassword.focus();
         }
     }
+    
     
     DOM.btnUnlockExam.addEventListener("click", handleUnlock);
     
