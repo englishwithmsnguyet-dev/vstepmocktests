@@ -6,8 +6,8 @@
 // ============================================================================
 
 window.VSTEP_SPEAKING_GRADER_CONFIG = {
-  url: "https://cssfktsmqyadgzjakgbo.supabase.co",
-  anonKey: "sb_publishable_7lKDuGVWXrILo11Jygwv2g_jhtoC_0H",
+  url: "https://fgovkepicbypvjvpcvvh.supabase.co",
+  anonKey: "sb_publishable_J7qL3xx5El3vdZSANHz2tw_8olX8ejq",
   edgeFunctionName: "grade-mock-speaking",
   releaseDelayHours: 4,
   teacherEmail: "nguyetphamforwork@gmail.com",
